@@ -44,44 +44,50 @@ export default function About() {
     
       <section ref={statsRef} className="bg-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.h2
-            className="text-4xl font-light text-gray-900 mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={statsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6 }}
-          >
-            {data.mainContent.title}
-          </motion.h2>
-
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={statsInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              transition={{ duration: 0.6 }}
             >
-              <p className="text-gray-600 text-lg leading-relaxed mb-6">
+              <h2 className="text-5xl font-light text-gray-900 mb-8 leading-tight">
+                {data.mainContent.title}
+              </h2>
+
+              <p className="text-gray-600 text-base leading-relaxed mb-6">
                 {data.mainContent.description1}
               </p>
-              <p className="text-gray-600 text-lg leading-relaxed">
+              <p className="text-gray-600 text-base leading-relaxed mb-12">
                 {data.mainContent.description2}
               </p>
+
+              <motion.div
+                className="grid grid-cols-3 gap-6"
+                variants={containerVariants}
+                initial="hidden"
+                animate={statsInView ? 'show' : 'hidden'}
+              >
+                {data.stats.map((stat, index) => (
+                  <motion.div key={index} className="bg-blue-50 p-6 rounded-lg text-center" variants={itemVariants}>
+                    <p className="text-4xl font-light text-blue-600 mb-3">{stat.value}</p>
+                    <p className="text-gray-700 text-sm font-light">{stat.label}</p>
+                  </motion.div>
+                ))}
+              </motion.div>
             </motion.div>
 
             <motion.div
-              className="grid grid-cols-2 gap-4"
-              variants={containerVariants}
-              initial="hidden"
-              animate={statsInView ? 'show' : 'hidden'}
+              className="relative"
+              initial={{ opacity: 0, x: 30 }}
+              animate={statsInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
             >
-              {data.stats.map((stat, index) => (
-                <motion.div key={index} className="bg-blue-50 p-8 rounded-lg text-center" variants={itemVariants}>
-                  <p className="text-4xl font-light text-blue-600 mb-2">{stat.value}</p>
-                  <p className="text-gray-700 font-light">{stat.label}</p>
-                </motion.div>
-              ))}
-              <motion.div className="bg-gray-200 h-24 rounded-lg flex items-center justify-center col-span-2" variants={itemVariants}>
-                <p className="text-gray-500">Healthcare Images</p>
-              </motion.div>
+              <div className="relative h-96 rounded-2xl overflow-hidden">
+                <img src="/images/herobg.jpg" alt="Healthcare Facility" className="w-full h-full object-cover" />
+              </div>
+              <div className="absolute bottom-0 right-0 transform translate-y-12 translate-x-12 w-40 h-40 rounded-full border-4 border-white overflow-hidden shadow-lg bg-white">
+                <img src="/images/doc1.jpg" alt="Doctor" className="w-full h-full object-cover" />
+              </div>
             </motion.div>
           </div>
         </div>

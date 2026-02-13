@@ -27,22 +27,33 @@ export default function FeaturedServicesSection() {
             </div>
           </div>
 
-          <div className="space-y-6">
+          <div>
             {featuredServicesData.services.map((service, index) => {
               const IconComponent = iconMap[service.icon]
+              const iconColors = [
+                { bg: 'bg-blue-500', icon: 'text-white' },
+                { bg: 'bg-purple-500', icon: 'text-white' },
+                { bg: 'bg-blue-400', icon: 'text-white' },
+              ]
+              const colors = iconColors[index]
+              
               return (
-                <div key={index} className="flex gap-4">
-                  <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-blue-100">
-                      <IconComponent size={24} className="text-blue-600" />
+                <div key={index}>
+                  <div className="flex gap-4 py-6">
+                    <div className="flex-shrink-0">
+                      <div className={`flex items-center justify-center h-14 w-14 rounded-full ${colors.bg}`}>
+                        <IconComponent size={28} className={colors.icon} />
+                      </div>
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-lg font-medium text-gray-900 mb-2">{service.title}</h3>
+                      <p className="text-gray-600 text-sm leading-relaxed mb-2">{service.description}</p>
+                      <a href="#" className="text-blue-600 font-light text-sm hover:underline">Learn More</a>
                     </div>
                   </div>
-                  <div>
-                    <h3 className="text-lg font-light text-gray-900 mb-1">{service.title}</h3>
-                    <p className="text-gray-600 text-sm">{service.description}</p>
-                    <a href="#" className="text-blue-600 font-light text-sm hover:underline">Learn More</a>
-                  </div>
-                
+                  {index < featuredServicesData.services.length - 1 && (
+                    <div className="border-b border-gray-200"></div>
+                  )}
                 </div>
               )
             })}

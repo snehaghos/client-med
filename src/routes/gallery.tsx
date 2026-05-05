@@ -1,10 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Services } from '@/features/services'
 
-export const Route = createFileRoute('/services')({
+import { Gallery } from '@/features/gallery'
+
+export const Route = createFileRoute('/gallery')({
   component: RouteComponent,
 })
 
 function RouteComponent() {
-  return <Services />
+  return <Gallery />
 }

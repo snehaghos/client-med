@@ -56,19 +56,19 @@ export default function Header() {
               {isDropdownOpen && (
                 <ul className="absolute left-0 mt-2 w-64 bg-white border border-gray-200 rounded shadow-lg z-20">
                   <li>
-                    <Link to="/services/$department" params={{ department: 'neurology' }} className="block px-4 py-2 hover:bg-gray-50 font-semibold text-blue-700">Neurology</Link>
+                    <Link to="/services/$service" params={{ service: 'neurology' }} className="block px-4 py-2 hover:bg-gray-50 font-semibold text-blue-700">Neurology</Link>
                   </li>
                   <li>
-                    <Link to="/services/$department" params={{ department: 'surgery' }} className="block px-4 py-2 hover:bg-gray-50 font-semibold text-blue-700">Surgery</Link>
+                    <Link to="/services/$service" params={{ service: 'surgery' }} className="block px-4 py-2 hover:bg-gray-50 font-semibold text-blue-700">Surgery</Link>
                   </li>
                   <li>
-                    <Link to="/services/$department" params={{ department: 'dental-care' }} className="block px-4 py-2 hover:bg-gray-50 font-semibold text-blue-700">Dental Care</Link>
+                    <Link to="/services/$service" params={{ service: 'dental-care' }} className="block px-4 py-2 hover:bg-gray-50 font-semibold text-blue-700">Dental Care</Link>
                   </li>
                   <li>
-                    <Link to="/services/$department" params={{ department: 'ophthalmology' }} className="block px-4 py-2 hover:bg-gray-50 font-semibold text-blue-700">Ophthalmology</Link>
+                    <Link to="/services/$service" params={{ service: 'ophthalmology' }} className="block px-4 py-2 hover:bg-gray-50 font-semibold text-blue-700">Ophthalmology</Link>
                   </li>
                   <li>
-                    <Link to="/services/$department" params={{ department: 'cardiology' }} className="block px-4 py-2 hover:bg-gray-50 font-semibold text-blue-700">Cardiology</Link>
+                    <Link to="/services/$service" params={{ service: 'cardiology' }} className="block px-4 py-2 hover:bg-gray-50 font-semibold text-blue-700">Cardiology</Link>
                   </li>
                 </ul>
               )}
@@ -100,19 +100,19 @@ export default function Header() {
               </summary>
               <ul className="pl-4 pb-2">
                 <li className="py-1">
-                  <Link to="/services/$department" params={{ department: 'neurology' }} className="font-semibold text-blue-700">Neurology</Link>
+                  <Link to="/services/$service" params={{ service: 'neurology' }} className="font-semibold text-blue-700">Neurology</Link>
                 </li>
                 <li className="py-1">
-                  <Link to="/services/$department" params={{ department: 'surgery' }} className="font-semibold text-blue-700">Surgery</Link>
+                  <Link to="/services/$service" params={{ service: 'surgery' }} className="font-semibold text-blue-700">Surgery</Link>
                 </li>
                 <li className="py-1">
-                  <Link to="/services/$department" params={{ department: 'dental-care' }} className="font-semibold text-blue-700">Dental Care</Link>
+                  <Link to="/services/$service" params={{ service: 'dental-care' }} className="font-semibold text-blue-700">Dental Care</Link>
                 </li>
                 <li className="py-1">
-                  <Link to="/services/$department" params={{ department: 'ophthalmology' }} className="font-semibold text-blue-700">Ophthalmology</Link>
+                  <Link to="/services/$service" params={{ service: 'ophthalmology' }} className="font-semibold text-blue-700">Ophthalmology</Link>
                 </li>
                 <li className="py-1">
-                  <Link to="/services/$department" params={{ department: 'cardiology' }} className="font-semibold text-blue-700">Cardiology</Link>
+                  <Link to="/services/$service" params={{ service: 'cardiology' }} className="font-semibold text-blue-700">Cardiology</Link>
                 </li>
               </ul>
             </details>

@@ -12,11 +12,10 @@ const images = [
 ];
 
 export default function Gallery() {
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState<string | null>(null);
 
   return (
     <div className="p-6">
-      <h2 className="text-xl mb-4">Demo</h2>
 
       <div className="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-4">
         {images.map((src, index) => (
@@ -34,7 +33,7 @@ export default function Gallery() {
         ))}
       </div>
 
-      {/* Modal */}
+    
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -44,15 +43,24 @@ export default function Gallery() {
             exit={{ opacity: 0 }}
             onClick={() => setSelected(null)}
           >
-            <motion.img
-              src={selected}
-              alt=""
-              className="max-w-[90%] max-h-[90%] rounded-xl"
-              initial={{ scale: 0.8 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.8 }}
-              onClick={(e) => e.stopPropagation()}
-            />
+            <div className="relative" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                className="absolute -top-4 -right-4 h-9 w-9 rounded-full bg-white text-gray-900 shadow hover:bg-gray-100"
+                aria-label="Close"
+              >
+                X
+              </button>
+              <motion.img
+                src={selected}
+                alt=""
+                className="max-w-[90vw] max-h-[90vh] rounded-xl"
+                initial={{ scale: 0.8 }}
+                animate={{ scale: 1 }}
+                exit={{ scale: 0.8 }}
+              />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

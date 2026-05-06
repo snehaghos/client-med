@@ -23,7 +23,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-gray-600">
               <li><Link to="/" className="hover:text-gray-800">Home</Link></li>
               <li><Link to="/about" className="hover:text-gray-800">About Us</Link></li>
-              <li><Link to="/services" className="hover:text-gray-800">Services</Link></li>
+              <li><Link to="/services/$service" params={{ service: 'cardiology' }} className="hover:text-gray-800">Services</Link></li>
               <li><Link to="/departments" className="hover:text-gray-800">Departments</Link></li>
             </ul>
           </div>
@@ -31,10 +31,10 @@ export default function Footer() {
           <div>
             <h4 className="font-light mb-4">Services</h4>
             <ul className="space-y-2 text-sm text-gray-600">
-              <li><Link to="/services" className="hover:text-gray-800">Emergency Care</Link></li>
-              <li><Link to="/services" className="hover:text-gray-800">Surgery</Link></li>
-              <li><Link to="/services" className="hover:text-gray-800">Diagnostics</Link></li>
-              <li><Link to="/services" className="hover:text-gray-800">Specialists</Link></li>
+              <li><Link to="/services/$service" params={{ service: 'cardiology' }} className="hover:text-gray-800">Emergency Care</Link></li>
+              <li><Link to="/services/$service" params={{ service: 'surgery' }} className="hover:text-gray-800">Surgery</Link></li>
+              <li><Link to="/services/$service" params={{ service: 'neurology' }} className="hover:text-gray-800">Diagnostics</Link></li>
+              <li><Link to="/services/$service" params={{ service: 'dental-care' }} className="hover:text-gray-800">Specialists</Link></li>
             </ul>
           </div>
 

@@ -1,11 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-
-import { Gallery } from '@/features/gallery'
+import GalleryPage from '@/pages/GalleryPage'
 
 export const Route = createFileRoute('/gallery')({
-  component: RouteComponent,
+  component: GalleryPage,
 })
-
-function RouteComponent() {
-  return <Gallery />
-}

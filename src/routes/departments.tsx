@@ -1,10 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Departments } from '@/features/departments'
+import DepartmentsPage from '@/pages/DepartmentsPage'
 
 export const Route = createFileRoute('/departments')({
-  component: RouteComponent,
+  component: DepartmentsPage,
 })
-
-function RouteComponent() {
-  return <Departments />
-}

@@ -1,10 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Contact } from '@/features/contact'
+import ContactPage from '@/pages/ContactPage'
 
 export const Route = createFileRoute('/contact')({
-  component: RouteComponent,
+  component: ContactPage,
 })
-
-function RouteComponent() {
-  return <Contact />
-}

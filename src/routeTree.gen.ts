@@ -9,17 +9,56 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ServiceDetailsRouteImport } from './routes/service-details'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as DoctorsRouteImport } from './routes/doctors'
 import { Route as DepartmentsRouteImport } from './routes/departments'
+import { Route as DepartmentDetailsRouteImport } from './routes/department-details'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as AppointmentRouteImport } from './routes/appointment'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as R404RouteImport } from './routes/404'
+import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ServicesServiceRouteImport } from './routes/services/$service'
 
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceDetailsRoute = ServiceDetailsRouteImport.update({
+  id: '/service-details',
+  path: '/service-details',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DoctorsRoute = DoctorsRouteImport.update({
@@ -32,9 +71,19 @@ const DepartmentsRoute = DepartmentsRouteImport.update({
   path: '/departments',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DepartmentDetailsRoute = DepartmentDetailsRouteImport.update({
+  id: '/department-details',
+  path: '/department-details',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppointmentRoute = AppointmentRouteImport.update({
+  id: '/appointment',
+  path: '/appointment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -42,92 +91,202 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const R404Route = R404RouteImport.update({
+  id: '/404',
+  path: '/404',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesServiceRoute = ServicesServiceRouteImport.update({
-  id: '/services/$service',
-  path: '/services/$service',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
+  '/404': typeof R404Route
   '/about': typeof AboutRoute
+  '/appointment': typeof AppointmentRoute
   '/contact': typeof ContactRoute
+  '/department-details': typeof DepartmentDetailsRoute
   '/departments': typeof DepartmentsRoute
   '/doctors': typeof DoctorsRoute
+  '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
-  '/services/$service': typeof ServicesServiceRoute
+  '/privacy': typeof PrivacyRoute
+  '/service-details': typeof ServiceDetailsRoute
+  '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
+  '/testimonials': typeof TestimonialsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
+  '/404': typeof R404Route
   '/about': typeof AboutRoute
+  '/appointment': typeof AppointmentRoute
   '/contact': typeof ContactRoute
+  '/department-details': typeof DepartmentDetailsRoute
   '/departments': typeof DepartmentsRoute
   '/doctors': typeof DoctorsRoute
+  '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
-  '/services/$service': typeof ServicesServiceRoute
+  '/privacy': typeof PrivacyRoute
+  '/service-details': typeof ServiceDetailsRoute
+  '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
+  '/testimonials': typeof TestimonialsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
+  '/404': typeof R404Route
   '/about': typeof AboutRoute
+  '/appointment': typeof AppointmentRoute
   '/contact': typeof ContactRoute
+  '/department-details': typeof DepartmentDetailsRoute
   '/departments': typeof DepartmentsRoute
   '/doctors': typeof DoctorsRoute
+  '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
-  '/services/$service': typeof ServicesServiceRoute
+  '/privacy': typeof PrivacyRoute
+  '/service-details': typeof ServiceDetailsRoute
+  '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
+  '/testimonials': typeof TestimonialsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$'
+    | '/404'
     | '/about'
+    | '/appointment'
     | '/contact'
+    | '/department-details'
     | '/departments'
     | '/doctors'
+    | '/faq'
     | '/gallery'
-    | '/services/$service'
+    | '/privacy'
+    | '/service-details'
+    | '/services'
+    | '/terms'
+    | '/testimonials'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$'
+    | '/404'
     | '/about'
+    | '/appointment'
     | '/contact'
+    | '/department-details'
     | '/departments'
     | '/doctors'
+    | '/faq'
     | '/gallery'
-    | '/services/$service'
+    | '/privacy'
+    | '/service-details'
+    | '/services'
+    | '/terms'
+    | '/testimonials'
   id:
     | '__root__'
     | '/'
+    | '/$'
+    | '/404'
     | '/about'
+    | '/appointment'
     | '/contact'
+    | '/department-details'
     | '/departments'
     | '/doctors'
+    | '/faq'
     | '/gallery'
-    | '/services/$service'
+    | '/privacy'
+    | '/service-details'
+    | '/services'
+    | '/terms'
+    | '/testimonials'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
+  R404Route: typeof R404Route
   AboutRoute: typeof AboutRoute
+  AppointmentRoute: typeof AppointmentRoute
   ContactRoute: typeof ContactRoute
+  DepartmentDetailsRoute: typeof DepartmentDetailsRoute
   DepartmentsRoute: typeof DepartmentsRoute
   DoctorsRoute: typeof DoctorsRoute
+  FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
-  ServicesServiceRoute: typeof ServicesServiceRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ServiceDetailsRoute: typeof ServiceDetailsRoute
+  ServicesRoute: typeof ServicesRoute
+  TermsRoute: typeof TermsRoute
+  TestimonialsRoute: typeof TestimonialsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-details': {
+      id: '/service-details'
+      path: '/service-details'
+      fullPath: '/service-details'
+      preLoaderRoute: typeof ServiceDetailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gallery': {
       id: '/gallery'
       path: '/gallery'
       fullPath: '/gallery'
       preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/doctors': {
@@ -144,11 +303,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DepartmentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/department-details': {
+      id: '/department-details'
+      path: '/department-details'
+      fullPath: '/department-details'
+      preLoaderRoute: typeof DepartmentDetailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/appointment': {
+      id: '/appointment'
+      path: '/appointment'
+      fullPath: '/appointment'
+      preLoaderRoute: typeof AppointmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -158,6 +331,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/404': {
+      id: '/404'
+      path: '/404'
+      fullPath: '/404'
+      preLoaderRoute: typeof R404RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -165,24 +352,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/$service': {
-      id: '/services/$service'
-      path: '/services/$service'
-      fullPath: '/services/$service'
-      preLoaderRoute: typeof ServicesServiceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
+  R404Route: R404Route,
   AboutRoute: AboutRoute,
+  AppointmentRoute: AppointmentRoute,
   ContactRoute: ContactRoute,
+  DepartmentDetailsRoute: DepartmentDetailsRoute,
   DepartmentsRoute: DepartmentsRoute,
   DoctorsRoute: DoctorsRoute,
+  FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
-  ServicesServiceRoute: ServicesServiceRoute,
+  PrivacyRoute: PrivacyRoute,
+  ServiceDetailsRoute: ServiceDetailsRoute,
+  ServicesRoute: ServicesRoute,
+  TermsRoute: TermsRoute,
+  TestimonialsRoute: TestimonialsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

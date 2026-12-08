@@ -1,36 +1,25 @@
-import { Outlet, createRootRouteWithContext } from '@tanstack/react-router'
-import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
-import { TanStackDevtools } from '@tanstack/react-devtools'
+import { Outlet, createRootRoute, useRouterState } from '@tanstack/react-router'
 
-import Header from '../components/Header'
-import Footer from '../components/Footer'
+import { Header } from '@/components/layout/Header'
+import { Footer } from '@/components/layout/Footer'
+import { ScrollTop } from '@/components/layout/ScrollTop'
+import { usePageEffects, useTemplateBehavior } from '@/hooks/useTemplateEffects'
 
-import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
+function RootLayout() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  useTemplateBehavior()
+  usePageEffects(pathname)
 
-import type { QueryClient } from '@tanstack/react-query'
-
-interface MyRouterContext {
-  queryClient: QueryClient
-}
-
-export const Route = createRootRouteWithContext<MyRouterContext>()({
-  component: () => (
+  return (
     <>
       <Header />
       <Outlet />
-      <Footer/>
-      <TanStackDevtools
-        config={{
-          position: 'bottom-right',
-        }}
-        plugins={[
-          {
-            name: 'Tanstack Router',
-            render: <TanStackRouterDevtoolsPanel />,
-          },
-          TanStackQueryDevtools,
-        ]}
-      />
+      <Footer />
+      <ScrollTop />
     </>
-  ),
+  )
+}
+
+export const Route = createRootRoute({
+  component: RootLayout,
 })

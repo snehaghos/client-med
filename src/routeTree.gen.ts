@@ -13,6 +13,7 @@ import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ServiceDetailsRouteImport } from './routes/service-details'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -44,6 +45,11 @@ const ServicesRoute = ServicesRouteImport.update({
 const ServiceDetailsRoute = ServiceDetailsRouteImport.update({
   id: '/service-details',
   path: '/service-details',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -120,6 +126,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/privacy': typeof PrivacyRoute
+  '/search': typeof SearchRoute
   '/service-details': typeof ServiceDetailsRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/privacy': typeof PrivacyRoute
+  '/search': typeof SearchRoute
   '/service-details': typeof ServiceDetailsRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/privacy': typeof PrivacyRoute
+  '/search': typeof SearchRoute
   '/service-details': typeof ServiceDetailsRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/gallery'
     | '/privacy'
+    | '/search'
     | '/service-details'
     | '/services'
     | '/terms'
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/gallery'
     | '/privacy'
+    | '/search'
     | '/service-details'
     | '/services'
     | '/terms'
@@ -213,6 +224,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/gallery'
     | '/privacy'
+    | '/search'
     | '/service-details'
     | '/services'
     | '/terms'
@@ -232,6 +244,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
   PrivacyRoute: typeof PrivacyRoute
+  SearchRoute: typeof SearchRoute
   ServiceDetailsRoute: typeof ServiceDetailsRoute
   ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
@@ -266,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/service-details'
       fullPath: '/service-details'
       preLoaderRoute: typeof ServiceDetailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -368,6 +388,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
   PrivacyRoute: PrivacyRoute,
+  SearchRoute: SearchRoute,
   ServiceDetailsRoute: ServiceDetailsRoute,
   ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,

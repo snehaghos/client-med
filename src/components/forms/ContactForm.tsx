@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 
+import type { ContactPayload } from '@/lib/form-api'
 import {
   FormBackendUnavailableError,
   submitContactMessage,
 } from '@/lib/form-api'
-import type { ContactPayload } from '@/lib/form-api'
 
 const initialValues: ContactPayload = {
   name: '',

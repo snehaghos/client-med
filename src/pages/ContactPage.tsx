@@ -1,5 +1,6 @@
 import { ContactForm } from '@/components/forms/ContactForm'
 import { PageTitle } from '@/components/common/PageTitle'
+
 export default function ContactPage() {
   return (
 <main className="main">

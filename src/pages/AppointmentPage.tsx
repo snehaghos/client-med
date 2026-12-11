@@ -1,5 +1,6 @@
 import { AppointmentForm } from '@/components/forms/AppointmentForm'
 import { PageTitle } from '@/components/common/PageTitle'
+
 export default function AppointmentPage() {
   return (
 <main className="main">

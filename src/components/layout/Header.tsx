@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
 
+import { NavSearch } from '@/components/search/NavSearch'
+import '@/styles/search.css'
+
 const morePages = [
   { label: 'Department Details', to: '/department-details' },
   { label: 'Service Details', to: '/service-details' },
@@ -123,6 +126,8 @@ export function Header() {
           <Link to="/" className="logo d-flex align-items-center" onClick={closeMobile}>
             <h1 className="sitename">Clinic</h1>
           </Link>
+
+          <NavSearch />
 
           <nav id="navmenu" className="navmenu">
             <ul>

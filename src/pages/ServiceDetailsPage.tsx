@@ -1,5 +1,6 @@
 import { AppLink } from '@/components/common/AppLink'
 import { PageTitle } from '@/components/common/PageTitle'
+
 export default function ServiceDetailsPage() {
   return (
 <main className="main">

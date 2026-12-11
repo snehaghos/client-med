@@ -18,7 +18,7 @@ const swiperConfig: Record<string, unknown> = {
   },
 }
 
-let swiperInstances: { destroy: () => void }[] = []
+let swiperInstances: Array<{ destroy: () => void }> = []
 let lightboxInstance: { destroy: () => void } | null = null
 
 const titles: Record<string, string> = {
@@ -36,6 +36,7 @@ const titles: Record<string, string> = {
   '/terms': 'Terms - Clinic Bootstrap Template',
   '/privacy': 'Privacy - Clinic Bootstrap Template',
   '/contact': 'Contact - Clinic Bootstrap Template',
+  '/search': 'Search - Clinic Bootstrap Template',
   '/404': '404 - Clinic Bootstrap Template',
 }
 

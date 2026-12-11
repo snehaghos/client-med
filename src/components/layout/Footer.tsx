@@ -1,12 +1,12 @@
-import { AppLink } from '@/components/common/AppLink'
 import type { RoutePath } from '@/components/common/AppLink'
+import { AppLink } from '@/components/common/AppLink'
 
 type FooterColumn = {
   title: string
-  links: { label: string; to: RoutePath }[]
+  links: Array<{ label: string; to: RoutePath }>
 }
 
-const columns: FooterColumn[] = [
+const columns: Array<FooterColumn> = [
   {
     title: 'Studio',
     links: [

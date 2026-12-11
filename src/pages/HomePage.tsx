@@ -1,5 +1,7 @@
 import { DoctorSearchForm } from '@/components/forms/DoctorSearchForm'
 import { AppLink } from '@/components/common/AppLink'
+import { HomeSearchSection } from '@/components/search/HomeSearchSection'
+
 export default function HomePage() {
   return (
 <main className="main">
@@ -112,7 +114,8 @@ export default function HomePage() {
 
     </section>
 
-    
+    <HomeSearchSection />
+
     <section id="home-about" className="home-about section">
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">

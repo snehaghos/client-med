@@ -1,5 +1,6 @@
 import { AppLink } from '@/components/common/AppLink'
 import { PageTitle } from '@/components/common/PageTitle'
+
 export default function DoctorsPage() {
   return (
 <main className="main">

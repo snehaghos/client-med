@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 
+import type { AppointmentPayload } from '@/lib/form-api'
 import {
   FormBackendUnavailableError,
   submitAppointment,
 } from '@/lib/form-api'
-import type { AppointmentPayload } from '@/lib/form-api'
 
 const initialValues: AppointmentPayload = {
   name: '',

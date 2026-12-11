@@ -9,12 +9,14 @@ export const galleryCategories = [
 
 export type GalleryCategory = (typeof galleryCategories)[number]
 export type GalleryAspect = 'portrait' | 'landscape' | 'square' | 'video'
+export type GallerySize = 'feature' | 'tall' | 'wide' | 'standard'
 
 type GalleryBase = {
   id: string
   title: string
   category: Exclude<GalleryCategory, 'All'>
   aspect: GalleryAspect
+  size?: GallerySize
 }
 
 export type GalleryImage = GalleryBase & {
@@ -30,13 +32,14 @@ export type GalleryVideo = GalleryBase & {
 
 export type GalleryItem = GalleryImage | GalleryVideo
 
-export const galleryItems: GalleryItem[] = [
+export const galleryItems: Array<GalleryItem> = [
   {
     id: 'facilities-reception',
     kind: 'image',
     title: 'Clinical Laboratory',
     category: 'Clinic Facilities',
     aspect: 'portrait',
+    size: 'feature',
     src: '/assets/img/health/facilities-6.webp',
   },
   {

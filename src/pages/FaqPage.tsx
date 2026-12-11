@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/common/PageTitle'
+
 export default function FaqPage() {
   return (
 <main className="main">

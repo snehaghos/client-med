@@ -2,11 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
 
 import { NavSearch } from '@/components/search/NavSearch'
+import { departments, hospitalInfo } from '@/data/hospital'
 import '@/styles/search.css'
 
 const morePages = [
-  { label: 'Department Details', to: '/department-details' },
-  { label: 'Service Details', to: '/service-details' },
   { label: 'Appointment', to: '/appointment' },
   { label: 'Testimonials', to: '/testimonials' },
   { label: 'Frequently Asked Questions', to: '/faq' },
@@ -14,23 +13,6 @@ const morePages = [
   { label: 'Terms', to: '/terms' },
   { label: 'Privacy', to: '/privacy' },
   { label: '404', to: '/404' },
-] as const
-
-const demoDropdown = [
-  { label: 'Dropdown 1', to: '/departments' },
-  {
-    label: 'Deep Dropdown',
-    children: [
-      { label: 'Deep Dropdown 1', to: '/services' },
-      { label: 'Deep Dropdown 2', to: '/doctors' },
-      { label: 'Deep Dropdown 3', to: '/gallery' },
-      { label: 'Deep Dropdown 4', to: '/faq' },
-      { label: 'Deep Dropdown 5', to: '/contact' },
-    ],
-  },
-  { label: 'Dropdown 2', to: '/services' },
-  { label: 'Dropdown 3', to: '/doctors' },
-  { label: 'Dropdown 4', to: '/contact' },
 ] as const
 
 const primaryLinks = [
@@ -41,15 +23,15 @@ const primaryLinks = [
   { label: 'Doctors', to: '/doctors' },
 ] as const
 
-type DropdownKey = 'more' | 'demo' | 'deep'
+type DropdownKey = 'more' | 'specialities' | 'departments'
 
 export function Header() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openDropdowns, setOpenDropdowns] = useState<Record<DropdownKey, boolean>>({
     more: false,
-    demo: false,
-    deep: false,
+    specialities: false,
+    departments: false,
   })
 
   useEffect(() => {
@@ -74,22 +56,15 @@ export function Header() {
         <div className="container d-flex justify-content-center justify-content-md-between">
           <div className="contact-info d-flex align-items-center">
             <i className="bi bi-envelope d-flex align-items-center">
-              <a href="mailto:clinic@example.com">clinic@example.com</a>
+              <a href={`mailto:${hospitalInfo.email}`}>{hospitalInfo.email}</a>
             </i>
             <i className="bi bi-phone d-flex align-items-center ms-4">
-              <span>+91 33 4567 8900</span>
+              <span>
+                {hospitalInfo.phone} / {hospitalInfo.phoneAlt}
+              </span>
             </i>
           </div>
           <div className="social-links d-none d-md-flex align-items-center">
-            <a
-              href="https://twitter.com"
-              className="twitter"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Twitter"
-            >
-              <i className="bi bi-twitter-x"></i>
-            </a>
             <a
               href="https://facebook.com"
               className="facebook"
@@ -98,6 +73,15 @@ export function Header() {
               aria-label="Facebook"
             >
               <i className="bi bi-facebook"></i>
+            </a>
+            <a
+              href="https://twitter.com"
+              className="twitter"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Twitter"
+            >
+              <i className="bi bi-twitter-x"></i>
             </a>
             <a
               href="https://instagram.com"
@@ -117,6 +101,15 @@ export function Header() {
             >
               <i className="bi bi-linkedin"></i>
             </a>
+            <a
+              href="https://youtube.com"
+              className="youtube"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="YouTube"
+            >
+              <i className="bi bi-youtube"></i>
+            </a>
           </div>
         </div>
       </div>
@@ -124,7 +117,7 @@ export function Header() {
       <div className="branding d-flex align-items-cente">
         <div className="container position-relative d-flex align-items-center justify-content-between">
           <Link to="/" className="logo d-flex align-items-center" onClick={closeMobile}>
-            <h1 className="sitename">Clinic</h1>
+            <h1 className="sitename">{hospitalInfo.name}</h1>
           </Link>
 
           <NavSearch />
@@ -143,13 +136,79 @@ export function Header() {
                 </li>
               ))}
 
-              <li className={`dropdown${openDropdowns.more ? ' active' : ''}`}>
+              <li className={`dropdown${openDropdowns.specialities ? ' active' : ''}`}>
                 <a href="#" onClick={(event) => event.preventDefault()}>
-                  <span>More Pages</span>{' '}
+                  <span>Specialities</span>{' '}
                   <i
                     className="bi bi-chevron-down toggle-dropdown"
                     role="button"
-                    aria-label="Toggle More Pages menu"
+                    aria-label="Toggle Specialities menu"
+                    onClick={(event) => {
+                      event.preventDefault()
+                      event.stopPropagation()
+                      toggleDropdown('specialities')
+                    }}
+                  ></i>
+                </a>
+                <ul className={openDropdowns.specialities ? 'dropdown-active' : undefined}>
+                  <li className={`dropdown${openDropdowns.departments ? ' active' : ''}`}>
+                    <a href="#" onClick={(event) => event.preventDefault()}>
+                      <span>Departments</span>{' '}
+                      <i
+                        className="bi bi-chevron-down toggle-dropdown"
+                        role="button"
+                        aria-label="Toggle Departments menu"
+                        onClick={(event) => {
+                          event.preventDefault()
+                          event.stopPropagation()
+                          toggleDropdown('departments')
+                        }}
+                      ></i>
+                    </a>
+                    <ul className={openDropdowns.departments ? 'dropdown-active' : undefined}>
+                      {departments.map((department) => (
+                        <li key={department.id}>
+                          <Link
+                            to="/department-details"
+                            search={{ dept: department.id }}
+                            onClick={closeMobile}
+                          >
+                            {department.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                  <li>
+                    <Link to="/departments" onClick={closeMobile}>
+                      All Departments
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/services" onClick={closeMobile}>
+                      All Services
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/doctors" onClick={closeMobile}>
+                      Our Doctors
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/appointment" onClick={closeMobile}>
+                      Book Appointment
+                    </Link>
+                  </li>
+                </ul>
+              </li>
+
+              <li className={`dropdown${openDropdowns.more ? ' active' : ''}`}>
+                <a href="#" onClick={(event) => event.preventDefault()}>
+                  <span>Hospital</span>{' '}
+                  <i
+                    className="bi bi-chevron-down toggle-dropdown"
+                    role="button"
+                    aria-label="Toggle Hospital menu"
                     onClick={(event) => {
                       event.preventDefault()
                       event.stopPropagation()
@@ -169,61 +228,6 @@ export function Header() {
                       </Link>
                     </li>
                   ))}
-                </ul>
-              </li>
-
-              <li className={`dropdown${openDropdowns.demo ? ' active' : ''}`}>
-                <a href="#" onClick={(event) => event.preventDefault()}>
-                  <span>Dropdown</span>{' '}
-                  <i
-                    className="bi bi-chevron-down toggle-dropdown"
-                    role="button"
-                    aria-label="Toggle Dropdown menu"
-                    onClick={(event) => {
-                      event.preventDefault()
-                      event.stopPropagation()
-                      toggleDropdown('demo')
-                    }}
-                  ></i>
-                </a>
-                <ul className={openDropdowns.demo ? 'dropdown-active' : undefined}>
-                  {demoDropdown.map((item) =>
-                    'children' in item ? (
-                      <li
-                        key={item.label}
-                        className={`dropdown${openDropdowns.deep ? ' active' : ''}`}
-                      >
-                        <a href="#" onClick={(event) => event.preventDefault()}>
-                          <span>{item.label}</span>{' '}
-                          <i
-                            className="bi bi-chevron-down toggle-dropdown"
-                            role="button"
-                            aria-label="Toggle Deep Dropdown menu"
-                            onClick={(event) => {
-                              event.preventDefault()
-                              event.stopPropagation()
-                              toggleDropdown('deep')
-                            }}
-                          ></i>
-                        </a>
-                        <ul className={openDropdowns.deep ? 'dropdown-active' : undefined}>
-                          {item.children.map((child) => (
-                            <li key={child.to}>
-                              <Link to={child.to} onClick={closeMobile}>
-                                {child.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </li>
-                    ) : (
-                      <li key={item.label}>
-                        <Link to={item.to} onClick={closeMobile}>
-                          {item.label}
-                        </Link>
-                      </li>
-                    ),
-                  )}
                 </ul>
               </li>
 

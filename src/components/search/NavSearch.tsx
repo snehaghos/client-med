@@ -23,8 +23,8 @@ export function NavSearch() {
           type="search"
           value={value}
           onChange={(event) => setValue(event.target.value)}
-          placeholder="Search the clinic…"
-          aria-label="Search the Clinic website"
+          placeholder="Search Sonoscan Hospital…"
+          aria-label="Search the Sonoscan Hospital website"
           autoComplete="off"
         />
         <button type="submit" aria-label="Submit search">

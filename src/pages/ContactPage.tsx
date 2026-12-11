@@ -1,5 +1,6 @@
 import { ContactForm } from '@/components/forms/ContactForm'
 import { PageTitle } from '@/components/common/PageTitle'
+import { hospitalInfo } from '@/data/hospital'
 
 export default function ContactPage() {
   return (
@@ -21,7 +22,7 @@ export default function ContactPage() {
                 </div>
                 <div className="info-content">
                   <h3>Our Address</h3>
-                  <p>27B Park Street, Kolkata, West Bengal 700016, India</p>
+                  <p>{hospitalInfo.address}</p>
                 </div>
               </div>
 
@@ -31,7 +32,7 @@ export default function ContactPage() {
                 </div>
                 <div className="info-content">
                   <h3>Email Address</h3>
-                  <p><a href="mailto:clinic@example.com">clinic@example.com</a></p>
+                  <p><a href={`mailto:${hospitalInfo.email}`}>{hospitalInfo.email}</a></p>
                 </div>
               </div>
 
@@ -41,7 +42,10 @@ export default function ContactPage() {
                 </div>
                 <div className="info-content">
                   <h3>Phone Number</h3>
-                  <p><a href="tel:+913345678900">+91 33 4567 8900</a></p>
+                  <p>
+                    <a href={hospitalInfo.phoneHref}>{hospitalInfo.phone}</a> /{' '}
+                    <a href={hospitalInfo.phoneAltHref}>{hospitalInfo.phoneAlt}</a>
+                  </p>
                 </div>
               </div>
 
@@ -50,9 +54,9 @@ export default function ContactPage() {
                   <i className="bi bi-headset"></i>
                 </div>
                 <div className="info-content">
-                  <h3>Hours of Operation</h3>
-                  <p>Sunday-Fri: 9 AM - 6 PM</p>
-                  <p>Saturday: 9 AM - 4 PM</p>
+                  <h3>Hospital Services</h3>
+                  <p>24x7 Accident &amp; Emergency Services</p>
+                  <p>24x7 Ambulance &amp; Patient Care Call Center</p>
                 </div>
               </div>
             </div>
@@ -61,8 +65,8 @@ export default function ContactPage() {
           <div className="col-lg-7">
             <div className="contact-form-card" data-aos="fade-up" data-aos-delay="200">
               <h2>Send us a Message</h2>
-              <p className="mb-4">Have questions or want to learn more? Reach out to us and our team will get back to you
-                shortly.</p>
+              <p className="mb-4">Have questions about our departments, doctors or services? Reach out to us and our
+                team will get back to you shortly.</p>
 
               <ContactForm />
             </div>
@@ -73,14 +77,14 @@ export default function ContactPage() {
       <div className="container-fluid map-container" data-aos="fade-up" data-aos-delay="200">
         <div className="map-overlay"></div>
         <iframe
-          src="https://www.google.com/maps?q=Park%20Street%2C%20Kolkata%2C%20West%20Bengal%2C%20India&output=embed"
+          src={`https://www.google.com/maps?q=${encodeURIComponent(hospitalInfo.mapQuery)}&output=embed`}
           width="100%"
           height="500"
           style={{ border: 0 }}
           allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title="Clinic location in Kolkata"
+          title="Sonoscan Hospital location in Malda"
         ></iframe>
       </div>
 

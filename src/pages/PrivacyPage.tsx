@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/common/PageTitle'
+import { hospitalInfo } from '@/data/hospital'
 
 export default function PrivacyPage() {
   return (
@@ -14,10 +15,11 @@ export default function PrivacyPage() {
         
         <div className="privacy-header" data-aos="fade-up">
           <div className="header-content">
-            <div className="last-updated">Effective Date: February 27, 2025</div>
+            <div className="last-updated">Effective Date: 2026</div>
             <h1>Privacy Policy</h1>
-            <p className="intro-text">This Privacy Policy describes how we collect, use, process, and disclose your
-              information, including personal information, in conjunction with your access to and use of our services.
+            <p className="intro-text">Your privacy is our priority. This policy explains how Sonoscan Healthcare
+              Pvt Ltd collects, uses, shares and protects the personal data you provide when using this website
+              and our services.
             </p>
           </div>
         </div>
@@ -26,115 +28,93 @@ export default function PrivacyPage() {
         <div className="privacy-content" data-aos="fade-up">
           
           <div className="content-section">
-            <h2>1. Introduction</h2>
-            <p>When you use our services, you're trusting us with your information. We understand this is a big
-              responsibility and work hard to protect your information and put you in control.</p>
-            <p>This Privacy Policy is meant to help you understand what information we collect, why we collect it, and
-              how you can update, manage, export, and delete your information.</p>
-          </div>
-
-          
-          <div className="content-section">
-            <h2>2. Information We Collect</h2>
-            <p>We collect information to provide better services to our users. The types of information we collect
-              include:</p>
-
-            <h3>2.1 Information You Provide</h3>
-            <p>When you create an account or use our services, you provide us with personal information that includes:
-            </p>
+            <h2>1. Interpretation and Definitions</h2>
+            <p>The words with capitalized initials have meanings defined under the following conditions.</p>
             <ul>
-              <li>Your name and contact information</li>
-              <li>Account credentials</li>
-              <li>Payment information when required</li>
-              <li>Communication preferences</li>
-            </ul>
-
-            <h3>2.2 Automatic Information</h3>
-            <p>We automatically collect and store certain information when you use our services:</p>
-            <ul>
-              <li>Device information and identifiers</li>
-              <li>Log information and usage statistics</li>
-              <li>Location information when enabled</li>
-              <li>Browser type and settings</li>
+              <li><strong>Account:</strong> A unique account to access our services.</li>
+              <li><strong>Company:</strong> SONOSCAN HEALTHCARE PVT LTD, Kolkata.</li>
+              <li><strong>Cookies:</strong> Small files stored on your device.</li>
+              <li><strong>Device:</strong> A mobile, desktop or tablet device.</li>
+              <li><strong>Personal Data:</strong> Information that can identify a user.</li>
+              <li><strong>Service:</strong> Our website.</li>
+              <li><strong>You:</strong> The user of the service.</li>
             </ul>
           </div>
 
           
           <div className="content-section">
-            <h2>3. How We Use Your Information</h2>
-            <p>We use the information we collect to provide, maintain, and improve our services. Specifically, we use
-              your information to:</p>
+            <h2>2. Collecting and Using Your Personal Data</h2>
+            <h3>2.1 Personal Data</h3>
+            <p>We may ask you to provide certain personally identifiable information, including:</p>
             <ul>
-              <li>Provide and personalize our services</li>
-              <li>Process transactions and send related information</li>
-              <li>Send notifications and updates about our services</li>
-              <li>Maintain security and verify identity</li>
-              <li>Analyze and improve our services</li>
+              <li>Email address</li>
+              <li>Name</li>
+              <li>Phone number</li>
+              <li>Address details</li>
+            </ul>
+
+            <h3>2.2 Usage Data</h3>
+            <p>Usage data may include your IP address, browser type, the pages you visit and session duration.</p>
+
+            <h3>2.3 Tracking Technologies and Cookies</h3>
+            <p>We use cookies and similar tracking technologies to support the operation of our website and to
+              understand how it is used.</p>
+          </div>
+
+          
+          <div className="content-section">
+            <h2>3. Use of Your Personal Data</h2>
+            <p>We use personal data to:</p>
+            <ul>
+              <li>Provide and maintain our services</li>
+              <li>Manage accounts</li>
+              <li>Communicate with you</li>
+              <li>Send marketing updates where permitted</li>
+              <li>Improve our services</li>
             </ul>
           </div>
 
           
           <div className="content-section">
-            <h2>4. Information Sharing and Disclosure</h2>
-            <p>We do not share personal information with companies, organizations, or individuals outside of our company
-              except in the following cases:</p>
-
-            <h3>4.1 With Your Consent</h3>
-            <p>We will share personal information with companies, organizations, or individuals outside of our company
-              when we have your consent to do so.</p>
-
-            <h3>4.2 For Legal Reasons</h3>
-            <p>We will share personal information if we have a good-faith belief that access, use, preservation, or
-              disclosure of the information is reasonably necessary to:</p>
-            <ul>
-              <li>Meet any applicable law, regulation, legal process, or enforceable governmental request</li>
-              <li>Enforce applicable Terms of Service</li>
-              <li>Detect, prevent, or otherwise address fraud, security, or technical issues</li>
-              <li>Protect against harm to the rights, property, or safety of our users</li>
-            </ul>
+            <h2>4. Sharing of Data</h2>
+            <p>We may share personal data with service providers and business partners, and during legal or
+              business transfers. We do not sell your personal information.</p>
           </div>
 
           
           <div className="content-section">
-            <h2>5. Data Security</h2>
-            <p>We work hard to protect our users from unauthorized access to or unauthorized alteration, disclosure, or
-              destruction of information we hold. In particular:</p>
-            <ul>
-              <li>We encrypt our services using SSL</li>
-              <li>We review our information collection, storage, and processing practices</li>
-              <li>We restrict access to personal information to employees who need that information</li>
-            </ul>
+            <h2>5. Retention of Data</h2>
+            <p>Data is retained only as long as necessary for legal and operational purposes.</p>
           </div>
 
           
           <div className="content-section">
-            <h2>6. Your Rights and Choices</h2>
-            <p>You have certain rights regarding your personal information, including:</p>
-            <ul>
-              <li>The right to access your personal information</li>
-              <li>The right to correct inaccurate information</li>
-              <li>The right to request deletion of your information</li>
-              <li>The right to restrict or object to our processing of your information</li>
-            </ul>
+            <h2>6. Security</h2>
+            <p>We apply industry-standard security practices. However, no system can be guaranteed to be 100%
+              secure.</p>
           </div>
 
           
           <div className="content-section">
-            <h2>7. Changes to This Policy</h2>
-            <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new
-              Privacy Policy on this page and updating the effective date at the top.</p>
-            <p>Your continued use of our services after any changes to this Privacy Policy constitutes your acceptance
-              of such changes.</p>
+            <h2>7. Children's Privacy</h2>
+            <p>We do not knowingly collect data from children under 13.</p>
+          </div>
+
+          
+          <div className="content-section">
+            <h2>8. Changes to This Policy</h2>
+            <p>This policy may be updated periodically. The current version will always be published on this
+              page.</p>
           </div>
         </div>
 
         
         <div className="privacy-contact" data-aos="fade-up">
           <h2>Contact Us</h2>
-          <p>If you have any questions about this Privacy Policy or our practices, please contact us:</p>
+          <p>If you have any questions about this Privacy Policy, please contact us:</p>
           <div className="contact-details">
-            <p><strong>Email:</strong> <a href="mailto:clinic@example.com">clinic@example.com</a></p>
-            <p><strong>Address:</strong> 27B Park Street, Kolkata, West Bengal 700016, India</p>
+            <p><strong>Email:</strong> <a href={`mailto:${hospitalInfo.privacyEmail}`}>{hospitalInfo.privacyEmail}</a></p>
+            <p><strong>Address:</strong> SONOSCAN HEALTHCARE PVT LTD, {hospitalInfo.address}</p>
           </div>
         </div>
 

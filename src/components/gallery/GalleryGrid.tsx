@@ -158,8 +158,8 @@ export function GalleryGrid() {
     <>
       <div className="gallery-heading">
         <div>
-          <span className="gallery-eyebrow">Inside Clinic</span>
-          <h2>Care, people and spaces</h2>
+          <span className="gallery-eyebrow">Inside Sonoscan Hospital</span>
+          <h2>Our wards, theatres and care spaces</h2>
         </div>
         <p>
           {galleryItems.length} moments across {galleryCategories.length - 1} collections — tap

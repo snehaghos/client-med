@@ -21,28 +21,30 @@ const swiperConfig: Record<string, unknown> = {
 let swiperInstances: Array<{ destroy: () => void }> = []
 let lightboxInstance: { destroy: () => void } | null = null
 
+const siteName = 'Sonoscan Hospital, Malda'
+
 const titles: Record<string, string> = {
-  '/': 'Index - Clinic Bootstrap Template',
-  '/about': 'About - Clinic Bootstrap Template',
-  '/departments': 'Departments - Clinic Bootstrap Template',
-  '/services': 'Services - Clinic Bootstrap Template',
-  '/doctors': 'Doctors - Clinic Bootstrap Template',
-  '/department-details': 'Department Details - Clinic Bootstrap Template',
-  '/service-details': 'Service Details - Clinic Bootstrap Template',
-  '/appointment': 'Appointment - Clinic Bootstrap Template',
-  '/testimonials': 'Testimonials - Clinic Bootstrap Template',
-  '/faq': 'Faq - Clinic Bootstrap Template',
-  '/gallery': 'Gallery - Clinic Bootstrap Template',
-  '/terms': 'Terms - Clinic Bootstrap Template',
-  '/privacy': 'Privacy - Clinic Bootstrap Template',
-  '/contact': 'Contact - Clinic Bootstrap Template',
-  '/search': 'Search - Clinic Bootstrap Template',
-  '/404': '404 - Clinic Bootstrap Template',
+  '/': `${siteName} | Your Health, Our Mission`,
+  '/about': `About Us | ${siteName}`,
+  '/departments': `Departments | ${siteName}`,
+  '/services': `Services | ${siteName}`,
+  '/doctors': `Doctors | ${siteName}`,
+  '/department-details': `Department Details | ${siteName}`,
+  '/service-details': `Service Details | ${siteName}`,
+  '/appointment': `Appointment | ${siteName}`,
+  '/testimonials': `Patient Stories | ${siteName}`,
+  '/faq': `FAQs | ${siteName}`,
+  '/gallery': `Gallery | ${siteName}`,
+  '/terms': `Terms & Conditions | ${siteName}`,
+  '/privacy': `Privacy Policy | ${siteName}`,
+  '/contact': `Contact Us | ${siteName}`,
+  '/search': `Search | ${siteName}`,
+  '/404': `Page Not Found | ${siteName}`,
 }
 
 export function usePageEffects(pathname: string) {
   useEffect(() => {
-    document.title = titles[pathname] ?? 'Clinic Bootstrap Template'
+    document.title = titles[pathname] ?? siteName
 
     if (window.AOS) {
       window.AOS.init({ duration: 600, easing: 'ease-in-out', once: true, mirror: false })

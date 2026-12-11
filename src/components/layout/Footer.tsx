@@ -1,5 +1,6 @@
 import type { RoutePath } from '@/components/common/AppLink'
 import { AppLink } from '@/components/common/AppLink'
+import { hospitalInfo } from '@/data/hospital'
 
 type FooterColumn = {
   title: string
@@ -8,43 +9,43 @@ type FooterColumn = {
 
 const columns: Array<FooterColumn> = [
   {
-    title: 'Studio',
+    title: 'Hospital',
     links: [
-      { label: 'Our Story', to: '/about' },
-      { label: 'Design Process', to: '/about' },
-      { label: 'Portfolio', to: '/gallery' },
-      { label: 'Case Studies', to: '/testimonials' },
-      { label: 'Awards', to: '/about' },
+      { label: 'About Us', to: '/about' },
+      { label: 'Our Doctors', to: '/doctors' },
+      { label: 'Departments', to: '/departments' },
+      { label: 'Gallery', to: '/gallery' },
+      { label: 'Contact Us', to: '/contact' },
     ],
   },
   {
-    title: 'Services',
+    title: 'Specialities',
     links: [
-      { label: 'Brand Identity', to: '/services' },
-      { label: 'Web Design', to: '/services' },
-      { label: 'Mobile Apps', to: '/services' },
-      { label: 'Digital Strategy', to: '/departments' },
-      { label: 'Consultation', to: '/appointment' },
+      { label: 'General Medicine', to: '/departments' },
+      { label: 'Critical Care & ICU', to: '/departments' },
+      { label: 'Orthopaedic & Trauma', to: '/departments' },
+      { label: 'ENT Surgery', to: '/departments' },
+      { label: 'Neurosurgery', to: '/departments' },
     ],
   },
   {
-    title: 'Resources',
+    title: 'Patient Care',
     links: [
-      { label: 'Design Blog', to: '/faq' },
-      { label: 'Style Guide', to: '/about' },
-      { label: 'Free Assets', to: '/gallery' },
-      { label: 'Tutorials', to: '/services' },
-      { label: 'Inspiration', to: '/testimonials' },
+      { label: 'Services', to: '/services' },
+      { label: 'Book Appointment', to: '/appointment' },
+      { label: 'FAQs', to: '/faq' },
+      { label: 'Patient Stories', to: '/testimonials' },
+      { label: 'Dialysis Care', to: '/departments' },
     ],
   },
   {
     title: 'Connect',
     links: [
-      { label: 'Start Project', to: '/appointment' },
-      { label: 'Schedule Call', to: '/appointment' },
-      { label: 'Join Newsletter', to: '/contact' },
-      { label: 'Follow Updates', to: '/testimonials' },
-      { label: 'Partnership', to: '/contact' },
+      { label: 'Find a Doctor', to: '/doctors' },
+      { label: 'Emergency Contact', to: '/contact' },
+      { label: 'Privacy Policy', to: '/privacy' },
+      { label: 'Terms & Conditions', to: '/terms' },
+      { label: 'Search', to: '/departments' },
     ],
   },
 ]
@@ -58,28 +59,30 @@ export function Footer() {
             <div className="col-lg-5">
               <div className="brand-section">
                 <AppLink to="/" className="logo d-flex align-items-center mb-4">
-                  <span className="sitename">Clinic</span>
+                  <span className="sitename">{hospitalInfo.name}</span>
                 </AppLink>
                 <p className="brand-description">
-                  Crafting exceptional digital experiences through thoughtful design and innovative
-                  solutions that elevate your brand presence.
+                  A unit of Sonoscan Healthcare Pvt Ltd, serving Malda and the wider region with
+                  hospital, multispecialty outdoor and diagnostic services since 1990 — quality
+                  healthcare at an affordable cost.
                 </p>
 
                 <div className="contact-info mt-5">
                   <div className="contact-item">
                     <i className="bi bi-geo-alt"></i>
-                    <span>27B Park Street, Kolkata, West Bengal 700016, India</span>
+                    <span>{hospitalInfo.address}</span>
                   </div>
                   <div className="contact-item">
                     <i className="bi bi-telephone"></i>
                     <span>
-                      <a href="tel:+913345678901">+91 33 4567 8901</a>
+                      <a href={hospitalInfo.phoneHref}>{hospitalInfo.phone}</a> /{' '}
+                      <a href={hospitalInfo.phoneAltHref}>{hospitalInfo.phoneAlt}</a>
                     </span>
                   </div>
                   <div className="contact-item">
                     <i className="bi bi-envelope"></i>
                     <span>
-                      <a href="mailto:clinic@example.com">clinic@example.com</a>
+                      <a href={`mailto:${hospitalInfo.email}`}>{hospitalInfo.email}</a>
                     </span>
                   </div>
                 </div>
@@ -117,7 +120,8 @@ export function Footer() {
               <div className="col-lg-6">
                 <div className="copyright">
                   <p>
-                    © <span className="sitename">Clinic</span>. All rights reserved.
+                    © <span className="sitename">{hospitalInfo.name}</span> (SHPL), A Unit of
+                    Sonoscan Healthcare Pvt Ltd. All rights reserved.
                   </p>
                 </div>
               </div>

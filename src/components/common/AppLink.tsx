@@ -21,11 +21,12 @@ export type RoutePath =
 type AppLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
   to: RoutePath
   children: ReactNode
+  search?: Record<string, string | undefined>
 }
 
-export function AppLink({ to, children, ...rest }: AppLinkProps) {
+export function AppLink({ to, children, search, ...rest }: AppLinkProps) {
   return (
-    <Link to={to} {...rest}>
+    <Link to={to} search={search as never} {...rest}>
       {children}
     </Link>
   )

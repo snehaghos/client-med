@@ -26,7 +26,7 @@ export default function NotFoundPage() {
 
             <p className="error-description" data-aos="fade-up" data-aos-delay="400">
               The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+              Please use the links below to find your way around the Sonoscan Hospital website.
             </p>
 
             <div className="error-actions" data-aos="fade-up" data-aos-delay="500">
@@ -63,11 +63,15 @@ export default function NotFoundPage() {
                 </AppLink>
                 <AppLink to="/gallery" className="link-item">
                   <i className="bi bi-journal-text"></i>
-                  <span>Blog</span>
+                  <span>Gallery</span>
+                </AppLink>
+                <AppLink to="/doctors" className="link-item">
+                  <i className="bi bi-person-badge"></i>
+                  <span>Doctors</span>
                 </AppLink>
                 <AppLink to="/faq" className="link-item">
                   <i className="bi bi-question-circle"></i>
-                  <span>Support</span>
+                  <span>FAQs</span>
                 </AppLink>
                 <AppLink to="/privacy" className="link-item">
                   <i className="bi bi-shield-check"></i>

@@ -1,6 +1,18 @@
 import { DoctorSearchForm } from '@/components/forms/DoctorSearchForm'
 import { AppLink } from '@/components/common/AppLink'
 import { HomeSearchSection } from '@/components/search/HomeSearchSection'
+import { doctors, hospitalInfo } from '@/data/hospital'
+
+const homeDoctors = doctors.filter((doctor) =>
+  [
+    'ujjwal-kumar-biswas',
+    'sanjay-saha',
+    'kurshid-pervej',
+    'dhruba-jyoti-satiar',
+    'bapilal-bala',
+    'priyanka-ghosh',
+  ].includes(doctor.id),
+)
 
 export default function HomePage() {
   return (
@@ -17,7 +29,7 @@ export default function HomePage() {
               <div className="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">
                 <div className="badge-item">
                   <i className="bi bi-shield-check"></i>
-                  <span>Accredited</span>
+                  <span>Since 1990</span>
                 </div>
                 <div className="badge-item">
                   <i className="bi bi-clock"></i>
@@ -25,40 +37,41 @@ export default function HomePage() {
                 </div>
                 <div className="badge-item">
                   <i className="bi bi-star-fill"></i>
-                  <span>4.9/5 Rating</span>
+                  <span>Quality Care</span>
                 </div>
               </div>
 
               <h1 data-aos="fade-right" data-aos-delay="300">
-                Excellence in <span className="highlight">Healthcare</span> With Compassionate Care
+                Your Health, Our <span className="highlight">Mission</span>
               </h1>
 
               <p className="hero-description" data-aos="fade-right" data-aos-delay="400">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et
-                dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
+                Sonoscan Hospital (SHPL), Malda brings state-of-the-art medical technology and
+                facilities closer to you, with hospital, multispecialty outdoor and diagnostic
+                services for the people of North Bengal and South Bengal.
               </p>
 
               <div className="hero-stats mb-4" data-aos="fade-right" data-aos-delay="500">
                 <div className="stat-item">
-                  <h3><span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="2" className="purecounter"></span>+</h3>
-                  <p>Years Experience</p>
+                  <h3><span data-purecounter-start="0" data-purecounter-end="36" data-purecounter-duration="2" className="purecounter"></span>+</h3>
+                  <p>Years of Service</p>
                 </div>
                 <div className="stat-item">
-                  <h3><span data-purecounter-start="0" data-purecounter-end="5000" data-purecounter-duration="2" className="purecounter"></span>+</h3>
-                  <p>Patients Treated</p>
+                  <h3><span data-purecounter-start="0" data-purecounter-end="100000" data-purecounter-duration="2" className="purecounter"></span>+</h3>
+                  <p>Patients Every Month</p>
                 </div>
                 <div className="stat-item">
-                  <h3><span data-purecounter-start="0" data-purecounter-end="50" data-purecounter-duration="2" className="purecounter"></span>+</h3>
-                  <p>Medical Experts</p>
+                  <h3><span data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="2" className="purecounter"></span></h3>
+                  <p>Locations Served</p>
                 </div>
               </div>
 
               <div className="hero-actions" data-aos="fade-right" data-aos-delay="600">
                 <AppLink to="/appointment" className="btn btn-primary">Book Appointment</AppLink>
-                <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" className="btn btn-outline glightbox">
-                  <i className="bi bi-play-circle me-2"></i>
-                  Watch Our Story
-                </a>
+                <AppLink to="/doctors" className="btn btn-outline">
+                  <i className="bi bi-person-badge me-2"></i>
+                  Find a Doctor
+                </AppLink>
               </div>
 
               <div className="emergency-contact" data-aos="fade-right" data-aos-delay="700">
@@ -66,8 +79,8 @@ export default function HomePage() {
                   <i className="bi bi-telephone-fill"></i>
                 </div>
                 <div className="emergency-info">
-                  <small>Emergency Hotline</small>
-                  <strong>+91 98300 12345</strong>
+                  <small>24x7 Emergency Support</small>
+                  <strong>{hospitalInfo.phone}</strong>
                 </div>
               </div>
             </div>
@@ -76,28 +89,21 @@ export default function HomePage() {
           <div className="col-lg-6">
             <div className="hero-visual" data-aos="fade-left" data-aos-delay="400">
               <div className="main-image">
-                <img src="/assets/img/health/staff-10.webp" alt="Modern Healthcare Facility" className="img-fluid" />
+                <img src="/assets/img/health/staff-10.webp" alt="Care team at Sonoscan Hospital" className="img-fluid" />
                 <div className="floating-card appointment-card">
                   <div className="card-icon">
                     <i className="bi bi-calendar-check"></i>
                   </div>
                   <div className="card-content">
-                    <h6>Next Available</h6>
-                    <p>Today 2:30 PM</p>
-                    <small>Dr. Sarah Johnson</small>
+                    <h6>Emergency Care</h6>
+                    <p>Open 24 Hours</p>
+                    <small>Accident &amp; Emergency</small>
                   </div>
                 </div>
                 <div className="floating-card rating-card">
                   <div className="card-content">
-                    <div className="rating-stars">
-                      <i className="bi bi-star-fill"></i>
-                      <i className="bi bi-star-fill"></i>
-                      <i className="bi bi-star-fill"></i>
-                      <i className="bi bi-star-fill"></i>
-                      <i className="bi bi-star-fill"></i>
-                    </div>
-                    <h6>4.9/5</h6>
-                    <small>1,234 Reviews</small>
+                    <h6>Since 1990</h6>
+                    <small>Your Health, Our Mission</small>
                   </div>
                 </div>
               </div>
@@ -123,27 +129,28 @@ export default function HomePage() {
         <div className="row align-items-center">
           <div className="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right" data-aos-delay="200">
             <div className="about-content">
-              <h2 className="section-heading">Compassionate Care, Advanced Medicine</h2>
-              <p className="lead-text">For over two decades, we've been dedicated to providing exceptional healthcare that
-                combines cutting-edge medical technology with the personal touch our patients deserve.</p>
+              <h2 className="section-heading">Quality Healthcare at an Affordable Cost</h2>
+              <p className="lead-text">Sonoscan began its journey in 1990 with a mission to provide quality
+                healthcare at an affordable cost for society.</p>
 
-              <p>Our multidisciplinary team of specialists works collaboratively to ensure every patient receives
-                comprehensive care tailored to their unique needs. From preventive services to complex procedures, we
-                maintain the highest standards of medical excellence while fostering an environment of trust and
-                healing.</p>
+              <p>From state-of-the-art diagnostic and multispecialty services in Malda, Sonoscan has
+                grown to reach more than one lakh patients per month across hospital, multispecialty
+                outdoor and diagnostic facilities in Kolkata, Malda, Balurghat and Gangarampur.
+                Inpatient admissions for neurosurgery, critical care and dialysis began in 2007, and
+                for general medicine, general surgery, ENT and orthopaedic surgery in 2018.</p>
 
               <div className="stats-grid">
                 <div className="stat-item">
-                  <div className="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="15000" data-purecounter-duration="1"></div>
-                  <div className="stat-label">Patients Served</div>
+                  <div className="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="1990" data-purecounter-duration="1"></div>
+                  <div className="stat-label">Serving Since</div>
                 </div>
                 <div className="stat-item">
-                  <div className="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="25" data-purecounter-duration="1"></div>
-                  <div className="stat-label">Years of Excellence</div>
+                  <div className="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="100000" data-purecounter-duration="1"></div>
+                  <div className="stat-label">Patients Per Month</div>
                 </div>
                 <div className="stat-item">
-                  <div className="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="50" data-purecounter-duration="1"></div>
-                  <div className="stat-label">Medical Specialists</div>
+                  <div className="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="1"></div>
+                  <div className="stat-label">Locations</div>
                 </div>
               </div>
 
@@ -156,7 +163,7 @@ export default function HomePage() {
           <div className="col-lg-6" data-aos="fade-left" data-aos-delay="300">
             <div className="about-visual">
               <div className="main-image">
-                <img src="/assets/img/health/facilities-9.webp" alt="Modern medical facility" className="img-fluid" />
+                <img src="/assets/img/health/facilities-9.webp" alt="Sonoscan Hospital facilities" className="img-fluid" />
               </div>
               <div className="floating-card">
                 <div className="card-content">
@@ -165,13 +172,13 @@ export default function HomePage() {
                   </div>
                   <div className="card-text">
                     <h4>24/7 Emergency Care</h4>
-                    <p>Always here when you need us most</p>
+                    <p>Accident, ambulance and emergency services</p>
                   </div>
                 </div>
               </div>
               <div className="experience-badge">
                 <div className="badge-content">
-                  <span className="years">25+</span>
+                  <span className="years">36+</span>
                   <span className="text">Years of Trusted Care</span>
                 </div>
               </div>
@@ -188,8 +195,8 @@ export default function HomePage() {
 
       
       <div className="container section-title" data-aos="fade-up">
-        <h2>Featured Departments</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <h2>Our Specialities</h2>
+        <p>General Medicine, Critical Care, Orthopaedics, ENT, Neurosurgery and Dialysis under one roof</p>
       </div>
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
@@ -200,23 +207,23 @@ export default function HomePage() {
             <div className="specialty-card">
               <div className="specialty-content">
                 <div className="specialty-meta">
-                  <span className="specialty-label">Specialized Care</span>
+                  <span className="specialty-label">Multispecialty OPD</span>
                 </div>
-                <h3>Cardiovascular Medicine</h3>
-                <p>Advanced diagnostic imaging and interventional procedures for comprehensive heart health management
-                  with personalized treatment protocols.</p>
+                <h3>General Medicine</h3>
+                <p>Multi-disciplinary outpatient consultation services with experienced physicians
+                  and specialists, supported by hospital and diagnostic facilities.</p>
                 <div className="specialty-features">
-                  <span><i className="bi bi-check-circle-fill"></i>24/7 Emergency Cardiac Care</span>
-                  <span><i className="bi bi-check-circle-fill"></i>Minimally Invasive Procedures</span>
+                  <span><i className="bi bi-check-circle-fill"></i>General OPD</span>
+                  <span><i className="bi bi-check-circle-fill"></i>Chronic Disease Care</span>
                 </div>
-                <AppLink to="/department-details" className="specialty-link">
-                  Explore Cardiology <i className="bi bi-arrow-right"></i>
+                <AppLink to="/department-details" search={{ dept: 'general-medicine' }} className="specialty-link">
+                  Explore General Medicine <i className="bi bi-arrow-right"></i>
                 </AppLink>
               </div>
               <div className="specialty-visual">
-                <img src="/assets/img/health/cardiology-1.webp" alt="Cardiovascular Medicine" className="img-fluid" />
+                <img src="/assets/img/health/consultation-4.webp" alt="General Medicine" className="img-fluid" />
                 <div className="visual-overlay">
-                  <i className="bi bi-heart-pulse"></i>
+                  <i className="bi bi-clipboard2-pulse"></i>
                 </div>
               </div>
             </div>
@@ -226,23 +233,23 @@ export default function HomePage() {
             <div className="specialty-card">
               <div className="specialty-content">
                 <div className="specialty-meta">
-                  <span className="specialty-label">Expert Care</span>
+                  <span className="specialty-label">24x7 Critical Support</span>
                 </div>
-                <h3>Neurological Sciences</h3>
-                <p>Cutting-edge neuroimaging and neurosurgical expertise for complex brain and spinal cord conditions
-                  with innovative treatment approaches.</p>
+                <h3>Critical Care &amp; ICU</h3>
+                <p>Life support, trauma support and continuous monitoring for critically ill and
+                  post-operative patients, with a multidisciplinary critical care team.</p>
                 <div className="specialty-features">
-                  <span><i className="bi bi-check-circle-fill"></i>Advanced Brain Imaging</span>
-                  <span><i className="bi bi-check-circle-fill"></i>Robotic Surgery</span>
+                  <span><i className="bi bi-check-circle-fill"></i>HDU Facilities</span>
+                  <span><i className="bi bi-check-circle-fill"></i>Round-the-Clock Supervision</span>
                 </div>
-                <AppLink to="/department-details" className="specialty-link">
-                  Explore Neurology <i className="bi bi-arrow-right"></i>
+                <AppLink to="/department-details" search={{ dept: 'icu' }} className="specialty-link">
+                  Explore Critical Care <i className="bi bi-arrow-right"></i>
                 </AppLink>
               </div>
               <div className="specialty-visual">
-                <img src="/assets/img/health/neurology-4.webp" alt="Neurological Sciences" className="img-fluid" />
+                <img src="/assets/img/health/emergency-1.webp" alt="Critical Care and ICU" className="img-fluid" />
                 <div className="visual-overlay">
-                  <i className="bi bi-cpu"></i>
+                  <i className="bi bi-heart-pulse"></i>
                 </div>
               </div>
             </div>
@@ -251,51 +258,51 @@ export default function HomePage() {
           <div className="col-lg-4" data-aos="fade-up" data-aos-delay="100">
             <div className="department-highlight">
               <div className="highlight-icon">
-                <i className="bi bi-shield-plus"></i>
+                <i className="bi bi-bone"></i>
               </div>
-              <h4>Orthopedic Surgery</h4>
-              <p>Comprehensive musculoskeletal care utilizing advanced arthroscopic techniques and joint replacement
-                procedures.</p>
+              <h4>Orthopaedic &amp; Trauma</h4>
+              <p>Restorative orthopaedic surgery with a focus on joint replacement, arthroscopy and
+                complex trauma management.</p>
               <ul className="highlight-list">
-                <li>Sports Medicine</li>
-                <li>Joint Replacement</li>
-                <li>Spine Surgery</li>
+                <li>Knee &amp; Hip Replacement</li>
+                <li>Arthroscopy</li>
+                <li>Spine Care</li>
               </ul>
-              <AppLink to="/department-details" className="highlight-cta">Learn More</AppLink>
+              <AppLink to="/department-details" search={{ dept: 'orthopaedic' }} className="highlight-cta">Learn More</AppLink>
             </div>
           </div>
 
           <div className="col-lg-4" data-aos="fade-up" data-aos-delay="200">
             <div className="department-highlight">
               <div className="highlight-icon">
-                <i className="bi bi-people"></i>
+                <i className="bi bi-brain"></i>
               </div>
-              <h4>Pediatric Care</h4>
-              <p>Child-centered healthcare services from newborn to adolescence with family-focused treatment
-                approaches.</p>
+              <h4>Neurosurgery</h4>
+              <p>Advanced surgical care for brain, spine and nervous system disorders, supported by
+                dedicated ICU and critical care facilities.</p>
               <ul className="highlight-list">
-                <li>Neonatal Intensive Care</li>
-                <li>Developmental Pediatrics</li>
-                <li>Pediatric Surgery</li>
+                <li>Brain &amp; Spine Surgery</li>
+                <li>Neurotrauma Care</li>
+                <li>Neurocritical Care</li>
               </ul>
-              <AppLink to="/department-details" className="highlight-cta">Learn More</AppLink>
+              <AppLink to="/department-details" search={{ dept: 'neurosurgery' }} className="highlight-cta">Learn More</AppLink>
             </div>
           </div>
 
           <div className="col-lg-4" data-aos="fade-up" data-aos-delay="300">
             <div className="department-highlight">
               <div className="highlight-icon">
-                <i className="bi bi-activity"></i>
+                <i className="bi bi-droplet"></i>
               </div>
-              <h4>Cancer Treatment</h4>
-              <p>Multidisciplinary oncology program offering personalized cancer care with latest therapeutic
-                innovations.</p>
+              <h4>Dialysis Care</h4>
+              <p>A modern dialysis unit with 20 machines, a dedicated seropositive facility and
+                around 50 sessions per day.</p>
               <ul className="highlight-list">
-                <li>Precision Medicine</li>
-                <li>Immunotherapy</li>
-                <li>Radiation Oncology</li>
+                <li>Haemodialysis</li>
+                <li>Seropositive Facility</li>
+                <li>Infection Control</li>
               </ul>
-              <AppLink to="/department-details" className="highlight-cta">Learn More</AppLink>
+              <AppLink to="/department-details" search={{ dept: 'dialysis' }} className="highlight-cta">Learn More</AppLink>
             </div>
           </div>
 
@@ -305,15 +312,15 @@ export default function HomePage() {
           <div className="row align-items-center">
             <div className="col-lg-8">
               <div className="emergency-content">
-                <h3>Emergency Services Available 24/7</h3>
-                <p>Our emergency department is equipped with state-of-the-art technology and staffed by board-certified
-                  emergency physicians ready to provide immediate care.</p>
+                <h3>24x7 Accident &amp; Emergency Services</h3>
+                <p>Our hospital is equipped with modern technology and staffed by senior consultants,
+                  surgeons and trained paramedics ready to provide immediate care.</p>
               </div>
             </div>
             <div className="col-lg-4 text-lg-end">
-              <a href="tel:+919830012346" className="emergency-btn">
+              <a href={hospitalInfo.phoneHref} className="emergency-btn">
                 <i className="bi bi-telephone-fill"></i>
-                Call Emergency: +91 98300 12346
+                Call Emergency: {hospitalInfo.phone}
               </a>
             </div>
           </div>
@@ -328,8 +335,8 @@ export default function HomePage() {
 
       
       <div className="container section-title" data-aos="fade-up">
-        <h2>Featured Services</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <h2>Our Facilities</h2>
+        <p>Round-the-clock patient care, emergency, ambulance and dialysis services</p>
       </div>
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
@@ -339,18 +346,19 @@ export default function HomePage() {
           <div className="col-lg-8" data-aos="fade-right" data-aos-delay="200">
             <div className="featured-service-main">
               <div className="service-image-wrapper">
-                <img src="/assets/img/health/consultation-4.webp" alt="Premier Healthcare Services" className="img-fluid" loading="lazy" />
+                <img src="/assets/img/health/facilities-6.webp" alt="Sonoscan Hospital patient care" className="img-fluid" loading="lazy" />
                 <div className="service-overlay">
                   <div className="service-badge">
                     <i className="bi bi-heart-pulse"></i>
-                    <span>Emergency Care</span>
+                    <span>Patient Care</span>
                   </div>
                 </div>
               </div>
               <div className="service-details">
-                <h2>Comprehensive Healthcare Excellence</h2>
-                <p>Mauris blandit aliquet elit, eget tincidunt nibh pulvinar a. Vestibulum ante ipsum primis in faucibus
-                  orci luctus et ultrices posuere cubilia curae donec velit neque.</p>
+                <h2>Hospital, Outdoor &amp; Diagnostic Services</h2>
+                <p>Sonoscan Hospital combines hospital care with multispecialty outdoor and diagnostic
+                  services, bringing state-of-the-art medical technology closer to the community it
+                  serves.</p>
                 <AppLink to="/services" className="main-cta">Explore Our Services</AppLink>
               </div>
             </div>
@@ -361,36 +369,34 @@ export default function HomePage() {
 
               <div className="service-item" data-aos="fade-up" data-aos-delay="400">
                 <div className="service-icon-wrapper">
-                  <i className="bi bi-capsule"></i>
+                  <i className="bi bi-truck"></i>
                 </div>
                 <div className="service-info">
-                  <h4>Dermatology Clinic</h4>
-                  <p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>
-                  <AppLink to="/service-details" className="service-link">Learn More</AppLink>
+                  <h4>24x7 Ambulance</h4>
+                  <p>Ambulance services available around the clock for accident and emergency cases.</p>
+                  <AppLink to="/services" className="service-link">Learn More</AppLink>
                 </div>
               </div>
 
               <div className="service-item" data-aos="fade-up" data-aos-delay="500">
                 <div className="service-icon-wrapper">
-                  <i className="bi bi-bandaid"></i>
+                  <i className="bi bi-telephone"></i>
                 </div>
                 <div className="service-info">
-                  <h4>Surgery Center</h4>
-                  <p>Donec rutrum congue leo eget malesuada curabitur arcu erat accumsan id imperdiet et porttitor at
-                    sem.</p>
-                  <AppLink to="/service-details" className="service-link">Learn More</AppLink>
+                  <h4>Patient Care Call Center</h4>
+                  <p>A 24x7 call center to help patients with appointments and hospital enquiries.</p>
+                  <AppLink to="/contact" className="service-link">Learn More</AppLink>
                 </div>
               </div>
 
               <div className="service-item" data-aos="fade-up" data-aos-delay="600">
                 <div className="service-icon-wrapper">
-                  <i className="bi bi-activity"></i>
+                  <i className="bi bi-droplet"></i>
                 </div>
                 <div className="service-info">
-                  <h4>Diagnostics Lab</h4>
-                  <p>Vestibulum ac diam sit amet quam vehicula elementum sed sit amet dui cras ultricies ligula sed
-                    magna.</p>
-                  <AppLink to="/service-details" className="service-link">Learn More</AppLink>
+                  <h4>Dialysis</h4>
+                  <p>Advanced dialysis facilities with 20 machines and around 50 sessions per day.</p>
+                  <AppLink to="/services" className="service-link">Learn More</AppLink>
                 </div>
               </div>
 
@@ -405,11 +411,11 @@ export default function HomePage() {
             <div className="col-lg-3 col-md-6">
               <div className="specialty-card">
                 <div className="specialty-image">
-                  <img src="/assets/img/health/maternal-2.webp" alt="Maternal Care" className="img-fluid" loading="lazy" />
+                  <img src="/assets/img/health/consultation-4.webp" alt="General Medicine" className="img-fluid" loading="lazy" />
                 </div>
                 <div className="specialty-content">
-                  <h5>Maternal Care</h5>
-                  <span>Expert pregnancy &amp; delivery support</span>
+                  <h5>General Medicine</h5>
+                  <span>Outpatient &amp; chronic care</span>
                 </div>
               </div>
             </div>
@@ -417,23 +423,11 @@ export default function HomePage() {
             <div className="col-lg-3 col-md-6">
               <div className="specialty-card">
                 <div className="specialty-image">
-                  <img src="/assets/img/health/vaccination-3.webp" alt="Vaccination" className="img-fluid" loading="lazy" />
-                </div>
-                <div className="specialty-content">
-                  <h5>Vaccination</h5>
-                  <span>Complete immunization programs</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-3 col-md-6">
-              <div className="specialty-card">
-                <div className="specialty-image">
-                  <img src="/assets/img/health/emergency-1.webp" alt="Emergency Care" className="img-fluid" loading="lazy" />
+                  <img src="/assets/img/health/emergency-2.webp" alt="Emergency Care" className="img-fluid" loading="lazy" />
                 </div>
                 <div className="specialty-content">
                   <h5>Emergency Care</h5>
-                  <span>24/7 critical care services</span>
+                  <span>24x7 accident &amp; emergency</span>
                 </div>
               </div>
             </div>
@@ -441,11 +435,23 @@ export default function HomePage() {
             <div className="col-lg-3 col-md-6">
               <div className="specialty-card">
                 <div className="specialty-image">
-                  <img src="/assets/img/health/facilities-6.webp" alt="Advanced Tech" className="img-fluid" loading="lazy" />
+                  <img src="/assets/img/health/neurology-3.webp" alt="Neurosurgery" className="img-fluid" loading="lazy" />
+                </div>
+                <div className="specialty-content">
+                  <h5>Neurosurgery</h5>
+                  <span>Brain &amp; spine surgery</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="col-lg-3 col-md-6">
+              <div className="specialty-card">
+                <div className="specialty-image">
+                  <img src="/assets/img/health/facilities-9.webp" alt="Advanced Technology" className="img-fluid" loading="lazy" />
                 </div>
                 <div className="specialty-content">
                   <h5>Advanced Technology</h5>
-                  <span>State-of-the-art medical equipment</span>
+                  <span>Modern medical equipment</span>
                 </div>
               </div>
             </div>
@@ -463,7 +469,7 @@ export default function HomePage() {
       
       <div className="container section-title" data-aos="fade-up">
         <h2>Find A Doctor</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <p>Experienced specialists you can trust at Sonoscan Hospital</p>
       </div>
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
@@ -471,8 +477,8 @@ export default function HomePage() {
         <div className="row justify-content-center mb-5" data-aos="fade-up" data-aos-delay="200">
           <div className="col-lg-8 text-center">
             <div className="search-section">
-              <h3 className="search-title">Find Your Perfect Healthcare Provider</h3>
-              <p className="search-subtitle">Search through our comprehensive directory of experienced medical professionals
+              <h3 className="search-title">Find Your Healthcare Provider</h3>
+              <p className="search-subtitle">Search our panel of consultants and specialists by name or speciality
               </p>
               <DoctorSearchForm />
             </div>
@@ -480,198 +486,32 @@ export default function HomePage() {
         </div>
 
         <div className="doctors-grid" data-aos="fade-up" data-aos-delay="300">
-          <div className="doctor-profile" data-aos="zoom-in" data-aos-delay="100">
-            <div className="profile-header">
-              <div className="doctor-avatar">
-                <img src="/assets/img/health/staff-2.webp" alt="Dr. Amanda Foster" className="img-fluid" />
-                <div className="status-indicator available"></div>
-              </div>
-              <div className="doctor-details">
-                <h4>Dr. Amanda Foster</h4>
-                <span className="specialty-tag">Cardiology Specialist</span>
-                <div className="experience-info">
-                  <i className="bi bi-award"></i>
-                  <span>14 years experience</span>
+          {homeDoctors.map((doctor, index) => (
+            <div className="doctor-profile" data-aos="zoom-in" data-aos-delay={String(100 + index * 100)} key={doctor.id}>
+              <div className="profile-header">
+                <div className="doctor-avatar">
+                  <img src="/assets/img/logo.webp" alt="Sonoscan Hospital" className="img-fluid" />
+                  <div className="status-indicator available"></div>
+                </div>
+                <div className="doctor-details">
+                  <h4>{doctor.name}</h4>
+                  <span className="specialty-tag">{doctor.specialty}</span>
+                  <div className="experience-info">
+                    <i className="bi bi-award"></i>
+                    <span>{doctor.qualification}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div className="rating-section">
-              <div className="stars">
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
+              <div className="rating-section">
+                <span className="rating-score">{doctor.branch}</span>
+                <span className="review-count">Sonoscan Hospital</span>
               </div>
-              <span className="rating-score">4.9</span>
-              <span className="review-count">(127 reviews)</span>
-            </div>
-            <div className="action-buttons">
-              <AppLink to="/doctors" className="btn-secondary">View Details</AppLink>
-              <AppLink to="/appointment" className="btn-primary">Book Now</AppLink>
-            </div>
-          </div>
-
-          <div className="doctor-profile" data-aos="zoom-in" data-aos-delay="200">
-            <div className="profile-header">
-              <div className="doctor-avatar">
-                <img src="/assets/img/health/staff-6.webp" alt="Dr. Marcus Johnson" className="img-fluid" />
-                <div className="status-indicator busy"></div>
-              </div>
-              <div className="doctor-details">
-                <h4>Dr. Marcus Johnson</h4>
-                <span className="specialty-tag">Neurology Expert</span>
-                <div className="experience-info">
-                  <i className="bi bi-award"></i>
-                  <span>16 years experience</span>
-                </div>
+              <div className="action-buttons">
+                <AppLink to="/doctors" className="btn-secondary">View Details</AppLink>
+                <AppLink to="/appointment" className="btn-primary">Book Now</AppLink>
               </div>
             </div>
-            <div className="rating-section">
-              <div className="stars">
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-half"></i>
-              </div>
-              <span className="rating-score">4.8</span>
-              <span className="review-count">(89 reviews)</span>
-            </div>
-            <div className="action-buttons">
-              <AppLink to="/doctors" className="btn-secondary">View Details</AppLink>
-              <AppLink to="/appointment" className="btn-primary">Schedule</AppLink>
-            </div>
-          </div>
-
-          <div className="doctor-profile" data-aos="zoom-in" data-aos-delay="300">
-            <div className="profile-header">
-              <div className="doctor-avatar">
-                <img src="/assets/img/health/staff-4.webp" alt="Dr. Rachel Williams" className="img-fluid" />
-                <div className="status-indicator available"></div>
-              </div>
-              <div className="doctor-details">
-                <h4>Dr. Rachel Williams</h4>
-                <span className="specialty-tag">Pediatrics Care</span>
-                <div className="experience-info">
-                  <i className="bi bi-award"></i>
-                  <span>11 years experience</span>
-                </div>
-              </div>
-            </div>
-            <div className="rating-section">
-              <div className="stars">
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-              </div>
-              <span className="rating-score">5.0</span>
-              <span className="review-count">(203 reviews)</span>
-            </div>
-            <div className="action-buttons">
-              <AppLink to="/doctors" className="btn-secondary">View Details</AppLink>
-              <AppLink to="/appointment" className="btn-primary">Book Now</AppLink>
-            </div>
-          </div>
-
-          <div className="doctor-profile" data-aos="zoom-in" data-aos-delay="400">
-            <div className="profile-header">
-              <div className="doctor-avatar">
-                <img src="/assets/img/health/staff-8.webp" alt="Dr. David Chen" className="img-fluid" />
-                <div className="status-indicator offline"></div>
-              </div>
-              <div className="doctor-details">
-                <h4>Dr. David Chen</h4>
-                <span className="specialty-tag">Orthopedic Surgery</span>
-                <div className="experience-info">
-                  <i className="bi bi-award"></i>
-                  <span>22 years experience</span>
-                </div>
-              </div>
-            </div>
-            <div className="rating-section">
-              <div className="stars">
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-half"></i>
-              </div>
-              <span className="rating-score">4.7</span>
-              <span className="review-count">(156 reviews)</span>
-            </div>
-            <div className="action-buttons">
-              <AppLink to="/doctors" className="btn-secondary">View Details</AppLink>
-              <AppLink to="/appointment" className="btn-primary">Schedule</AppLink>
-            </div>
-          </div>
-
-          <div className="doctor-profile" data-aos="zoom-in" data-aos-delay="500">
-            <div className="profile-header">
-              <div className="doctor-avatar">
-                <img src="/assets/img/health/staff-11.webp" alt="Dr. Victoria Torres" className="img-fluid" />
-                <div className="status-indicator available"></div>
-              </div>
-              <div className="doctor-details">
-                <h4>Dr. Victoria Torres</h4>
-                <span className="specialty-tag">Dermatology Care</span>
-                <div className="experience-info">
-                  <i className="bi bi-award"></i>
-                  <span>9 years experience</span>
-                </div>
-              </div>
-            </div>
-            <div className="rating-section">
-              <div className="stars">
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star"></i>
-              </div>
-              <span className="rating-score">4.5</span>
-              <span className="review-count">(74 reviews)</span>
-            </div>
-            <div className="action-buttons">
-              <AppLink to="/doctors" className="btn-secondary">View Details</AppLink>
-              <AppLink to="/appointment" className="btn-primary">Book Now</AppLink>
-            </div>
-          </div>
-
-          <div className="doctor-profile" data-aos="zoom-in" data-aos-delay="600">
-            <div className="profile-header">
-              <div className="doctor-avatar">
-                <img src="/assets/img/health/staff-14.webp" alt="Dr. Benjamin Lee" className="img-fluid" />
-                <div className="status-indicator available"></div>
-              </div>
-              <div className="doctor-details">
-                <h4>Dr. Benjamin Lee</h4>
-                <span className="specialty-tag">Oncology Treatment</span>
-                <div className="experience-info">
-                  <i className="bi bi-award"></i>
-                  <span>19 years experience</span>
-                </div>
-              </div>
-            </div>
-            <div className="rating-section">
-              <div className="stars">
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-                <i className="bi bi-star-fill"></i>
-              </div>
-              <span className="rating-score">4.9</span>
-              <span className="review-count">(194 reviews)</span>
-            </div>
-            <div className="action-buttons">
-              <AppLink to="/doctors" className="btn-secondary">View Details</AppLink>
-              <AppLink to="/appointment" className="btn-primary">Schedule</AppLink>
-            </div>
-          </div>
-
+          ))}
         </div>
 
         <div className="text-center mt-5" data-aos="fade-up" data-aos-delay="700">
@@ -695,9 +535,10 @@ export default function HomePage() {
 
             <div className="col-lg-6">
               <div className="content-wrapper" data-aos="fade-up" data-aos-delay="200">
-                <h1>Excellence in Medical Care, Every Day</h1>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore
-                  et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+                <h1>Quality Healthcare, Closer to You</h1>
+                <p>For more than 36 years Sonoscan has worked to bring state-of-the-art medical
+                  technologies and facilities closer to the people it serves, with accuracy,
+                  sincerity and integrity.</p>
 
                 <div className="cta-wrapper">
                   <AppLink to="/appointment" className="primary-cta">
@@ -714,7 +555,7 @@ export default function HomePage() {
 
             <div className="col-lg-6">
               <div className="image-container" data-aos="fade-left" data-aos-delay="300">
-                <img src="/assets/img/health/facilities-9.webp" alt="Medical Excellence" className="img-fluid" />
+                <img src="/assets/img/health/facilities-9.webp" alt="Sonoscan Hospital" className="img-fluid" />
               </div>
             </div>
 
@@ -731,8 +572,8 @@ export default function HomePage() {
                   <i className="bi bi-shield-check"></i>
                 </div>
                 <h3>Advanced Technology</h3>
-                <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est
-                  laborum.</p>
+                <p>Anaesthesia workstations, surgical imaging, ventilators, defibrillators and fully
+                  automatic high-speed sterilization.</p>
               </div>
             </div>
 
@@ -742,8 +583,8 @@ export default function HomePage() {
                   <i className="bi bi-clock"></i>
                 </div>
                 <h3>24/7 Availability</h3>
-                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur
-                  excepteur.</p>
+                <p>Round-the-clock emergency, pharmacy and diagnostic services, with ambulance and
+                  patient care call center support.</p>
               </div>
             </div>
 
@@ -753,8 +594,8 @@ export default function HomePage() {
                   <i className="bi bi-people"></i>
                 </div>
                 <h3>Expert Team</h3>
-                <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium
-                  totam rem.</p>
+                <p>A dedicated team of senior consultants, surgeons and trained paramedics serving
+                  patients across the Sonoscan network.</p>
               </div>
             </div>
 
@@ -768,16 +609,16 @@ export default function HomePage() {
             <div className="col-lg-8">
               <div className="contact-content" data-aos="fade-up" data-aos-delay="200">
                 <h2>Need Immediate Medical Assistance?</h2>
-                <p>Our emergency response team is available around the clock to provide immediate medical support when
-                  you need it most.</p>
+                <p>Our accident and emergency services and ambulance service are available around the
+                  clock when you need them most.</p>
               </div>
             </div>
 
             <div className="col-lg-4">
               <div className="contact-actions" data-aos="fade-up" data-aos-delay="300">
-                <a href="tel:+919830012346" className="emergency-call">
+                <a href={hospitalInfo.phoneHref} className="emergency-call">
                   <i className="bi bi-telephone"></i>
-                  <span>+91 98300 12346</span>
+                  <span>{hospitalInfo.phone}</span>
                 </a>
                 <AppLink to="/contact" className="contact-link">Find Location</AppLink>
               </div>

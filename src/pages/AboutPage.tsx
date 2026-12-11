@@ -1,11 +1,12 @@
 import { PageTitle } from '@/components/common/PageTitle'
+import { branches, hospitalInfo, technologyInfrastructure } from '@/data/hospital'
 
 export default function AboutPage() {
   return (
 <main className="main">
 
     
-    <PageTitle heading="About" current="About" />
+    <PageTitle heading="About Sonoscan" current="About" />
 
     
     <section id="about" className="about section">
@@ -15,27 +16,29 @@ export default function AboutPage() {
         <div className="row align-items-center">
           <div className="col-lg-6" data-aos="fade-right" data-aos-delay="100">
             <div className="about-content">
-              <h2>Compassionate Care for Every Family</h2>
-              <p className="lead">For over two decades, we have been dedicated to providing exceptional healthcare services
-                to our community. Our commitment goes beyond medical treatment—we believe in building lasting
-                relationships with our patients and their families.</p>
+              <h2>Quality Healthcare at an Affordable Cost</h2>
+              <p className="lead">Sonoscan, one of the best diagnostic chains in West Bengal, started its
+                journey with a mission to provide quality healthcare at an affordable cost for society.</p>
 
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
-                dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                ex ea commodo consequat.</p>
+              <p>It initiated state-of-the-art diagnostic and multispecialty services in 1990 at
+                Malda, with a full-time panel of reputed radiologists, pathologists and highly
+                experienced paramedics. With the growth of medical demand, inpatient admissions for
+                neurosurgery, critical care and dialysis began in 2007, followed by general medicine,
+                general surgery, ENT and orthopaedic surgery in 2018. Today Sonoscan treats more than
+                one lakh patients per month.</p>
 
               <div className="stats-grid">
                 <div className="stat-item">
-                  <span className="stat-number" data-purecounter-start="0" data-purecounter-end="15000" data-purecounter-duration="2">15000</span>
-                  <span className="stat-label">Patients Treated</span>
+                  <span className="stat-number" data-purecounter-start="0" data-purecounter-end="1990" data-purecounter-duration="2">1990</span>
+                  <span className="stat-label">Started in Malda</span>
                 </div>
                 <div className="stat-item">
-                  <span className="stat-number" data-purecounter-start="0" data-purecounter-end="25" data-purecounter-duration="2">25</span>
-                  <span className="stat-label">Years Experience</span>
+                  <span className="stat-number" data-purecounter-start="0" data-purecounter-end="100000" data-purecounter-duration="2">100000</span>
+                  <span className="stat-label">Patients Per Month</span>
                 </div>
                 <div className="stat-item">
-                  <span className="stat-number" data-purecounter-start="0" data-purecounter-end="50" data-purecounter-duration="2">50</span>
-                  <span className="stat-label">Medical Specialists</span>
+                  <span className="stat-number" data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="2">5</span>
+                  <span className="stat-label">Locations</span>
                 </div>
               </div>
             </div>
@@ -43,9 +46,9 @@ export default function AboutPage() {
 
           <div className="col-lg-6" data-aos="fade-left" data-aos-delay="200">
             <div className="image-wrapper">
-              <img src="/assets/img/health/facilities-6.webp" className="img-fluid main-image" alt="Healthcare facility" />
+              <img src="/assets/img/health/facilities-6.webp" className="img-fluid main-image" alt="Sonoscan Hospital" />
               <div className="floating-image" data-aos="zoom-in" data-aos-delay="400">
-                <img src="/assets/img/health/staff-8.webp" className="img-fluid" alt="Medical team" />
+                <img src="/assets/img/health/staff-8.webp" className="img-fluid" alt="Sonoscan care team" />
               </div>
             </div>
           </div>
@@ -54,9 +57,9 @@ export default function AboutPage() {
         <div className="values-section" data-aos="fade-up" data-aos-delay="300">
           <div className="row">
             <div className="col-lg-12 text-center">
-              <h3>Our Core Values</h3>
-              <p className="section-description">These principles guide everything we do in our commitment to exceptional
-                healthcare</p>
+              <h3>Our Mission &amp; Values</h3>
+              <p className="section-description">These principles guide everything we do in our commitment to
+                accessible, affordable healthcare</p>
             </div>
           </div>
 
@@ -67,7 +70,8 @@ export default function AboutPage() {
                   <i className="bi bi-heart-pulse"></i>
                 </div>
                 <h4>Compassion</h4>
-                <p>Providing care with empathy and understanding for every patient's unique needs and circumstances.</p>
+                <p>We strive to bring world-class healthcare services closer to patients and their
+                  families, with the dedicated service that is our legacy.</p>
               </div>
             </div>
 
@@ -76,8 +80,9 @@ export default function AboutPage() {
                 <div className="value-icon">
                   <i className="bi bi-shield-check"></i>
                 </div>
-                <h4>Excellence</h4>
-                <p>Maintaining the highest standards of medical care through continuous learning and innovation.</p>
+                <h4>Accuracy</h4>
+                <p>Our diagnostic and hospital services are supported by qualified specialists and
+                  well-experienced paramedics.</p>
               </div>
             </div>
 
@@ -87,7 +92,8 @@ export default function AboutPage() {
                   <i className="bi bi-people"></i>
                 </div>
                 <h4>Integrity</h4>
-                <p>Building trust through honest communication and ethical practices in all our interactions.</p>
+                <p>We continue our journey with commitment and assurance to provide the best affordable
+                  services with sincerity and integrity.</p>
               </div>
             </div>
 
@@ -97,7 +103,8 @@ export default function AboutPage() {
                   <i className="bi bi-lightbulb"></i>
                 </div>
                 <h4>Innovation</h4>
-                <p>Embracing cutting-edge technology and treatments to improve patient outcomes.</p>
+                <p>We keep upgrading our expertise and technology so that advanced care remains
+                  accessible to all patients.</p>
               </div>
             </div>
           </div>
@@ -106,37 +113,51 @@ export default function AboutPage() {
         <div className="certifications-section" data-aos="fade-up" data-aos-delay="400">
           <div className="row">
             <div className="col-lg-12 text-center">
-              <h3>Accreditations &amp; Certifications</h3>
-              <p className="section-description">Recognized by leading healthcare organizations for our commitment to
-                quality care</p>
+              <h3>Our Healthcare Network</h3>
+              <p className="section-description">Hospital, multispecialty outdoor and diagnostic services across
+                the Sonoscan network</p>
             </div>
           </div>
 
           <div className="row justify-content-center">
-            <div className="col-lg-2 col-md-3 col-sm-4 col-6" data-aos="zoom-in" data-aos-delay="100">
-              <div className="certification-item">
-                <img src="/assets/img/clients/clients-1.webp" className="img-fluid" alt="Healthcare certification" />
+            {branches.map((branch, index) => (
+              <div className="col-lg-2 col-md-3 col-sm-4 col-6" data-aos="zoom-in" data-aos-delay={String(100 + index * 100)} key={branch.name}>
+                <div className="certification-item">
+                  <span>{branch.name}</span>
+                </div>
               </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="values-section" data-aos="fade-up" data-aos-delay="450">
+          <div className="row">
+            <div className="col-lg-12 text-center">
+              <h3>Technological Infrastructure</h3>
+              <p className="section-description">Our operating theatres and wards are equipped with
+                industry-leading machinery</p>
             </div>
-            <div className="col-lg-2 col-md-3 col-sm-4 col-6" data-aos="zoom-in" data-aos-delay="200">
-              <div className="certification-item">
-                <img src="/assets/img/clients/clients-2.webp" className="img-fluid" alt="Medical accreditation" />
+          </div>
+
+          <div className="row">
+            {technologyInfrastructure.slice(0, 4).map((item, index) => (
+              <div className="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay={String(100 + index * 100)} key={item.label}>
+                <div className="value-item">
+                  <div className="value-icon">
+                    <i className={item.icon}></i>
+                  </div>
+                  <h4>{item.label}</h4>
+                  <p>{item.title}</p>
+                </div>
               </div>
-            </div>
-            <div className="col-lg-2 col-md-3 col-sm-4 col-6" data-aos="zoom-in" data-aos-delay="300">
-              <div className="certification-item">
-                <img src="/assets/img/clients/clients-3.webp" className="img-fluid" alt="Healthcare certification" />
-              </div>
-            </div>
-            <div className="col-lg-2 col-md-3 col-sm-4 col-6" data-aos="zoom-in" data-aos-delay="400">
-              <div className="certification-item">
-                <img src="/assets/img/clients/clients-4.webp" className="img-fluid" alt="Medical certification" />
-              </div>
-            </div>
-            <div className="col-lg-2 col-md-3 col-sm-4 col-6" data-aos="zoom-in" data-aos-delay="500">
-              <div className="certification-item">
-                <img src="/assets/img/clients/clients-5.webp" className="img-fluid" alt="Healthcare accreditation" />
-              </div>
+            ))}
+          </div>
+
+          <div className="row justify-content-center mt-3">
+            <div className="col-lg-8 text-center">
+              <p className="section-description">
+                Sonoscan Hospital, {hospitalInfo.addressShort} — {hospitalInfo.tagline}.
+              </p>
             </div>
           </div>
         </div>

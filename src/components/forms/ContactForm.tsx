@@ -76,7 +76,7 @@ export function ContactForm() {
     } catch (error) {
       if (error instanceof FormBackendUnavailableError) {
         setMessage(
-          'This contact form is not connected to a server in this build. Please email clinic@example.com or call +91 33 4567 8900.',
+          'This contact form is not connected to a server in this build. Please email info@sonoscanhospital.com or call 9775992733 / 9775992744.',
         )
       } else {
         setMessage('Your message could not be sent. Please try again.')

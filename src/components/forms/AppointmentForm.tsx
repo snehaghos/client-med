@@ -91,7 +91,7 @@ export function AppointmentForm() {
     } catch (error) {
       if (error instanceof FormBackendUnavailableError) {
         setMessage(
-          'Online booking is not connected to a server in this build. Please call +91 33 4567 8900 to schedule your appointment.',
+          'Online booking is not connected to a server in this build. Please call 9775992733 / 9775992744 to schedule your appointment.',
         )
       } else {
         setMessage('Your appointment could not be submitted. Please try again.')
@@ -150,13 +150,12 @@ export function AppointmentForm() {
             required
           >
             <option value="">Select Department</option>
-            <option value="general">General Consultation</option>
-            <option value="cardiology">Cardiology</option>
-            <option value="neurology">Neurology</option>
-            <option value="orthopedics">Orthopedics</option>
-            <option value="pediatrics">Pediatrics</option>
-            <option value="dermatology">Dermatology</option>
-            <option value="oncology">Oncology</option>
+            <option value="general-medicine">General Medicine</option>
+            <option value="critical-care">Critical Care &amp; ICU</option>
+            <option value="orthopaedic">Orthopaedic &amp; Trauma Care</option>
+            <option value="ent">ENT Surgery</option>
+            <option value="neurosurgery">Neurosurgery</option>
+            <option value="dialysis">Dialysis Care</option>
           </select>
         </div>
         <div className="col-md-6">
@@ -180,13 +179,18 @@ export function AppointmentForm() {
             required
           >
             <option value="">Select Doctor</option>
-            <option value="dr-sarah-johnson">Dr. Sarah Johnson</option>
-            <option value="dr-michael-chen">Dr. Michael Chen</option>
-            <option value="dr-emily-davis">Dr. Emily Davis</option>
-            <option value="dr-robert-smith">Dr. Robert Smith</option>
-            <option value="dr-lisa-brown">Dr. Lisa Brown</option>
-            <option value="dr-david-wilson">Dr. David Wilson</option>
-            <option value="dr-maria-rodriguez">Dr. Maria Rodriguez</option>
+            <option value="ujjwal-kumar-biswas">Ujjwal Kumar Biswas</option>
+            <option value="sanjay-saha">Sanjay Saha</option>
+            <option value="sushovan-banerjee">Sushovan Banerjee</option>
+            <option value="subhodeep-mondal">Subhodeep Mondal</option>
+            <option value="kurshid-pervej">Kurshid Pervej</option>
+            <option value="dhruba-jyoti-satiar">Dhruba Jyoti Satiar</option>
+            <option value="bapilal-bala">Bapilal Bala</option>
+            <option value="pijush-kanti-mandal">Pijush Kanti Mandal</option>
+            <option value="arun-kumar-saha">Arun Kumar Saha</option>
+            <option value="priyanka-ghosh">Priyanka Ghosh</option>
+            <option value="debanjan-sinha">Debanjan Sinha</option>
+            <option value="koushik-mukherjee">Koushik Mukherjee</option>
           </select>
         </div>
         <div className="col-12">

@@ -18,8 +18,8 @@ export default function AppointmentPage() {
             <div className="booking-wrapper">
               <div className="booking-header text-center" data-aos="fade-up" data-aos-delay="200">
                 <h2>Schedule Your Appointment</h2>
-                <p>Book your medical appointment in just a few simple steps. Our experienced healthcare professionals
-                  are ready to provide you with the best care possible.</p>
+                <p>Request a consultation with the Sonoscan Hospital team. Online requests are not confirmed
+                  automatically — our team will contact you, or you can call 9775992733 / 9775992744.</p>
               </div>
 
               <div className="booking-steps" data-aos="fade-up" data-aos-delay="300">
@@ -28,8 +28,8 @@ export default function AppointmentPage() {
                     <i className="bi bi-calendar-check"></i>
                   </div>
                   <div className="step-content">
-                    <h4>Select Service</h4>
-                    <p>Choose the medical service you need</p>
+                    <h4>Select Department</h4>
+                    <p>Choose the speciality or doctor you need</p>
                   </div>
                 </div>
                 <div className="step">
@@ -57,8 +57,8 @@ export default function AppointmentPage() {
               </div>
 
               <div className="emergency-info" data-aos="fade-up" data-aos-delay="500">
-                <p><i className="bi bi-exclamation-triangle"></i> For medical emergencies, please call <strong>112</strong>
-                  or go to the nearest emergency room.</p>
+                <p><i className="bi bi-exclamation-triangle"></i> For medical emergencies, please call{' '}
+                  <strong>9775992733</strong> for Sonoscan Hospital's 24x7 accident and emergency services.</p>
               </div>
 
             </div>

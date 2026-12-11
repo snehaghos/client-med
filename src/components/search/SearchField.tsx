@@ -96,7 +96,7 @@ export function SearchField({
           onBlur={() => window.setTimeout(() => setFocused(false), 120)}
           onKeyDown={handleKeyDown}
           role="combobox"
-          aria-label="Search the Clinic website"
+          aria-label="Search the Sonoscan Hospital website"
           aria-autocomplete="list"
           aria-expanded={showSuggestions}
           aria-controls={listId}

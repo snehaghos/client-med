@@ -14,9 +14,9 @@ export default function TermsPage() {
       <div className="container" data-aos="fade-up">
         
         <div className="tos-header text-center" data-aos="fade-up">
-          <span className="last-updated">Last Updated: February 27, 2025</span>
-          <h2>Terms of Service</h2>
-          <p>Please read these terms of service carefully before using our services</p>
+          <span className="last-updated">Last Updated: 2026</span>
+          <h2>Terms &amp; Conditions</h2>
+          <p>Please read these terms carefully before using our services</p>
         </div>
 
         
@@ -24,119 +24,84 @@ export default function TermsPage() {
           
           <div id="agreement" className="content-section">
             <h3>1. Agreement to Terms</h3>
-            <p>By accessing our website and services, you agree to be bound by these Terms of Service and all applicable
-              laws and regulations. If you do not agree with any of these terms, you are prohibited from using or
-              accessing our services.</p>
+            <p>Welcome to SONOSCAN HEALTHCARE. These terms and conditions outline the rules and regulations for
+              the use of SONOSCAN HEALTHCARE PVT LTD's website. By accessing this website we assume you accept
+              these terms and conditions. Do not continue to use the website if you do not agree to all terms
+              stated on this page.</p>
             <div className="info-box">
               <i className="bi bi-info-circle"></i>
-              <p>These terms apply to all users, visitors, and others who access or use our services.</p>
+              <p>These terms apply to all users, visitors and others who access or use our services.</p>
             </div>
           </div>
 
           
           <div id="intellectual-property" className="content-section">
-            <h3>2. Intellectual Property Rights</h3>
-            <p>Our service and its original content, features, and functionality are owned by us and are protected by
-              international copyright, trademark, patent, trade secret, and other intellectual property laws.</p>
-            <ul className="list-items">
-              <li>All content is our exclusive property</li>
-              <li>You may not copy or modify the content</li>
-              <li>Our trademarks may not be used without permission</li>
-              <li>Content is for personal, non-commercial use only</li>
-            </ul>
+            <h3>2. Cookies</h3>
+            <p>We employ the use of cookies. By accessing SONOSCAN HEALTHCARE, you agree to the use of cookies in
+              agreement with our Privacy Policy.</p>
           </div>
 
           
           <div id="user-accounts" className="content-section">
-            <h3>3. User Accounts</h3>
-            <p>When you create an account with us, you must provide accurate, complete, and current information. Failure
-              to do so constitutes a breach of the Terms, which may result in immediate termination of your account.</p>
-            <div className="alert-box">
-              <i className="bi bi-exclamation-triangle"></i>
-              <div className="alert-content">
-                <h5>Important Notice</h5>
-                <p>You are responsible for safeguarding the password and for all activities that occur under your
-                  account.</p>
-              </div>
-            </div>
+            <h3>3. License</h3>
+            <p>Unless otherwise stated, SONOSCAN HEALTHCARE PVT LTD owns the intellectual property rights for all
+              material on this website. You may not:</p>
+            <ul className="list-items">
+              <li>Republish material from this website</li>
+              <li>Sell or rent material from this website</li>
+              <li>Duplicate content from this website</li>
+              <li>Redistribute content from this website</li>
+            </ul>
           </div>
 
           
           <div id="prohibited" className="content-section">
-            <h3>4. Prohibited Activities</h3>
-            <p>You may not access or use the Service for any purpose other than that for which we make it available.</p>
-            <div className="prohibited-list">
-              <div className="prohibited-item">
-                <i className="bi bi-x-circle"></i>
-                <span>Systematic retrieval of data or content</span>
-              </div>
-              <div className="prohibited-item">
-                <i className="bi bi-x-circle"></i>
-                <span>Publishing malicious content</span>
-              </div>
-              <div className="prohibited-item">
-                <i className="bi bi-x-circle"></i>
-                <span>Engaging in unauthorized framing</span>
-              </div>
-              <div className="prohibited-item">
-                <i className="bi bi-x-circle"></i>
-                <span>Attempting to gain unauthorized access</span>
-              </div>
-            </div>
+            <h3>4. User Comments</h3>
+            <p>We do not filter or review comments before they appear. Comments reflect the views of the users
+              who post them and not the views of the company.</p>
           </div>
 
           
           <div id="disclaimer" className="content-section">
-            <h3>5. Disclaimers</h3>
-            <p>Your use of our service is at your sole risk. The service is provided "AS IS" and "AS AVAILABLE" without
-              warranties of any kind, whether express or implied.</p>
-            <div className="disclaimer-box">
-              <p>We do not guarantee that:</p>
-              <ul>
-                <li>The service will meet your requirements</li>
-                <li>The service will be uninterrupted or error-free</li>
-                <li>Results from using the service will be accurate</li>
-                <li>Any errors will be corrected</li>
-              </ul>
-            </div>
+            <h3>5. Hyperlinking to Our Content</h3>
+            <p>Organizations such as government agencies, search engines and news organizations may link to our
+              website without prior written approval.</p>
           </div>
 
           
           <div id="limitation" className="content-section">
-            <h3>6. Limitation of Liability</h3>
-            <p>In no event shall we be liable for any indirect, punitive, incidental, special, consequential, or
-              exemplary damages arising out of or in connection with your use of the service.</p>
+            <h3>6. Refund &amp; Cancellation Policy</h3>
+            <p>The E-Health Package is valid for the selected date and time or within 7 days. Cancellation is
+              allowed within 72 hours, and refunds will be processed to the original payment method.</p>
           </div>
 
           
           <div id="indemnification" className="content-section">
-            <h3>7. Indemnification</h3>
-            <p>You agree to defend, indemnify, and hold us harmless from and against any claims, liabilities, damages,
-              losses, and expenses arising out of your use of the service.</p>
+            <h3>7. iFrames</h3>
+            <p>You may not create frames around our webpages that alter in any way the visual presentation or
+              appearance of our website without prior permission.</p>
           </div>
 
           
           <div id="termination" className="content-section">
-            <h3>8. Termination</h3>
-            <p>We may terminate or suspend your account immediately, without prior notice or liability, for any reason
-              whatsoever, including without limitation if you breach the Terms.</p>
+            <h3>8. Content Liability</h3>
+            <p>We are not responsible for content appearing on other websites that link to us.</p>
           </div>
 
           
           <div id="governing-law" className="content-section">
-            <h3>9. Governing Law</h3>
-            <p>These Terms shall be governed by and construed in accordance with the laws of [Your Country], without
-              regard to its conflict of law provisions.</p>
+            <h3>9. Reservation of Rights</h3>
+            <p>We reserve the right to request the removal of any links to our website and to amend these terms
+              at any time.</p>
           </div>
 
           
           <div id="changes" className="content-section">
-            <h3>10. Changes to Terms</h3>
-            <p>We reserve the right to modify or replace these Terms at any time. We will provide notice of any changes
-              by posting the new Terms on this page.</p>
+            <h3>10. Disclaimer</h3>
+            <p>We do not guarantee the accuracy or continuous availability of this website at all times.</p>
             <div className="notice-box">
               <i className="bi bi-bell"></i>
-              <p>By continuing to access or use our service after those revisions become effective, you agree to be
+              <p>By continuing to access or use our service after revisions become effective, you agree to be
                 bound by the revised terms.</p>
             </div>
           </div>

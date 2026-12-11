@@ -1,4 +1,41 @@
 import { PageTitle } from '@/components/common/PageTitle'
+import { hospitalInfo } from '@/data/hospital'
+
+const faqs = [
+  {
+    question: 'Where is Sonoscan Hospital located?',
+    answer:
+      'Sonoscan Hospital (SHPL) is at BG Road, Mokdumpur, Malda. Sonoscan also provides hospital, multispecialty outdoor and diagnostic services through its network in Kolkata, Malda, Balurghat and Gangarampur, and Park Clinic, Kolkata is technically supported by Sonoscan.',
+  },
+  {
+    question: 'Which specialities are available at the hospital?',
+    answer:
+      'The hospital represents General Medicine, Critical Care & ICU, Orthopaedic & Trauma Care, ENT Surgery, Neurosurgery and Dialysis Care, supported by a panel of consultants and specialists.',
+  },
+  {
+    question: 'Are emergency and ambulance services available 24x7?',
+    answer:
+      'Yes. Sonoscan Hospital provides 24x7 accident and emergency services, 24x7 ambulance services and a 24x7 patient care call center. You can reach the hospital on ' +
+      hospitalInfo.phone +
+      ' or ' +
+      hospitalInfo.phoneAlt +
+      '.',
+  },
+  {
+    question: 'How do I book an appointment?',
+    answer:
+      'You can call the hospital on ' +
+      hospitalInfo.phone +
+      ' / ' +
+      hospitalInfo.phoneAlt +
+      ' or send a request through the appointment page. Online requests are not confirmed automatically; the hospital team will contact you about availability.',
+  },
+  {
+    question: 'Does the hospital provide dialysis?',
+    answer:
+      'Yes. The dialysis unit has 20 modern dialysis machines, a dedicated facility for seropositive patients, experienced nephrologists and trained dialysis technicians, and handles an average of 50 dialysis sessions per day.',
+  },
+]
 
 export default function FaqPage() {
   return (
@@ -6,9 +43,9 @@ export default function FaqPage() {
 
     
     <PageTitle
-      heading="Frequenty Asked Questions"
+      heading="Frequently Asked Questions"
       current="Faq"
-      description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo."
+      description="Answers about Sonoscan Hospital, its specialities, emergency services and appointments."
     />
 
     
@@ -21,92 +58,28 @@ export default function FaqPage() {
 
             <div className="faq-wrapper">
 
-              <div className="faq-item faq-active" data-aos="fade-up" data-aos-delay="150">
-                <div className="faq-header">
-                  <span className="faq-number">01</span>
-                  <h4>Donec sollicitudin molestie malesuada proin eget tortor?</h4>
-                  <div className="faq-toggle">
-                    <i className="bi bi-plus"></i>
-                    <i className="bi bi-dash"></i>
+              {faqs.map((faq, index) => (
+                <div
+                  className={`faq-item${index === 0 ? ' faq-active' : ''}`}
+                  data-aos="fade-up"
+                  data-aos-delay={String(150 + index * 50)}
+                  key={faq.question}
+                >
+                  <div className="faq-header">
+                    <span className="faq-number">{String(index + 1).padStart(2, '0')}</span>
+                    <h4>{faq.question}</h4>
+                    <div className="faq-toggle">
+                      <i className="bi bi-plus"></i>
+                      <i className="bi bi-dash"></i>
+                    </div>
+                  </div>
+                  <div className="faq-content">
+                    <div className="content-inner">
+                      <p>{faq.answer}</p>
+                    </div>
                   </div>
                 </div>
-                <div className="faq-content">
-                  <div className="content-inner">
-                    <p>Curabitur arcu erat, accumsan id imperdiet et, porttitor at sem. Donec rutrum congue leo eget
-                      malesuada. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="faq-item" data-aos="fade-up" data-aos-delay="200">
-                <div className="faq-header">
-                  <span className="faq-number">02</span>
-                  <h4>Sed porttitor lectus nibh vivamus magna justo?</h4>
-                  <div className="faq-toggle">
-                    <i className="bi bi-plus"></i>
-                    <i className="bi bi-dash"></i>
-                  </div>
-                </div>
-                <div className="faq-content">
-                  <div className="content-inner">
-                    <p>Nulla porttitor accumsan tincidunt. Mauris blandit aliquet elit, eget tincidunt nibh pulvinar a.
-                      Cras ultricies ligula sed magna dictum porta. Vivamus suscipit tortor eget felis porttitor
-                      volutpat.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="faq-item" data-aos="fade-up" data-aos-delay="250">
-                <div className="faq-header">
-                  <span className="faq-number">03</span>
-                  <h4>Pellentesque habitant morbi tristique senectus?</h4>
-                  <div className="faq-toggle">
-                    <i className="bi bi-plus"></i>
-                    <i className="bi bi-dash"></i>
-                  </div>
-                </div>
-                <div className="faq-content">
-                  <div className="content-inner">
-                    <p>Quisque velit nisi, pretium ut lacinia in, elementum id enim. Vestibulum ac diam sit amet quam
-                      vehicula elementum sed sit amet dui. Donec sollicitudin molestie malesuada.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="faq-item" data-aos="fade-up" data-aos-delay="300">
-                <div className="faq-header">
-                  <span className="faq-number">04</span>
-                  <h4>Lorem ipsum dolor sit amet consectetur adipiscing?</h4>
-                  <div className="faq-toggle">
-                    <i className="bi bi-plus"></i>
-                    <i className="bi bi-dash"></i>
-                  </div>
-                </div>
-                <div className="faq-content">
-                  <div className="content-inner">
-                    <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.
-                      Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="faq-item" data-aos="fade-up" data-aos-delay="350">
-                <div className="faq-header">
-                  <span className="faq-number">05</span>
-                  <h4>Curabitur aliquet quam id dui posuere blandit?</h4>
-                  <div className="faq-toggle">
-                    <i className="bi bi-plus"></i>
-                    <i className="bi bi-dash"></i>
-                  </div>
-                </div>
-                <div className="faq-content">
-                  <div className="content-inner">
-                    <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum
-                      deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati.</p>
-                  </div>
-                </div>
-              </div>
+              ))}
 
             </div>
 

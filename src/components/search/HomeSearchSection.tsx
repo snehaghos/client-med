@@ -21,12 +21,12 @@ export function HomeSearchSection() {
         <div className="home-search-inner" data-aos="fade-up" data-aos-delay="100">
           <span className="home-search-eyebrow">
             <i className="bi bi-stars" aria-hidden="true"></i>
-            Search Clinic
+            Search Sonoscan Hospital
           </span>
           <h2 id="home-search-title">Find the care you need</h2>
           <p>
-            Search across our doctors, departments, services, treatments and frequently asked
-            questions — all in one place.
+            Search across Sonoscan Hospital's doctors, departments, services, treatments and
+            frequently asked questions — all in one place.
           </p>
 
           <SearchField

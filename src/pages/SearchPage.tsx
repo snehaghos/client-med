@@ -84,7 +84,7 @@ export default function SearchPage() {
       <PageTitle
         heading="Search"
         current="Search"
-        description="Search doctors, departments, services, treatments and answers from across the Clinic website."
+        description="Search doctors, departments, services, treatments and answers from across the Sonoscan Hospital website."
       />
 
       <section className="search-page-section section">

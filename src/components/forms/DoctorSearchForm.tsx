@@ -26,12 +26,12 @@ export function DoctorSearchForm() {
           <i className="bi bi-heart-pulse"></i>
           <select className="form-select" name="specialty" aria-label="Specialty">
             <option value="">All Specialties</option>
-            <option value="cardiology">Cardiology</option>
-            <option value="neurology">Neurology</option>
-            <option value="orthopedics">Orthopedics</option>
-            <option value="pediatrics">Pediatrics</option>
-            <option value="dermatology">Dermatology</option>
-            <option value="oncology">Oncology</option>
+            <option value="general-medicine">General Medicine</option>
+            <option value="critical-care">Critical Care &amp; ICU</option>
+            <option value="orthopaedic">Orthopaedic &amp; Trauma</option>
+            <option value="ent">ENT Surgery</option>
+            <option value="neurosurgery">Neurosurgery</option>
+            <option value="dialysis">Dialysis Care</option>
           </select>
         </div>
         <button type="submit" className="search-btn">

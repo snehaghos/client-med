@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 
+import DataIcon from '@/components/common/DataIcon'
 import { PageTitle } from '@/components/common/PageTitle'
 import { departments } from '@/data/hospital'
 
@@ -67,7 +68,7 @@ export default function DepartmentsPage() {
                               <div className="col-md-6" key={service.title}>
                                 <div className="service-item">
                                   <div className="service-icon">
-                                    <i className={service.icon}></i>
+                                    <DataIcon name={service.icon} size={26} />
                                   </div>
                                   <div className="service-content">
                                     <h4>{service.title}</h4>
@@ -112,7 +113,7 @@ export default function DepartmentsPage() {
             <div className="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={String(100 + (index % 3) * 100)} key={department.id}>
               <div className="department-card">
                 <div className="department-icon">
-                  <i className={department.icon}></i>
+                  <DataIcon name={department.icon} size={30} />
                 </div>
                 <div className="department-image">
                   <img src={department.image} alt={`${department.name} Department`} className="img-fluid" />

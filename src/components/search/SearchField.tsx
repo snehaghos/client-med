@@ -3,6 +3,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { HighlightText } from './HighlightText'
 import type { KeyboardEvent } from 'react'
 
+import DataIcon from '@/components/common/DataIcon'
 import { getSuggestions } from '@/lib/search'
 import '@/styles/search.css'
 
@@ -148,7 +149,7 @@ export function SearchField({
                 {suggestion.image ? (
                   <img src={suggestion.image} alt="" />
                 ) : (
-                  <i className={suggestion.icon}></i>
+                  <DataIcon name={suggestion.icon} size={18} />
                 )}
               </span>
               <span className="search-suggestion-body">

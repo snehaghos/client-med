@@ -1,3 +1,5 @@
+import { Bone, Brain, Droplet } from 'lucide-react'
+
 import { DoctorSearchForm } from '@/components/forms/DoctorSearchForm'
 import { AppLink } from '@/components/common/AppLink'
 import { AnimatedNumber } from '@/components/common/AnimatedNumber'
@@ -231,7 +233,7 @@ export default function HomePage() {
           <div className="col-lg-4" data-aos="fade-up" data-aos-delay="100">
             <div className="department-highlight">
               <div className="highlight-icon">
-                <i className="bi bi-bone"></i>
+                <Bone size={32} strokeWidth={1.8} aria-hidden="true" />
               </div>
               <h4>Orthopaedic &amp; Trauma</h4>
               <p>Restorative orthopaedic surgery with a focus on joint replacement, arthroscopy and
@@ -248,7 +250,7 @@ export default function HomePage() {
           <div className="col-lg-4" data-aos="fade-up" data-aos-delay="200">
             <div className="department-highlight">
               <div className="highlight-icon">
-                <i className="bi bi-brain"></i>
+                <Brain size={32} strokeWidth={1.8} aria-hidden="true" />
               </div>
               <h4>Neurosurgery</h4>
               <p>Advanced surgical care for brain, spine and nervous system disorders, supported by
@@ -265,7 +267,7 @@ export default function HomePage() {
           <div className="col-lg-4" data-aos="fade-up" data-aos-delay="300">
             <div className="department-highlight">
               <div className="highlight-icon">
-                <i className="bi bi-droplet"></i>
+                <Droplet size={32} strokeWidth={1.8} aria-hidden="true" />
               </div>
               <h4>Dialysis Care</h4>
               <p>A modern dialysis unit with 20 machines, a dedicated seropositive facility and

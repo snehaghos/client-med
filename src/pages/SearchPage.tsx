@@ -3,6 +3,7 @@ import { useNavigate, useSearch } from '@tanstack/react-router'
 
 import type { SearchCategory } from '@/data/search'
 import { AppLink } from '@/components/common/AppLink'
+import DataIcon from '@/components/common/DataIcon'
 import { PageTitle } from '@/components/common/PageTitle'
 import { HighlightText } from '@/components/search/HighlightText'
 import { SearchField } from '@/components/search/SearchField'
@@ -239,7 +240,7 @@ export default function SearchPage() {
                           {result.image ? (
                             <img src={result.image} alt="" />
                           ) : (
-                            <i className={result.icon}></i>
+                            <DataIcon name={result.icon} size={22} />
                           )}
                         </span>
                         <span className="search-result-content">

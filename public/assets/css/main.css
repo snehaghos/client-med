@@ -1835,9 +1835,12 @@ section,
   margin: 0 auto 25px;
 }
 
-.featured-departments .highlight-icon i {
+.featured-departments .highlight-icon i,
+.featured-departments .highlight-icon svg {
   color: var(--contrast-color);
   font-size: 32px;
+  width: 32px;
+  height: 32px;
 }
 
 .featured-departments h4 {

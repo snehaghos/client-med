@@ -1,6 +1,7 @@
 import { useSearch } from '@tanstack/react-router'
 
 import { AppLink } from '@/components/common/AppLink'
+import DataIcon from '@/components/common/DataIcon'
 import { PageTitle } from '@/components/common/PageTitle'
 import { getDepartment, hospitalInfo } from '@/data/hospital'
 
@@ -53,7 +54,7 @@ export default function DepartmentDetailsPage() {
                 <img src={department.image} alt={`${department.name} Department`} className="img-fluid primary-image" />
                 <div className="floating-card" data-aos="zoom-in" data-aos-delay="500">
                   <div className="card-icon">
-                    <i className={department.icon}></i>
+                    <DataIcon name={department.icon} size={30} />
                   </div>
                   <div className="card-content">
                     <h4>{department.name}</h4>
@@ -80,7 +81,7 @@ export default function DepartmentDetailsPage() {
               <div className="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={String(500 + index * 50)} key={service.title}>
                 <div className="service-item">
                   <div className="service-icon">
-                    <i className={service.icon}></i>
+                    <DataIcon name={service.icon} size={26} />
                   </div>
                   <h4>{service.title}</h4>
                   <p>{service.description}</p>

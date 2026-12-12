@@ -168,7 +168,7 @@
       "id": "orthopaedic",
       "name": "Orthopaedic & Trauma Care",
       "shortName": "Orthopaedics",
-      "icon": "bi bi-bone",
+      "icon": "bone",
       "image": "/assets/img/health/orthopedics-4.webp",
       "badge": "Orthopaedics",
       "title": "Orthopedic & Trauma Surgery",
@@ -218,7 +218,7 @@
         {
           "title": "Fracture Management",
           "description": "Assessment and treatment of simple and complex fractures.",
-          "icon": "bi bi-bone"
+          "icon": "bone"
         },
         {
           "title": "Sports Injury Care",
@@ -294,7 +294,7 @@
       "id": "neurosurgery",
       "name": "Neurosurgery",
       "shortName": "Neurosurgery",
-      "icon": "bi bi-brain",
+      "icon": "brain",
       "image": "/assets/img/health/neurology-4.webp",
       "badge": "Neurosurgery",
       "title": "Neurosurgery",
@@ -324,7 +324,7 @@
         {
           "title": "Brain Surgery",
           "description": "Surgical treatment for selected brain and nervous system conditions.",
-          "icon": "bi bi-brain"
+          "icon": "brain"
         },
         {
           "title": "Spine Surgery",
@@ -543,7 +543,7 @@
     {
       "id": "orthopaedic",
       "name": "Orthopaedic & Trauma Surgery",
-      "icon": "bi bi-bone",
+      "icon": "bone",
       "image": "/assets/img/health/orthopedics-1.webp",
       "description": "Restorative orthopaedic surgery including joint replacement, arthroscopy and complex trauma management.",
       "features": [
@@ -567,7 +567,7 @@
     {
       "id": "neurosurgery",
       "name": "Neurosurgery",
-      "icon": "bi bi-brain",
+      "icon": "brain",
       "image": "/assets/img/health/neurology-2.webp",
       "description": "Advanced surgical care for brain, spine and nervous system disorders with dedicated ICU support.",
       "features": [

@@ -1,6 +1,8 @@
 import { useNavigate } from '@tanstack/react-router'
 import type { FormEvent } from 'react'
 
+import { departments } from '@/data/hospital'
+
 export function DoctorSearchForm() {
   const navigate = useNavigate()
 
@@ -26,12 +28,11 @@ export function DoctorSearchForm() {
           <i className="bi bi-heart-pulse"></i>
           <select className="form-select" name="specialty" aria-label="Specialty">
             <option value="">All Specialties</option>
-            <option value="general-medicine">General Medicine</option>
-            <option value="critical-care">Critical Care &amp; ICU</option>
-            <option value="orthopaedic">Orthopaedic &amp; Trauma</option>
-            <option value="ent">ENT Surgery</option>
-            <option value="neurosurgery">Neurosurgery</option>
-            <option value="dialysis">Dialysis Care</option>
+            {departments.map((department) => (
+              <option key={department.id} value={department.id}>
+                {department.name}
+              </option>
+            ))}
           </select>
         </div>
         <button type="submit" className="search-btn">

@@ -1,20 +1,14 @@
 import { DoctorSearchForm } from '@/components/forms/DoctorSearchForm'
 import { AppLink } from '@/components/common/AppLink'
+import { AnimatedNumber } from '@/components/common/AnimatedNumber'
 import { HomeSearchSection } from '@/components/search/HomeSearchSection'
 import { doctors, hospitalInfo } from '@/data/hospital'
-
-const homeDoctors = doctors.filter((doctor) =>
-  [
-    'ujjwal-kumar-biswas',
-    'sanjay-saha',
-    'kurshid-pervej',
-    'dhruba-jyoti-satiar',
-    'bapilal-bala',
-    'priyanka-ghosh',
-  ].includes(doctor.id),
-)
+import { homeData } from '@/data/home'
 
 export default function HomePage() {
+  const { hero, about, featuredDoctors } = homeData
+  const homeDoctors = doctors.filter((doctor) => featuredDoctors.includes(doctor.id))
+
   return (
 <main className="main">
 
@@ -27,50 +21,36 @@ export default function HomePage() {
           <div className="col-lg-6">
             <div className="hero-content">
               <div className="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">
-                <div className="badge-item">
-                  <i className="bi bi-shield-check"></i>
-                  <span>Since 1990</span>
-                </div>
-                <div className="badge-item">
-                  <i className="bi bi-clock"></i>
-                  <span>24/7 Emergency</span>
-                </div>
-                <div className="badge-item">
-                  <i className="bi bi-star-fill"></i>
-                  <span>Quality Care</span>
-                </div>
+                {hero.badges.map((badge) => (
+                  <div className="badge-item" key={badge.label}>
+                    <i className={badge.icon}></i>
+                    <span>{badge.label}</span>
+                  </div>
+                ))}
               </div>
 
               <h1 data-aos="fade-right" data-aos-delay="300">
-                Your Health, Our <span className="highlight">Mission</span>
+                {hero.heading}<span className="highlight">{hero.headingHighlight}</span>
               </h1>
 
               <p className="hero-description" data-aos="fade-right" data-aos-delay="400">
-                Sonoscan Hospital (SHPL), Malda brings state-of-the-art medical technology and
-                facilities closer to you, with hospital, multispecialty outdoor and diagnostic
-                services for the people of North Bengal and South Bengal.
+                {hero.description}
               </p>
 
               <div className="hero-stats mb-4" data-aos="fade-right" data-aos-delay="500">
-                <div className="stat-item">
-                  <h3><span data-purecounter-start="0" data-purecounter-end="36" data-purecounter-duration="2" className="purecounter"></span>+</h3>
-                  <p>Years of Service</p>
-                </div>
-                <div className="stat-item">
-                  <h3><span data-purecounter-start="0" data-purecounter-end="100000" data-purecounter-duration="2" className="purecounter"></span>+</h3>
-                  <p>Patients Every Month</p>
-                </div>
-                <div className="stat-item">
-                  <h3><span data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="2" className="purecounter"></span></h3>
-                  <p>Locations Served</p>
-                </div>
+                {hero.stats.map((stat) => (
+                  <div className="stat-item" key={stat.label}>
+                    <h3><AnimatedNumber value={stat.value} suffix={stat.suffix} /></h3>
+                    <p>{stat.label}</p>
+                  </div>
+                ))}
               </div>
 
               <div className="hero-actions" data-aos="fade-right" data-aos-delay="600">
-                <AppLink to="/appointment" className="btn btn-primary">Book Appointment</AppLink>
-                <AppLink to="/doctors" className="btn btn-outline">
+                <AppLink to={hero.primaryCta.to as never} className="btn btn-primary">{hero.primaryCta.label}</AppLink>
+                <AppLink to={hero.secondaryCta.to as never} className="btn btn-outline">
                   <i className="bi bi-person-badge me-2"></i>
-                  Find a Doctor
+                  {hero.secondaryCta.label}
                 </AppLink>
               </div>
 
@@ -79,7 +59,7 @@ export default function HomePage() {
                   <i className="bi bi-telephone-fill"></i>
                 </div>
                 <div className="emergency-info">
-                  <small>24x7 Emergency Support</small>
+                  <small>{hero.emergencyLabel}</small>
                   <strong>{hospitalInfo.phone}</strong>
                 </div>
               </div>
@@ -89,21 +69,21 @@ export default function HomePage() {
           <div className="col-lg-6">
             <div className="hero-visual" data-aos="fade-left" data-aos-delay="400">
               <div className="main-image">
-                <img src="/assets/img/health/staff-10.webp" alt="Care team at Sonoscan Hospital" className="img-fluid" />
+                <img src={hero.image} alt={hero.imageAlt} className="img-fluid" fetchPriority="high" />
                 <div className="floating-card appointment-card">
                   <div className="card-icon">
                     <i className="bi bi-calendar-check"></i>
                   </div>
                   <div className="card-content">
-                    <h6>Emergency Care</h6>
-                    <p>Open 24 Hours</p>
-                    <small>Accident &amp; Emergency</small>
+                    <h6>{hero.emergencyCard.title}</h6>
+                    <p>{hero.emergencyCard.text}</p>
+                    <small>{hero.emergencyCard.note}</small>
                   </div>
                 </div>
                 <div className="floating-card rating-card">
                   <div className="card-content">
-                    <h6>Since 1990</h6>
-                    <small>Your Health, Our Mission</small>
+                    <h6>{hero.sinceCard.title}</h6>
+                    <small>{hero.sinceCard.text}</small>
                   </div>
                 </div>
               </div>
@@ -129,33 +109,26 @@ export default function HomePage() {
         <div className="row align-items-center">
           <div className="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right" data-aos-delay="200">
             <div className="about-content">
-              <h2 className="section-heading">Quality Healthcare at an Affordable Cost</h2>
-              <p className="lead-text">Sonoscan began its journey in 1990 with a mission to provide quality
-                healthcare at an affordable cost for society.</p>
+              <h2 className="section-heading">{about.heading}</h2>
+              <p className="lead-text">{about.lead}</p>
 
-              <p>From state-of-the-art diagnostic and multispecialty services in Malda, Sonoscan has
-                grown to reach more than one lakh patients per month across hospital, multispecialty
-                outdoor and diagnostic facilities in Kolkata, Malda, Balurghat and Gangarampur.
-                Inpatient admissions for neurosurgery, critical care and dialysis began in 2007, and
-                for general medicine, general surgery, ENT and orthopaedic surgery in 2018.</p>
+              {about.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+              ))}
 
               <div className="stats-grid">
-                <div className="stat-item">
-                  <div className="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="1990" data-purecounter-duration="1"></div>
-                  <div className="stat-label">Serving Since</div>
-                </div>
-                <div className="stat-item">
-                  <div className="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="100000" data-purecounter-duration="1"></div>
-                  <div className="stat-label">Patients Per Month</div>
-                </div>
-                <div className="stat-item">
-                  <div className="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="1"></div>
-                  <div className="stat-label">Locations</div>
-                </div>
+                {about.stats.map((stat) => (
+                  <div className="stat-item" key={stat.label}>
+                    <div className="stat-number">
+                      <AnimatedNumber value={stat.value} duration={1000} />
+                    </div>
+                    <div className="stat-label">{stat.label}</div>
+                  </div>
+                ))}
               </div>
 
               <div className="cta-section">
-                <AppLink to="/about" className="btn-primary">Learn More About Us</AppLink>
+                <AppLink to={about.cta.to as never} className="btn-primary">{about.cta.label}</AppLink>
               </div>
             </div>
           </div>
@@ -163,23 +136,23 @@ export default function HomePage() {
           <div className="col-lg-6" data-aos="fade-left" data-aos-delay="300">
             <div className="about-visual">
               <div className="main-image">
-                <img src="/assets/img/health/facilities-9.webp" alt="Sonoscan Hospital facilities" className="img-fluid" />
+                <img src={about.image} alt={about.imageAlt} className="img-fluid" loading="lazy" />
               </div>
               <div className="floating-card">
                 <div className="card-content">
                   <div className="icon">
-                    <i className="bi bi-heart-pulse"></i>
+                    <i className={about.floatingCard.icon}></i>
                   </div>
                   <div className="card-text">
-                    <h4>24/7 Emergency Care</h4>
-                    <p>Accident, ambulance and emergency services</p>
+                    <h4>{about.floatingCard.title}</h4>
+                    <p>{about.floatingCard.text}</p>
                   </div>
                 </div>
               </div>
               <div className="experience-badge">
                 <div className="badge-content">
-                  <span className="years">36+</span>
-                  <span className="text">Years of Trusted Care</span>
+                  <span className="years">{about.experienceBadge.years}</span>
+                  <span className="text">{about.experienceBadge.text}</span>
                 </div>
               </div>
             </div>

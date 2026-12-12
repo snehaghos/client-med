@@ -17,6 +17,25 @@ To build this application for production:
 npm run build
 ```
 
+## Site Data (JSON)
+
+All website content lives in `public/data/`. You can edit these files without touching React code:
+
+| File | Used by |
+| --- | --- |
+| `hospital.json` | Header, footer, departments, services, doctors, about, contact, appointment form |
+| `home.json` | Home page hero and about sections |
+| `about.json` | About page values and stats |
+| `gallery.json` | Gallery page |
+| `faq.json` | FAQ page and search results |
+| `testimonials.json` | Patient stories page |
+| `search.json` | Search categories and popular searches |
+
+`src/data/loader.ts` fetches each file from `/data/<name>.json` once at startup.
+`src/data/index.ts` loads every file before the app renders, so each page module
+(`src/data/hospital.ts`, `src/data/gallery.ts`, and so on) exports the same types
+and data for the whole website.
+
 ## Testing
 
 This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:

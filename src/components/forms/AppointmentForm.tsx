@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 
+import { doctors, departments } from '@/data/hospital'
 import type { AppointmentPayload } from '@/lib/form-api'
 import {
   FormBackendUnavailableError,
@@ -150,12 +151,11 @@ export function AppointmentForm() {
             required
           >
             <option value="">Select Department</option>
-            <option value="general-medicine">General Medicine</option>
-            <option value="critical-care">Critical Care &amp; ICU</option>
-            <option value="orthopaedic">Orthopaedic &amp; Trauma Care</option>
-            <option value="ent">ENT Surgery</option>
-            <option value="neurosurgery">Neurosurgery</option>
-            <option value="dialysis">Dialysis Care</option>
+            {departments.map((department) => (
+              <option key={department.id} value={department.id}>
+                {department.name}
+              </option>
+            ))}
           </select>
         </div>
         <div className="col-md-6">
@@ -179,18 +179,11 @@ export function AppointmentForm() {
             required
           >
             <option value="">Select Doctor</option>
-            <option value="ujjwal-kumar-biswas">Ujjwal Kumar Biswas</option>
-            <option value="sanjay-saha">Sanjay Saha</option>
-            <option value="sushovan-banerjee">Sushovan Banerjee</option>
-            <option value="subhodeep-mondal">Subhodeep Mondal</option>
-            <option value="kurshid-pervej">Kurshid Pervej</option>
-            <option value="dhruba-jyoti-satiar">Dhruba Jyoti Satiar</option>
-            <option value="bapilal-bala">Bapilal Bala</option>
-            <option value="pijush-kanti-mandal">Pijush Kanti Mandal</option>
-            <option value="arun-kumar-saha">Arun Kumar Saha</option>
-            <option value="priyanka-ghosh">Priyanka Ghosh</option>
-            <option value="debanjan-sinha">Debanjan Sinha</option>
-            <option value="koushik-mukherjee">Koushik Mukherjee</option>
+            {doctors.map((doctor) => (
+              <option key={doctor.id} value={doctor.id}>
+                {doctor.name}
+              </option>
+            ))}
           </select>
         </div>
         <div className="col-12">

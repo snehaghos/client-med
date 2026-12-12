@@ -1,4 +1,6 @@
 import { PageTitle } from '@/components/common/PageTitle'
+import { AnimatedNumber } from '@/components/common/AnimatedNumber'
+import { aboutStats, aboutValues } from '@/data/about'
 import { branches, hospitalInfo, technologyInfrastructure } from '@/data/hospital'
 
 export default function AboutPage() {
@@ -28,18 +30,12 @@ export default function AboutPage() {
                 one lakh patients per month.</p>
 
               <div className="stats-grid">
-                <div className="stat-item">
-                  <span className="stat-number" data-purecounter-start="0" data-purecounter-end="1990" data-purecounter-duration="2">1990</span>
-                  <span className="stat-label">Started in Malda</span>
-                </div>
-                <div className="stat-item">
-                  <span className="stat-number" data-purecounter-start="0" data-purecounter-end="100000" data-purecounter-duration="2">100000</span>
-                  <span className="stat-label">Patients Per Month</span>
-                </div>
-                <div className="stat-item">
-                  <span className="stat-number" data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="2">5</span>
-                  <span className="stat-label">Locations</span>
-                </div>
+                {aboutStats.map((stat) => (
+                  <div className="stat-item" key={stat.label}>
+                    <AnimatedNumber value={stat.value} className="stat-number" />
+                    <span className="stat-label">{stat.label}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -64,49 +60,17 @@ export default function AboutPage() {
           </div>
 
           <div className="row">
-            <div className="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
-              <div className="value-item">
-                <div className="value-icon">
-                  <i className="bi bi-heart-pulse"></i>
+            {aboutValues.map((value, index) => (
+              <div className="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay={String(100 + index * 100)} key={value.title}>
+                <div className="value-item">
+                  <div className="value-icon">
+                    <i className={value.icon}></i>
+                  </div>
+                  <h4>{value.title}</h4>
+                  <p>{value.text}</p>
                 </div>
-                <h4>Compassion</h4>
-                <p>We strive to bring world-class healthcare services closer to patients and their
-                  families, with the dedicated service that is our legacy.</p>
               </div>
-            </div>
-
-            <div className="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
-              <div className="value-item">
-                <div className="value-icon">
-                  <i className="bi bi-shield-check"></i>
-                </div>
-                <h4>Accuracy</h4>
-                <p>Our diagnostic and hospital services are supported by qualified specialists and
-                  well-experienced paramedics.</p>
-              </div>
-            </div>
-
-            <div className="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
-              <div className="value-item">
-                <div className="value-icon">
-                  <i className="bi bi-people"></i>
-                </div>
-                <h4>Integrity</h4>
-                <p>We continue our journey with commitment and assurance to provide the best affordable
-                  services with sincerity and integrity.</p>
-              </div>
-            </div>
-
-            <div className="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
-              <div className="value-item">
-                <div className="value-icon">
-                  <i className="bi bi-lightbulb"></i>
-                </div>
-                <h4>Innovation</h4>
-                <p>We keep upgrading our expertise and technology so that advanced care remains
-                  accessible to all patients.</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 

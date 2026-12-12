@@ -5,6 +5,7 @@ type AosOptions = {
   easing?: string
   once?: boolean
   mirror?: boolean
+  offset?: number
 }
 
 type SwiperInstance = {

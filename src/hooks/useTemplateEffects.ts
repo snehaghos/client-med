@@ -46,14 +46,25 @@ export function usePageEffects(pathname: string) {
   useEffect(() => {
     document.title = titles[pathname] ?? siteName
 
+    const refreshAos = () => window.AOS?.refreshHard()
+    let refreshTimer = 0
+
     if (window.AOS) {
-      window.AOS.init({ duration: 600, easing: 'ease-in-out', once: true, mirror: false })
-      window.AOS.refreshHard()
+      window.AOS.init({
+        duration: 500,
+        easing: 'ease-out',
+        once: true,
+        mirror: false,
+        offset: 40,
+      })
+      refreshAos()
     }
 
-    if (window.PureCounter) {
-      new window.PureCounter()
-    }
+    // Images change the page height after load. Refresh AOS positions then,
+    // so sections do not wait for a second scroll before they reveal.
+    const pendingImages = Array.from(document.images).filter((image) => !image.complete)
+    pendingImages.forEach((image) => image.addEventListener('load', refreshAos, { once: true }))
+    refreshTimer = window.setTimeout(refreshAos, 250)
 
     if (lightboxInstance) {
       lightboxInstance.destroy()
@@ -73,6 +84,8 @@ export function usePageEffects(pathname: string) {
     }
 
     return () => {
+      window.clearTimeout(refreshTimer)
+      pendingImages.forEach((image) => image.removeEventListener('load', refreshAos))
       if (lightboxInstance) {
         lightboxInstance.destroy()
         lightboxInstance = null

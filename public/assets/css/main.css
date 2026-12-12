@@ -145,7 +145,7 @@ h6 {
 # Global Header
 --------------------------------------------------------------*/
 .header {
-  --background-color: rgba(255, 255, 255, 0);
+  --background-color: #ffffff;
   color: var(--default-color);
   transition: all 0.5s;
   z-index: 997;
@@ -1001,6 +1001,8 @@ section,
 .hero {
   position: relative;
   min-height: 100vh;
+  padding-top: 150px;
+  padding-bottom: 60px;
   display: flex;
   align-items: center;
   background: linear-gradient(135deg, var(--surface-color) 0%, color-mix(in srgb, var(--accent-color), transparent 95%) 100%);

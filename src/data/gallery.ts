@@ -1,14 +1,13 @@
-export const galleryCategories = [
-  'All',
-  'Wards',
-  'Operation Theatres',
-  'ICU',
-  'Dialysis',
-  'Cabins',
-  'Videos',
-] as const
+import { loadJson } from './loader'
 
-export type GalleryCategory = (typeof galleryCategories)[number]
+export type GalleryCategory =
+  | 'All'
+  | 'Wards'
+  | 'Operation Theatres'
+  | 'ICU'
+  | 'Dialysis'
+  | 'Cabins'
+  | 'Videos'
 export type GalleryAspect = 'portrait' | 'landscape' | 'square' | 'video'
 export type GallerySize = 'feature' | 'tall' | 'wide' | 'standard'
 
@@ -33,177 +32,16 @@ export type GalleryVideo = GalleryBase & {
 
 export type GalleryItem = GalleryImage | GalleryVideo
 
-export const galleryItems: Array<GalleryItem> = [
-  {
-    id: 'wards-inpatient',
-    kind: 'image',
-    title: 'Inpatient Ward',
-    category: 'Wards',
-    aspect: 'portrait',
-    size: 'feature',
-    src: '/assets/img/health/facilities-6.webp',
-  },
-  {
-    id: 'ot-surgery',
-    kind: 'image',
-    title: 'Operation Theatre',
-    category: 'Operation Theatres',
-    aspect: 'landscape',
-    src: '/assets/img/health/surgery-2.webp',
-  },
-  {
-    id: 'icu-monitoring',
-    kind: 'image',
-    title: 'Critical Care Monitoring',
-    category: 'ICU',
-    aspect: 'square',
-    src: '/assets/img/health/emergency-1.webp',
-  },
-  {
-    id: 'dialysis-unit',
-    kind: 'image',
-    title: 'Dialysis Unit',
-    category: 'Dialysis',
-    aspect: 'portrait',
-    src: '/assets/img/health/laboratory-3.webp',
-  },
-  {
-    id: 'cabins-consultation',
-    kind: 'image',
-    title: 'Consultation Cabin',
-    category: 'Cabins',
-    aspect: 'landscape',
-    src: '/assets/img/health/consultation-4.webp',
-  },
-  {
-    id: 'wards-patient-care',
-    kind: 'image',
-    title: 'Patient Care Area',
-    category: 'Wards',
-    aspect: 'square',
-    src: '/assets/img/health/facilities-9.webp',
-  },
-  {
-    id: 'ot-equipment',
-    kind: 'image',
-    title: 'Surgical Equipment',
-    category: 'Operation Theatres',
-    aspect: 'portrait',
-    src: '/assets/img/health/orthopedics-1.webp',
-  },
-  {
-    id: 'icu-emergency',
-    kind: 'image',
-    title: 'Emergency & Critical Support',
-    category: 'ICU',
-    aspect: 'landscape',
-    src: '/assets/img/health/emergency-2.webp',
-  },
-  {
-    id: 'dialysis-machines',
-    kind: 'image',
-    title: 'Dialysis Machines',
-    category: 'Dialysis',
-    aspect: 'landscape',
-    src: '/assets/img/health/facilities-6.webp',
-  },
-  {
-    id: 'cabins-neurosurgery',
-    kind: 'image',
-    title: 'Neurosurgery Consultation',
-    category: 'Cabins',
-    aspect: 'portrait',
-    src: '/assets/img/health/neurology-3.webp',
-  },
-  {
-    id: 'wards-nursing',
-    kind: 'image',
-    title: 'Nursing Station',
-    category: 'Wards',
-    aspect: 'landscape',
-    src: '/assets/img/health/staff-2.webp',
-  },
-  {
-    id: 'ot-orthopaedic',
-    kind: 'image',
-    title: 'Orthopaedic Surgery',
-    category: 'Operation Theatres',
-    aspect: 'square',
-    src: '/assets/img/health/orthopedics-4.webp',
-  },
-  {
-    id: 'icu-cardiac',
-    kind: 'image',
-    title: 'Cardiac Monitoring',
-    category: 'ICU',
-    aspect: 'portrait',
-    src: '/assets/img/health/cardiology-3.webp',
-  },
-  {
-    id: 'dialysis-care',
-    kind: 'image',
-    title: 'Dialysis Care',
-    category: 'Dialysis',
-    aspect: 'square',
-    src: '/assets/img/health/laboratory-3.webp',
-  },
-  {
-    id: 'cabins-general',
-    kind: 'image',
-    title: 'General Medicine Cabin',
-    category: 'Cabins',
-    aspect: 'landscape',
-    src: '/assets/img/health/consultation-4.webp',
-  },
-  {
-    id: 'wards-comfort',
-    kind: 'image',
-    title: 'Patient Comfort',
-    category: 'Wards',
-    aspect: 'square',
-    src: '/assets/img/health/vaccination-3.webp',
-  },
-  {
-    id: 'ot-sterilization',
-    kind: 'image',
-    title: 'Sterilization Support',
-    category: 'Operation Theatres',
-    aspect: 'landscape',
-    src: '/assets/img/health/dermatology-4.webp',
-  },
-  {
-    id: 'cabins-ent',
-    kind: 'image',
-    title: 'ENT Consultation',
-    category: 'Cabins',
-    aspect: 'square',
-    src: '/assets/img/health/pediatrics-3.webp',
-  },
-  {
-    id: 'video-facility-tour',
-    kind: 'video',
-    title: 'Inside Our Hospital',
-    category: 'Videos',
-    aspect: 'video',
-    poster: '/assets/img/health/facilities-6.webp',
-    videoId: 'f-oZBko2KN4',
-  },
-  {
-    id: 'video-emergency',
-    kind: 'video',
-    title: 'Emergency & Critical Care',
-    category: 'Videos',
-    aspect: 'video',
-    poster: '/assets/img/health/emergency-1.webp',
-    videoId: 'PQ0-5EMLZoI',
-  },
-  {
-    id: 'video-campus',
-    kind: 'video',
-    title: 'A Walk Through the Hospital',
-    category: 'Videos',
-    aspect: 'video',
-    poster: '/assets/img/health/staff-6.webp',
-    videoId: 'TgYY6cRazHM',
-  },
-]
+type GalleryJson = {
+  categories: Array<GalleryCategory>
+  items: Array<GalleryItem>
+}
+
+export let galleryCategories: Array<GalleryCategory> = []
+export let galleryItems: Array<GalleryItem> = []
+
+export async function initGalleryData() {
+  const data = await loadJson<GalleryJson>('gallery.json')
+  galleryCategories = data.categories
+  galleryItems = data.items
+}

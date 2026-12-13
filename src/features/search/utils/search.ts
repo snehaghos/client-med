@@ -41,7 +41,9 @@ export function rankEntries(entries: Array<SearchEntry>, query: string) {
   return entries
     .map((entry) => ({ entry, score: scoreEntry(entry, query) }))
     .filter((result) => result.score > 0)
-    .sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title))
+    .sort(
+      (a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title),
+    )
     .map((result) => result.entry)
 }
 
@@ -58,7 +60,10 @@ function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
-export function splitHighlight(text: string, query: string): Array<HighlightPart> {
+export function splitHighlight(
+  text: string,
+  query: string,
+): Array<HighlightPart> {
   const terms = [...new Set(queryTerms(query))]
     .sort((a, b) => b.length - a.length)
     .map(escapeRegExp)

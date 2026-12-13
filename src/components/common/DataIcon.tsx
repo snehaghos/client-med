@@ -5,9 +5,9 @@ import {
   BadgeCheck,
   Bandage,
   CircleHelp,
-  Clock,
   ClipboardCheck,
   ClipboardList,
+  Clock,
   Droplet,
   Droplets,
   Ear,
@@ -29,10 +29,10 @@ import {
   Video,
   Wind,
   Wrench,
-  type LucideIcon,
 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
-const lucideIcons: Record<string, LucideIcon> = {
+const lucideIcons: Record<string, LucideIcon | undefined> = {
   activity: Activity,
   'align-center': AlignCenter,
   bandaid: Bandage,
@@ -88,7 +88,14 @@ export default function DataIcon({ name, size, className }: DataIconProps) {
   if (!Icon) return null
 
   if (size) {
-    return <Icon size={size} strokeWidth={1.8} className={className} aria-hidden="true" />
+    return (
+      <Icon
+        size={size}
+        strokeWidth={1.8}
+        className={className}
+        aria-hidden="true"
+      />
+    )
   }
 
   return (

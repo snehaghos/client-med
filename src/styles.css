@@ -7,8 +7,8 @@
 --------------------------------------------------------------- */
 @theme {
   --font-sans:
-    'Roboto', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
-    'Liberation Sans', sans-serif;
+    'Roboto', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
   --font-heading: 'Montserrat', sans-serif;
   --font-nav: 'Lato', sans-serif;
 

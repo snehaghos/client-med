@@ -16,6 +16,7 @@ export type SearchEntry = {
   title: string
   description: string
   to: RoutePath
+  params?: Record<string, string>
   keywords: Array<string>
   image?: string
   icon: string
@@ -49,27 +50,31 @@ function buildEntries(): Array<SearchEntry> {
     ],
   }))
 
-  const departmentEntries: Array<SearchEntry> = departments.map((department) => ({
-    id: `department-${department.id}`,
-    category: 'Departments',
-    title: department.name,
-    description: department.intro,
-    to: '/departments',
-    icon: department.icon,
-    keywords: [
-      department.name.toLowerCase(),
-      ...department.services.map((service) => service.title.toLowerCase()),
-      'department',
-      'hospital',
-    ],
-  }))
+  const departmentEntries: Array<SearchEntry> = departments.map(
+    (department) => ({
+      id: `department-${department.id}`,
+      category: 'Departments',
+      title: department.name,
+      description: department.intro,
+      to: '/departments/$departmentId',
+      params: { departmentId: department.id },
+      icon: department.icon,
+      keywords: [
+        department.name.toLowerCase(),
+        ...department.services.map((service) => service.title.toLowerCase()),
+        'department',
+        'hospital',
+      ],
+    }),
+  )
 
   const serviceEntries: Array<SearchEntry> = services.map((service) => ({
     id: `service-${service.id}`,
     category: 'Services',
     title: service.name,
     description: service.description,
-    to: '/services',
+    to: '/services/$serviceId',
+    params: { serviceId: service.id },
     icon: service.icon,
     keywords: [
       ...service.features.map((feature) => feature.toLowerCase()),
@@ -78,16 +83,18 @@ function buildEntries(): Array<SearchEntry> {
     ],
   }))
 
-  const treatmentEntries: Array<SearchEntry> = departments.flatMap((department) =>
-    department.services.map((service) => ({
-      id: `treatment-${department.id}-${slug(service.title)}`,
-      category: 'Treatments' as const,
-      title: service.title,
-      description: service.description,
-      to: '/departments' as RoutePath,
-      icon: service.icon,
-      keywords: [department.name.toLowerCase(), 'treatment', 'care'],
-    })),
+  const treatmentEntries: Array<SearchEntry> = departments.flatMap(
+    (department) =>
+      department.services.map((service) => ({
+        id: `treatment-${department.id}-${slug(service.title)}`,
+        category: 'Treatments' as const,
+        title: service.title,
+        description: service.description,
+        to: '/departments/$departmentId' as RoutePath,
+        params: { departmentId: department.id },
+        icon: service.icon,
+        keywords: [department.name.toLowerCase(), 'treatment', 'care'],
+      })),
   )
 
   const faqEntries: Array<SearchEntry> = faqs.map((faq, index) => ({

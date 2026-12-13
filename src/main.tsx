@@ -2,9 +2,9 @@ import { StrictMode } from 'react'
 import ReactDOM from 'react-dom/client'
 
 import { AppRouter } from './AppRouter'
-import { SearchProvider } from '@/core/contexts/search-context'
 import { loadSiteData } from './data'
 import * as TanstackQuery from './integrations/tanstack-query/root-provider'
+import { SearchProvider } from '@/core/contexts/search-context'
 import './styles.css'
 
 function renderApp() {

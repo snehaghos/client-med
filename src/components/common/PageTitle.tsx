@@ -9,7 +9,11 @@ type PageTitleProps = {
   description?: string
 }
 
-export function PageTitle({ heading, current, description = DEFAULT_DESCRIPTION }: PageTitleProps) {
+export function PageTitle({
+  heading,
+  current,
+  description = DEFAULT_DESCRIPTION,
+}: PageTitleProps) {
   return (
     <div className="page-title">
       <div className="heading">

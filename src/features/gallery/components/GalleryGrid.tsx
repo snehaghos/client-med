@@ -1,9 +1,24 @@
-import { Bookmark, ChevronLeft, ChevronRight, Maximize2, Play, X, Youtube } from 'lucide-react'
+import {
+  Bookmark,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Play,
+  X,
+  Youtube,
+} from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
-import type { GalleryCategory, GalleryItem, GallerySize } from '@/features/gallery/data/gallery'
-import { galleryCategories, galleryItems } from '@/features/gallery/data/gallery'
+import type {
+  GalleryCategory,
+  GalleryItem,
+  GallerySize,
+} from '@/features/gallery/data/gallery'
+import {
+  galleryCategories,
+  galleryItems,
+} from '@/features/gallery/data/gallery'
 import '@/styles/gallery.css'
 
 function sizeFor(item: GalleryItem): GallerySize {
@@ -47,7 +62,8 @@ export function GalleryGrid() {
       if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
         event.preventDefault()
         const direction = event.key === 'ArrowRight' ? 1 : -1
-        const nextIndex = (activeIndex + direction + filtered.length) % filtered.length
+        const nextIndex =
+          (activeIndex + direction + filtered.length) % filtered.length
         setActiveId(filtered[nextIndex].id)
       }
     }
@@ -65,7 +81,8 @@ export function GalleryGrid() {
 
   const step = (direction: number) => {
     if (filtered.length < 2) return
-    const nextIndex = (activeIndex + direction + filtered.length) % filtered.length
+    const nextIndex =
+      (activeIndex + direction + filtered.length) % filtered.length
     setActiveId(filtered[nextIndex].id)
   }
 
@@ -84,7 +101,9 @@ export function GalleryGrid() {
         aria-label="Close preview"
         onClick={() => setActiveId(null)}
       >
-        <i><X className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+        <i>
+          <X className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" />
+        </i>
         <span>Close</span>
       </button>
 
@@ -99,7 +118,13 @@ export function GalleryGrid() {
               step(-1)
             }}
           >
-            <i><ChevronLeft className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+            <i>
+              <ChevronLeft
+                className="h-[1em] w-[1em]"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+            </i>
           </button>
           <button
             type="button"
@@ -110,12 +135,21 @@ export function GalleryGrid() {
               step(1)
             }}
           >
-            <i><ChevronRight className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+            <i>
+              <ChevronRight
+                className="h-[1em] w-[1em]"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+            </i>
           </button>
         </>
       )}
 
-      <figure className="gallery-modal-figure" onClick={(event) => event.stopPropagation()}>
+      <figure
+        className="gallery-modal-figure"
+        onClick={(event) => event.stopPropagation()}
+      >
         <div className="gallery-modal-media">
           {active.kind === 'video' ? (
             <iframe
@@ -141,7 +175,13 @@ export function GalleryGrid() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <i><Youtube className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+                <i>
+                  <Youtube
+                    className="h-[1em] w-[1em]"
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                </i>
                 Open on YouTube
               </a>
             )}
@@ -163,8 +203,8 @@ export function GalleryGrid() {
           <h2>Our wards, theatres and care spaces</h2>
         </div>
         <p>
-          {galleryItems.length} moments across {galleryCategories.length - 1} collections — tap
-          any tile to open the full-screen preview.
+          {galleryItems.length} moments across {galleryCategories.length - 1}{' '}
+          collections — tap any tile to open the full-screen preview.
         </p>
       </div>
 
@@ -191,7 +231,11 @@ export function GalleryGrid() {
       ) : (
         <div
           className={`gallery-masonry gallery-masonry--${
-            category === 'All' ? 'all' : category === 'Videos' ? 'videos' : 'filtered'
+            category === 'All'
+              ? 'all'
+              : category === 'Videos'
+                ? 'videos'
+                : 'filtered'
           }`}
         >
           {filtered.map((item, index) => {
@@ -215,19 +259,32 @@ export function GalleryGrid() {
                   />
 
                   <span className="gallery-card-top">
-                    <span className="gallery-card-category">{item.category}</span>
+                    <span className="gallery-card-category">
+                      {item.category}
+                    </span>
                     {size === 'feature' && (
                       <span className="gallery-feature-badge">
-                        <i><Bookmark className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+                        <i>
+                          <Bookmark
+                            className="h-[1em] w-[1em]"
+                            strokeWidth={1.8}
+                            aria-hidden="true"
+                          />
+                        </i>
                         Featured
                       </span>
                     )}
-
                   </span>
 
                   {item.kind === 'video' && (
                     <span className="gallery-play" aria-hidden="true">
-                      <i><Play className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+                      <i>
+                        <Play
+                          className="h-[1em] w-[1em]"
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                      </i>
                     </span>
                   )}
 
@@ -236,7 +293,11 @@ export function GalleryGrid() {
                     <span className="gallery-card-open" aria-hidden="true">
                       <i>
                         {item.kind === 'video' ? (
-                          <Play className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" />
+                          <Play
+                            className="h-[1em] w-[1em]"
+                            strokeWidth={1.8}
+                            aria-hidden="true"
+                          />
                         ) : (
                           <Maximize2
                             className="h-[1em] w-[1em]"
@@ -254,7 +315,9 @@ export function GalleryGrid() {
         </div>
       )}
 
-      {modal && typeof document !== 'undefined' ? createPortal(modal, document.body) : null}
+      {modal && typeof document !== 'undefined'
+        ? createPortal(modal, document.body)
+        : null}
     </>
   )
 }

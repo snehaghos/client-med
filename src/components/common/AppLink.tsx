@@ -5,10 +5,12 @@ export type RoutePath =
   | '/'
   | '/about'
   | '/departments'
+  | '/departments/$departmentId'
   | '/services'
+  | '/services/$serviceId'
   | '/doctors'
-  | '/department-details'
-  | '/service-details'
+  | '/test-booking'
+  | '/career'
   | '/appointment'
   | '/testimonials'
   | '/faq'
@@ -16,17 +18,25 @@ export type RoutePath =
   | '/terms'
   | '/privacy'
   | '/contact'
+  | '/search'
   | '/404'
 
 type AppLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
   to: RoutePath
   children: ReactNode
   search?: Record<string, string | undefined>
+  params?: Record<string, string>
 }
 
-export function AppLink({ to, children, search, ...rest }: AppLinkProps) {
+export function AppLink({
+  to,
+  children,
+  search,
+  params,
+  ...rest
+}: AppLinkProps) {
   return (
-    <Link to={to} search={search as never} {...rest}>
+    <Link to={to} search={search as never} params={params as never} {...rest}>
       {children}
     </Link>
   )

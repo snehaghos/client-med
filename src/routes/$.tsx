@@ -2,7 +2,8 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useEffect } from 'react'
 
 import type { RoutePath } from '@/components/common/AppLink'
-import NotFoundPage from '@/features/errors/not-found'
+import NotFoundPage from '@/features/errors'
+import { pageHead, pageMeta } from '@/lib/seo'
 
 const aliases: Record<string, RoutePath | undefined> = {
   'index.html': '/',
@@ -10,8 +11,6 @@ const aliases: Record<string, RoutePath | undefined> = {
   'departments.html': '/departments',
   'services.html': '/services',
   'doctors.html': '/doctors',
-  'department-details.html': '/department-details',
-  'service-details.html': '/service-details',
   'appointment.html': '/appointment',
   'testimonials.html': '/testimonials',
   'faq.html': '/faq',
@@ -23,6 +22,7 @@ const aliases: Record<string, RoutePath | undefined> = {
 }
 
 export const Route = createFileRoute('/$')({
+  head: () => pageHead(pageMeta.notFound, { noindex: true }),
   component: AliasOrNotFound,
 })
 

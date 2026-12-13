@@ -1,16 +1,17 @@
-import { useState } from 'react'
 import type { FormEvent } from 'react'
 
+import type { ContactPayload } from '@/utils/form-api'
+import { FormFeedback } from '@/components/common/FormFeedback'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { cn } from '@/lib/utils'
-import type { ContactPayload } from '@/utils/form-api'
+import { parseForm, useFormState } from '@/core/hooks/use-form-state'
+import { hospitalInfo } from '@/data/hospital'
+import { contactSchema } from '@/features/contact/data/schema'
 import {
   FormBackendUnavailableError,
   submitContactMessage,
 } from '@/utils/form-api'
-import { contactSchema } from '@/features/contact/data/schema'
 
 const initialValues: ContactPayload = {
   name: '',
@@ -19,66 +20,33 @@ const initialValues: ContactPayload = {
   message: '',
 }
 
-type FieldErrors = Partial<Record<keyof ContactPayload, string>>
-
-function validate(values: ContactPayload): FieldErrors {
-  const result = contactSchema.safeParse(values)
-  if (result.success) return {}
-
-  const errors: FieldErrors = {}
-  for (const issue of result.error.issues) {
-    const field = issue.path[0] as keyof ContactPayload | undefined
-    if (field && !errors[field]) errors[field] = issue.message
-  }
-  return errors
-}
-
 export function ContactForm() {
-  const [values, setValues] = useState<ContactPayload>(initialValues)
-  const [errors, setErrors] = useState<FieldErrors>({})
-  const [message, setMessage] = useState('')
-  const [success, setSuccess] = useState(false)
-  const [pending, setPending] = useState(false)
-
-  const update =
-    (field: keyof ContactPayload) =>
-    (event: { target: { value: string } }) => {
-      const value = event.target.value
-      setValues((current) => ({ ...current, [field]: value }))
-      setErrors((current) => ({ ...current, [field]: undefined }))
-      setMessage('')
-    }
-
-  const controlClass = (field: keyof ContactPayload) => (errors[field] ? 'is-invalid' : undefined)
+  const form = useFormState<ContactPayload>(initialValues)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const result = contactSchema.safeParse(values)
-    const nextErrors = validate(values)
-    setErrors(nextErrors)
-    setSuccess(false)
+    const { result, errors } = parseForm(contactSchema, form.values)
+    form.setErrors(errors)
 
-    if (!result.success || Object.keys(nextErrors).length > 0) {
-      setMessage('Please correct the highlighted fields and try again.')
+    if (!result.success) {
+      form.fail('Please correct the highlighted fields and try again.')
       return
     }
 
-    setMessage('')
-    setPending(true)
+    form.start()
     try {
       await submitContactMessage(result.data)
-      setValues(initialValues)
-      setSuccess(true)
+      form.succeed()
     } catch (error) {
       if (error instanceof FormBackendUnavailableError) {
-        setMessage(
-          'This contact form is not connected to a server in this build. Please email info@sonoscanhospital.com or call 9775992733 / 9775992744.',
+        form.fail(
+          `This contact form is not connected to a server in this build. Please email ${hospitalInfo.email} or call ${hospitalInfo.phone} / ${hospitalInfo.phoneAlt}.`,
         )
       } else {
-        setMessage('Your message could not be sent. Please try again.')
+        form.fail('Your message could not be sent. Please try again.')
       }
     } finally {
-      setPending(false)
+      form.finish()
     }
   }
 
@@ -88,13 +56,13 @@ export function ContactForm() {
         <div className="px-3 w-full md:w-1/2">
           <Input
             type="text"
-            className={controlClass('name')}
+            className={form.fieldClass('name')}
             name="name"
             id="name"
             placeholder="Your Name"
-            value={values.name}
-            onChange={update('name')}
-            aria-invalid={Boolean(errors.name)}
+            value={form.values.name}
+            onChange={form.update('name')}
+            aria-invalid={Boolean(form.errors.name)}
             required
           />
         </div>
@@ -102,13 +70,13 @@ export function ContactForm() {
         <div className="px-3 w-full md:w-1/2">
           <Input
             type="email"
-            className={controlClass('email')}
+            className={form.fieldClass('email')}
             name="email"
             id="email"
             placeholder="Your Email"
-            value={values.email}
-            onChange={update('email')}
-            aria-invalid={Boolean(errors.email)}
+            value={form.values.email}
+            onChange={form.update('email')}
+            aria-invalid={Boolean(form.errors.email)}
             required
           />
         </div>
@@ -116,47 +84,47 @@ export function ContactForm() {
         <div className="px-3 w-full">
           <Input
             type="text"
-            className={controlClass('subject')}
+            className={form.fieldClass('subject')}
             name="subject"
             id="subject"
             placeholder="Subject"
-            value={values.subject}
-            onChange={update('subject')}
-            aria-invalid={Boolean(errors.subject)}
+            value={form.values.subject}
+            onChange={form.update('subject')}
+            aria-invalid={Boolean(form.errors.subject)}
             required
           />
         </div>
 
         <div className="px-3 w-full">
           <Textarea
-            className={controlClass('message')}
+            className={form.fieldClass('message')}
             name="message"
             id="message"
             placeholder="Your Message"
             rows={6}
-            value={values.message}
-            onChange={update('message')}
-            aria-invalid={Boolean(errors.message)}
+            value={form.values.message}
+            onChange={form.update('message')}
+            aria-invalid={Boolean(form.errors.message)}
             required
           />
         </div>
 
         <div className="px-3 w-full">
-          <div className={cn('loading', pending && 'block!')}>Loading</div>
-          {message ? (
-            <div className="error-message block!" role="alert">
-              {message}
-            </div>
-          ) : (
-            <div className="error-message"></div>
-          )}
-          <div className={cn('sent-message', success && 'block!')} role="status">
-            Your message has been sent. Thank you!
-          </div>
+          <FormFeedback
+            pending={form.pending}
+            message={form.message}
+            success={form.success}
+            successText="Your message has been sent. Thank you!"
+          />
         </div>
 
         <div className="px-3 w-full">
-          <Button type="submit" variant="ghost" className="btn-submit" disabled={pending}>
+          <Button
+            type="submit"
+            variant="ghost"
+            className="btn-submit"
+            disabled={form.pending}
+          >
             Send Message
           </Button>
         </div>

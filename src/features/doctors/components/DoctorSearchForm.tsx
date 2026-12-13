@@ -18,7 +18,13 @@ export function DoctorSearchForm() {
     <form className="search-form" onSubmit={handleSubmit}>
       <div className="search-input-group">
         <div className="input-wrapper">
-          <i><User className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+          <i>
+            <User
+              className="h-[1em] w-[1em]"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </i>
           <Input
             type="text"
             name="doctor_name"
@@ -27,7 +33,13 @@ export function DoctorSearchForm() {
           />
         </div>
         <div className="select-wrapper">
-          <i><HeartPulse className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+          <i>
+            <HeartPulse
+              className="h-[1em] w-[1em]"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </i>
           <Select name="specialty" aria-label="Specialty">
             <option value="">All Specialties</option>
             {departments.map((department) => (
@@ -38,7 +50,13 @@ export function DoctorSearchForm() {
           </Select>
         </div>
         <button type="submit" className="search-btn">
-          <i><Search className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+          <i>
+            <Search
+              className="h-[1em] w-[1em]"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </i>
           Find Doctors
         </button>
       </div>

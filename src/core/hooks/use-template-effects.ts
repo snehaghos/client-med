@@ -21,31 +21,8 @@ const swiperConfig: Record<string, unknown> = {
 let swiperInstances: Array<{ destroy: () => void }> = []
 let lightboxInstance: { destroy: () => void } | null = null
 
-const siteName = 'Sonoscan Hospital, Malda'
-
-const titles: Record<string, string> = {
-  '/': `${siteName} | Your Health, Our Mission`,
-  '/about': `About Us | ${siteName}`,
-  '/departments': `Departments | ${siteName}`,
-  '/services': `Services | ${siteName}`,
-  '/doctors': `Doctors | ${siteName}`,
-  '/department-details': `Department Details | ${siteName}`,
-  '/service-details': `Service Details | ${siteName}`,
-  '/appointment': `Appointment | ${siteName}`,
-  '/testimonials': `Patient Stories | ${siteName}`,
-  '/faq': `FAQs | ${siteName}`,
-  '/gallery': `Gallery | ${siteName}`,
-  '/terms': `Terms & Conditions | ${siteName}`,
-  '/privacy': `Privacy Policy | ${siteName}`,
-  '/contact': `Contact Us | ${siteName}`,
-  '/search': `Search | ${siteName}`,
-  '/404': `Page Not Found | ${siteName}`,
-}
-
 export function usePageEffects(pathname: string) {
   useEffect(() => {
-    document.title = titles[pathname] ?? siteName
-
     const refreshAos = () => window.AOS?.refreshHard()
     let refreshTimer = 0
 
@@ -62,8 +39,12 @@ export function usePageEffects(pathname: string) {
 
     // Images change the page height after load. Refresh AOS positions then,
     // so sections do not wait for a second scroll before they reveal.
-    const pendingImages = Array.from(document.images).filter((image) => !image.complete)
-    pendingImages.forEach((image) => image.addEventListener('load', refreshAos, { once: true }))
+    const pendingImages = Array.from(document.images).filter(
+      (image) => !image.complete,
+    )
+    pendingImages.forEach((image) =>
+      image.addEventListener('load', refreshAos, { once: true }),
+    )
     refreshTimer = window.setTimeout(refreshAos, 250)
 
     if (lightboxInstance) {
@@ -77,15 +58,19 @@ export function usePageEffects(pathname: string) {
     swiperInstances.forEach((instance) => instance.destroy())
     swiperInstances = []
     if (window.Swiper) {
-      document.querySelectorAll<HTMLElement>('.init-swiper').forEach((element) => {
-        const instance = new window.Swiper!(element, swiperConfig)
-        swiperInstances.push(instance)
-      })
+      document
+        .querySelectorAll<HTMLElement>('.init-swiper')
+        .forEach((element) => {
+          const instance = new window.Swiper!(element, swiperConfig)
+          swiperInstances.push(instance)
+        })
     }
 
     return () => {
       window.clearTimeout(refreshTimer)
-      pendingImages.forEach((image) => image.removeEventListener('load', refreshAos))
+      pendingImages.forEach((image) =>
+        image.removeEventListener('load', refreshAos),
+      )
       if (lightboxInstance) {
         lightboxInstance.destroy()
         lightboxInstance = null
@@ -107,10 +92,13 @@ export function useTemplateBehavior() {
     }
 
     const toggleScrollTop = () => {
-      document.querySelector('.scroll-top')?.classList.toggle('active', window.scrollY > 100)
+      document
+        .querySelector('.scroll-top')
+        ?.classList.toggle('active', window.scrollY > 100)
     }
 
-    const scrollTopButton = document.querySelector<HTMLAnchorElement>('.scroll-top')
+    const scrollTopButton =
+      document.querySelector<HTMLAnchorElement>('.scroll-top')
     const onScrollTopClick = (event: MouseEvent) => {
       event.preventDefault()
       window.scrollTo({ top: 0, behavior: 'smooth' })

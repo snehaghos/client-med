@@ -1,4 +1,11 @@
-import { ArrowRight, CircleX, Filter, LayoutGrid, Meh, Search } from 'lucide-react'
+import {
+  ArrowRight,
+  CircleX,
+  Filter,
+  LayoutGrid,
+  Meh,
+  Search,
+} from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 
@@ -37,7 +44,9 @@ export default function SearchPage() {
 
   const counts = searchCategories.reduce<Record<SearchCategory, number>>(
     (accumulator, item) => {
-      accumulator[item] = allMatches.filter((entry) => entry.category === item).length
+      accumulator[item] = allMatches.filter(
+        (entry) => entry.category === item,
+      ).length
       return accumulator
     },
     {
@@ -94,7 +103,8 @@ export default function SearchPage() {
           <div className="search-page-header">
             <h2>What are you looking for?</h2>
             <p>
-              Start typing to see real-time suggestions, or browse the results by category below.
+              Start typing to see real-time suggestions, or browse the results
+              by category below.
             </p>
           </div>
 
@@ -109,7 +119,11 @@ export default function SearchPage() {
           </div>
 
           {hasQuery && (
-            <div className="search-filters" role="group" aria-label="Filter search results">
+            <div
+              className="search-filters"
+              role="group"
+              aria-label="Filter search results"
+            >
               <button
                 type="button"
                 className={`search-filter-chip${activeCategory === 'All' ? ' active' : ''}`}
@@ -136,14 +150,24 @@ export default function SearchPage() {
 
           <div className="search-results-wrap">
             {!hasQuery && (
-              <div className="search-start-state" data-aos="fade-up" data-aos-delay="100">
+              <div
+                className="search-start-state"
+                data-aos="fade-up"
+                data-aos-delay="100"
+              >
                 <span className="search-state-icon" aria-hidden="true">
-                  <i><Search className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+                  <i>
+                    <Search
+                      className="h-[1em] w-[1em]"
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                  </i>
                 </span>
                 <h3>Start your search</h3>
                 <p>
-                  Looking for a specialist, a department or a treatment? Try one of our popular
-                  searches to get started.
+                  Looking for a specialist, a department or a treatment? Try one
+                  of our popular searches to get started.
                 </p>
                 <div className="popular-searches">
                   <span>Popular:</span>
@@ -167,12 +191,18 @@ export default function SearchPage() {
             {hasQuery && allMatches.length === 0 && (
               <div className="search-empty-state" role="status">
                 <span className="search-state-icon" aria-hidden="true">
-                  <i><Meh className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+                  <i>
+                    <Meh
+                      className="h-[1em] w-[1em]"
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                  </i>
                 </span>
                 <h3>No results found for “{query.trim()}”</h3>
                 <p>
-                  We couldn’t find any doctors, departments, services, treatments or answers that
-                  match your search.
+                  We couldn’t find any doctors, departments, services,
+                  treatments or answers that match your search.
                 </p>
                 <div className="popular-searches">
                   <span>Try searching for:</span>
@@ -190,8 +220,18 @@ export default function SearchPage() {
                     </button>
                   ))}
                 </div>
-                <button type="button" className="search-clear-button" onClick={clearSearch}>
-                  <i><CircleX className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+                <button
+                  type="button"
+                  className="search-clear-button"
+                  onClick={clearSearch}
+                >
+                  <i>
+                    <CircleX
+                      className="h-[1em] w-[1em]"
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                  </i>
                   Clear search
                 </button>
               </div>
@@ -206,8 +246,18 @@ export default function SearchPage() {
                     <strong>“{query.trim()}”</strong>
                     {activeCategory !== 'All' && ` in ${activeCategory}`}
                   </span>
-                  <button type="button" className="search-clear-button" onClick={clearSearch}>
-                    <i><CircleX className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+                  <button
+                    type="button"
+                    className="search-clear-button"
+                    onClick={clearSearch}
+                  >
+                    <i>
+                      <CircleX
+                        className="h-[1em] w-[1em]"
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                      />
+                    </i>
                     Clear search
                   </button>
                 </div>
@@ -215,7 +265,13 @@ export default function SearchPage() {
                 {filtered.length === 0 ? (
                   <div className="search-empty-state" role="status">
                     <span className="search-state-icon" aria-hidden="true">
-                      <i><Filter className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+                      <i>
+                        <Filter
+                          className="h-[1em] w-[1em]"
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                      </i>
                     </span>
                     <h3>No results in {activeCategory}</h3>
                     <p>Try another category or view all matching results.</p>
@@ -224,7 +280,13 @@ export default function SearchPage() {
                       className="search-clear-button"
                       onClick={() => selectCategory('All')}
                     >
-                      <i><LayoutGrid className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+                      <i>
+                        <LayoutGrid
+                          className="h-[1em] w-[1em]"
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                      </i>
                       View all results
                     </button>
                   </div>
@@ -234,10 +296,14 @@ export default function SearchPage() {
                       <AppLink
                         key={result.id}
                         to={result.to}
+                        params={result.params}
                         className="search-result"
                         role="listitem"
                       >
-                        <span className="search-result-media" aria-hidden="true">
+                        <span
+                          className="search-result-media"
+                          aria-hidden="true"
+                        >
                           {result.image ? (
                             <img src={result.image} alt="" />
                           ) : (
@@ -245,15 +311,26 @@ export default function SearchPage() {
                           )}
                         </span>
                         <span className="search-result-content">
-                          <span className="search-result-category">{result.category}</span>
+                          <span className="search-result-category">
+                            {result.category}
+                          </span>
                           <h3>
                             <HighlightText text={result.title} query={query} />
                           </h3>
                           <p>
-                            <HighlightText text={result.description} query={query} />
+                            <HighlightText
+                              text={result.description}
+                              query={query}
+                            />
                           </p>
                         </span>
-                        <i className="search-result-arrow" aria-hidden="true"><ArrowRight className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+                        <i className="search-result-arrow" aria-hidden="true">
+                          <ArrowRight
+                            className="h-[1em] w-[1em]"
+                            strokeWidth={1.8}
+                            aria-hidden="true"
+                          />
+                        </i>
                       </AppLink>
                     ))}
                   </div>

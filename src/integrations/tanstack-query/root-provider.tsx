@@ -11,10 +11,8 @@ const queryClient = new QueryClient({
   },
 })
 
-export function getContext() {
-  return { queryClient }
-}
-
 export function Provider({ children }: { children: ReactNode }) {
-  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+  return (
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+  )
 }

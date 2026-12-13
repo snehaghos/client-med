@@ -18,6 +18,8 @@ import { departments, hospitalInfo } from '@/data/hospital'
 import '@/styles/search.css'
 
 const morePages = [
+  { label: 'Departments', to: '/departments' },
+  { label: 'Career', to: '/career' },
   { label: 'Appointment', to: '/appointment' },
   { label: 'Testimonials', to: '/testimonials' },
   { label: 'Frequently Asked Questions', to: '/faq' },
@@ -30,7 +32,7 @@ const morePages = [
 const primaryLinks = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
-  { label: 'Departments', to: '/departments' },
+  { label: 'Test Booking', to: '/test-booking' },
   { label: 'Services', to: '/services' },
   { label: 'Doctors', to: '/doctors' },
 ] as const
@@ -38,9 +40,13 @@ const primaryLinks = [
 type DropdownKey = 'more' | 'specialities' | 'departments'
 
 export function Header() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  })
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [openDropdowns, setOpenDropdowns] = useState<Record<DropdownKey, boolean>>({
+  const [openDropdowns, setOpenDropdowns] = useState<
+    Record<DropdownKey, boolean>
+  >({
     more: false,
     specialities: false,
     departments: false,
@@ -63,16 +69,28 @@ export function Header() {
   const isActive = (to: string) => pathname === to
 
   return (
-    <header id="header" className="header fixed inset-x-0 top-0" data-fixed-header>
+    <header
+      id="header"
+      className="header fixed inset-x-0 top-0"
+      data-fixed-header
+    >
       <div className="topbar flex items-center dark-background">
         <div className="container flex justify-center md:justify-between">
           <div className="contact-info flex items-center">
             <i className="flex items-center">
-              <Mail className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" />
+              <Mail
+                className="h-[1em] w-[1em]"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
               <a href={`mailto:${hospitalInfo.email}`}>{hospitalInfo.email}</a>
             </i>
             <i className="flex items-center ml-6">
-              <Phone className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" />
+              <Phone
+                className="h-[1em] w-[1em]"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
               <span>
                 {hospitalInfo.phone} / {hospitalInfo.phoneAlt}
               </span>
@@ -86,7 +104,13 @@ export function Header() {
               rel="noreferrer"
               aria-label="Facebook"
             >
-              <i><Facebook className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+              <i>
+                <Facebook
+                  className="h-[1em] w-[1em]"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </i>
             </a>
             <a
               href="https://twitter.com"
@@ -95,7 +119,13 @@ export function Header() {
               rel="noreferrer"
               aria-label="Twitter"
             >
-              <i><Twitter className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+              <i>
+                <Twitter
+                  className="h-[1em] w-[1em]"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </i>
             </a>
             <a
               href="https://instagram.com"
@@ -104,7 +134,13 @@ export function Header() {
               rel="noreferrer"
               aria-label="Instagram"
             >
-              <i><Instagram className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+              <i>
+                <Instagram
+                  className="h-[1em] w-[1em]"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </i>
             </a>
             <a
               href="https://linkedin.com"
@@ -113,7 +149,13 @@ export function Header() {
               rel="noreferrer"
               aria-label="LinkedIn"
             >
-              <i><Linkedin className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+              <i>
+                <Linkedin
+                  className="h-[1em] w-[1em]"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </i>
             </a>
             <a
               href="https://youtube.com"
@@ -122,7 +164,13 @@ export function Header() {
               rel="noreferrer"
               aria-label="YouTube"
             >
-              <i><Youtube className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+              <i>
+                <Youtube
+                  className="h-[1em] w-[1em]"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </i>
             </a>
           </div>
         </div>
@@ -150,7 +198,9 @@ export function Header() {
                 </li>
               ))}
 
-              <li className={`dropdown${openDropdowns.specialities ? ' active' : ''}`}>
+              <li
+                className={`dropdown${openDropdowns.specialities ? ' active' : ''}`}
+              >
                 <a href="#" onClick={(event) => event.preventDefault()}>
                   <span>Specialities</span>{' '}
                   <i
@@ -163,11 +213,21 @@ export function Header() {
                       toggleDropdown('specialities')
                     }}
                   >
-                    <ChevronDown className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" />
+                    <ChevronDown
+                      className="h-[1em] w-[1em]"
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
                   </i>
                 </a>
-                <ul className={openDropdowns.specialities ? 'dropdown-active' : undefined}>
-                  <li className={`dropdown${openDropdowns.departments ? ' active' : ''}`}>
+                <ul
+                  className={
+                    openDropdowns.specialities ? 'dropdown-active' : undefined
+                  }
+                >
+                  <li
+                    className={`dropdown${openDropdowns.departments ? ' active' : ''}`}
+                  >
                     <a href="#" onClick={(event) => event.preventDefault()}>
                       <span>Departments</span>{' '}
                       <i
@@ -180,15 +240,25 @@ export function Header() {
                           toggleDropdown('departments')
                         }}
                       >
-                        <ChevronDown className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" />
+                        <ChevronDown
+                          className="h-[1em] w-[1em]"
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
                       </i>
                     </a>
-                    <ul className={openDropdowns.departments ? 'dropdown-active' : undefined}>
+                    <ul
+                      className={
+                        openDropdowns.departments
+                          ? 'dropdown-active'
+                          : undefined
+                      }
+                    >
                       {departments.map((department) => (
                         <li key={department.id}>
                           <Link
-                            to="/department-details"
-                            search={{ dept: department.id }}
+                            to="/departments/$departmentId"
+                            params={{ departmentId: department.id }}
                             onClick={closeMobile}
                           >
                             {department.name}
@@ -233,10 +303,16 @@ export function Header() {
                       toggleDropdown('more')
                     }}
                   >
-                    <ChevronDown className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" />
+                    <ChevronDown
+                      className="h-[1em] w-[1em]"
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
                   </i>
                 </a>
-                <ul className={openDropdowns.more ? 'dropdown-active' : undefined}>
+                <ul
+                  className={openDropdowns.more ? 'dropdown-active' : undefined}
+                >
                   {morePages.map((page) => (
                     <li key={page.to}>
                       <Link
@@ -275,9 +351,17 @@ export function Header() {
               }}
             >
               {mobileOpen ? (
-                <X className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" />
+                <X
+                  className="h-[1em] w-[1em]"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
               ) : (
-                <Menu className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" />
+                <Menu
+                  className="h-[1em] w-[1em]"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
               )}
             </i>
           </nav>

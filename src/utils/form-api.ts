@@ -15,6 +15,35 @@ export type ContactPayload = {
   message: string
 }
 
+export type TestBookingPayload = {
+  name: string
+  phone: string
+  email: string
+  city: string
+  test: string
+  date: string
+  collection: 'lab' | 'home'
+  address: string
+  message: string
+}
+
+export type CareerPayload = {
+  post: string
+  centre: string
+  name: string
+  fatherName: string
+  dateOfBirth: string
+  phone: string
+  email: string
+  gender: 'Male' | 'Female'
+  qualification: string
+  experience: string
+  remuneration: string
+  localAddress: string
+  permanentAddress: string
+  cvFileName: string
+}
+
 export class FormBackendUnavailableError extends Error {
   constructor() {
     super('No form backend is configured')
@@ -25,7 +54,15 @@ export class FormBackendUnavailableError extends Error {
 const appointmentEndpoint = import.meta.env.VITE_APPOINTMENT_ENDPOINT as
   | string
   | undefined
-const contactEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined
+const contactEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT as
+  | string
+  | undefined
+const testBookingEndpoint = import.meta.env.VITE_TEST_BOOKING_ENDPOINT as
+  | string
+  | undefined
+const careerEndpoint = import.meta.env.VITE_CAREER_ENDPOINT as
+  | string
+  | undefined
 
 async function postJson(endpoint: string, payload: unknown) {
   const response = await fetch(endpoint, {
@@ -51,4 +88,18 @@ export async function submitContactMessage(payload: ContactPayload) {
     throw new FormBackendUnavailableError()
   }
   await postJson(contactEndpoint, payload)
+}
+
+export async function submitTestBooking(payload: TestBookingPayload) {
+  if (!testBookingEndpoint) {
+    throw new FormBackendUnavailableError()
+  }
+  await postJson(testBookingEndpoint, payload)
+}
+
+export async function submitCareerApplication(payload: CareerPayload) {
+  if (!careerEndpoint) {
+    throw new FormBackendUnavailableError()
+  }
+  await postJson(careerEndpoint, payload)
 }

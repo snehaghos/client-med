@@ -98,10 +98,14 @@ export async function initHospitalData() {
   technologyInfrastructure = data.technologyInfrastructure
 }
 
-export function getDepartment(id: string | undefined) {
-  return departments.find((department) => department.id === id) ?? departments[0]
+export function findDepartment(id: string | undefined) {
+  return departments.find((department) => department.id === id)
 }
 
-export function getService(id: string | undefined) {
-  return services.find((service) => service.id === id) ?? services[0]
+export function findService(id: string | undefined) {
+  return services.find((service) => service.id === id)
+}
+
+export function getDepartment(id: string | undefined) {
+  return findDepartment(id) ?? departments[0]
 }

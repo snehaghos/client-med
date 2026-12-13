@@ -20,7 +20,13 @@ export function NavSearch() {
           })
         }}
       >
-        <i aria-hidden="true"><Search className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+        <i aria-hidden="true">
+          <Search
+            className="h-[1em] w-[1em]"
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+        </i>
         <input
           type="search"
           value={value}
@@ -30,7 +36,13 @@ export function NavSearch() {
           autoComplete="off"
         />
         <button type="submit" aria-label="Submit search">
-          <i aria-hidden="true"><ArrowRight className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+          <i aria-hidden="true">
+            <ArrowRight
+              className="h-[1em] w-[1em]"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </i>
         </button>
       </form>
 
@@ -41,7 +53,13 @@ export function NavSearch() {
         title="Search"
         onClick={() => void navigate({ to: '/search' })}
       >
-        <i><Search className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+        <i>
+          <Search
+            className="h-[1em] w-[1em]"
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+        </i>
         <span className="nav-search-label">Search</span>
       </button>
     </>

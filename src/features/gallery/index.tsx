@@ -7,7 +7,11 @@ export default function GalleryPage() {
       <PageTitle heading="Gallery" current="Gallery" />
 
       <section id="gallery" className="gallery section">
-        <div className="container gallery-modern" data-aos="fade-up" data-aos-delay="100">
+        <div
+          className="container gallery-modern"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
           <GalleryGrid />
         </div>
       </section>

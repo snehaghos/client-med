@@ -25,6 +25,9 @@ declare global {
     }
     GLightbox?: (options: { selector: string }) => LightboxInstance
     PureCounter?: new (options?: Record<string, unknown>) => unknown
-    Swiper?: new (element: Element, config: Record<string, unknown>) => SwiperInstance
+    Swiper?: new (
+      element: Element,
+      config: Record<string, unknown>,
+    ) => SwiperInstance
   }
 }

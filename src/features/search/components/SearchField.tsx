@@ -86,7 +86,13 @@ export function SearchField({
       }}
     >
       <div className="search-field-bar">
-        <i className="search-field-icon" aria-hidden="true"><Search className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+        <i className="search-field-icon" aria-hidden="true">
+          <Search
+            className="h-[1em] w-[1em]"
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+        </i>
         <input
           ref={inputRef}
           type="search"
@@ -118,11 +124,23 @@ export function SearchField({
               inputRef.current?.focus()
             }}
           >
-            <i><CircleX className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+            <i>
+              <CircleX
+                className="h-[1em] w-[1em]"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+            </i>
           </button>
         )}
         <button type="submit" className="search-field-submit">
-          <i aria-hidden="true"><Search className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+          <i aria-hidden="true">
+            <Search
+              className="h-[1em] w-[1em]"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </i>
           <span>Search</span>
         </button>
       </div>
@@ -159,7 +177,13 @@ export function SearchField({
                 </strong>
                 <small>{suggestion.category}</small>
               </span>
-              <i className="search-suggestion-arrow" aria-hidden="true"><ArrowUpRight className="h-[1em] w-[1em]" strokeWidth={1.8} aria-hidden="true" /></i>
+              <i className="search-suggestion-arrow" aria-hidden="true">
+                <ArrowUpRight
+                  className="h-[1em] w-[1em]"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </i>
             </button>
           ))}
         </div>

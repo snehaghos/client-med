@@ -10,41 +10,38 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as TestBookingRouteImport } from './routes/test-booking'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as ServiceDetailsRouteImport } from './routes/service-details'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as DoctorsRouteImport } from './routes/doctors'
-import { Route as DepartmentsRouteImport } from './routes/departments'
-import { Route as DepartmentDetailsRouteImport } from './routes/department-details'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CareerRouteImport } from './routes/career'
 import { Route as AppointmentRouteImport } from './routes/appointment'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServicesIndexRouteImport } from './routes/services/index'
+import { Route as DepartmentsIndexRouteImport } from './routes/departments/index'
+import { Route as ServicesServiceIdRouteImport } from './routes/services/$serviceId'
+import { Route as DepartmentsDepartmentIdRouteImport } from './routes/departments/$departmentId'
 
 const TestimonialsRoute = TestimonialsRouteImport.update({
   id: '/testimonials',
   path: '/testimonials',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TestBookingRoute = TestBookingRouteImport.update({
+  id: '/test-booking',
+  path: '/test-booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServiceDetailsRoute = ServiceDetailsRouteImport.update({
-  id: '/service-details',
-  path: '/service-details',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -72,19 +69,14 @@ const DoctorsRoute = DoctorsRouteImport.update({
   path: '/doctors',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DepartmentsRoute = DepartmentsRouteImport.update({
-  id: '/departments',
-  path: '/departments',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DepartmentDetailsRoute = DepartmentDetailsRouteImport.update({
-  id: '/department-details',
-  path: '/department-details',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareerRoute = CareerRouteImport.update({
+  id: '/career',
+  path: '/career',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppointmentRoute = AppointmentRouteImport.update({
@@ -112,6 +104,26 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DepartmentsIndexRoute = DepartmentsIndexRouteImport.update({
+  id: '/departments/',
+  path: '/departments/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesServiceIdRoute = ServicesServiceIdRouteImport.update({
+  id: '/services/$serviceId',
+  path: '/services/$serviceId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DepartmentsDepartmentIdRoute = DepartmentsDepartmentIdRouteImport.update({
+  id: '/departments/$departmentId',
+  path: '/departments/$departmentId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -119,18 +131,20 @@ export interface FileRoutesByFullPath {
   '/404': typeof R404Route
   '/about': typeof AboutRoute
   '/appointment': typeof AppointmentRoute
+  '/career': typeof CareerRoute
   '/contact': typeof ContactRoute
-  '/department-details': typeof DepartmentDetailsRoute
-  '/departments': typeof DepartmentsRoute
   '/doctors': typeof DoctorsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
-  '/service-details': typeof ServiceDetailsRoute
-  '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/test-booking': typeof TestBookingRoute
   '/testimonials': typeof TestimonialsRoute
+  '/departments/$departmentId': typeof DepartmentsDepartmentIdRoute
+  '/services/$serviceId': typeof ServicesServiceIdRoute
+  '/departments': typeof DepartmentsIndexRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -138,18 +152,20 @@ export interface FileRoutesByTo {
   '/404': typeof R404Route
   '/about': typeof AboutRoute
   '/appointment': typeof AppointmentRoute
+  '/career': typeof CareerRoute
   '/contact': typeof ContactRoute
-  '/department-details': typeof DepartmentDetailsRoute
-  '/departments': typeof DepartmentsRoute
   '/doctors': typeof DoctorsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
-  '/service-details': typeof ServiceDetailsRoute
-  '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/test-booking': typeof TestBookingRoute
   '/testimonials': typeof TestimonialsRoute
+  '/departments/$departmentId': typeof DepartmentsDepartmentIdRoute
+  '/services/$serviceId': typeof ServicesServiceIdRoute
+  '/departments': typeof DepartmentsIndexRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -158,18 +174,20 @@ export interface FileRoutesById {
   '/404': typeof R404Route
   '/about': typeof AboutRoute
   '/appointment': typeof AppointmentRoute
+  '/career': typeof CareerRoute
   '/contact': typeof ContactRoute
-  '/department-details': typeof DepartmentDetailsRoute
-  '/departments': typeof DepartmentsRoute
   '/doctors': typeof DoctorsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
-  '/service-details': typeof ServiceDetailsRoute
-  '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/test-booking': typeof TestBookingRoute
   '/testimonials': typeof TestimonialsRoute
+  '/departments/$departmentId': typeof DepartmentsDepartmentIdRoute
+  '/services/$serviceId': typeof ServicesServiceIdRoute
+  '/departments/': typeof DepartmentsIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -179,18 +197,20 @@ export interface FileRouteTypes {
     | '/404'
     | '/about'
     | '/appointment'
+    | '/career'
     | '/contact'
-    | '/department-details'
-    | '/departments'
     | '/doctors'
     | '/faq'
     | '/gallery'
     | '/privacy'
     | '/search'
-    | '/service-details'
-    | '/services'
     | '/terms'
+    | '/test-booking'
     | '/testimonials'
+    | '/departments/$departmentId'
+    | '/services/$serviceId'
+    | '/departments'
+    | '/services'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -198,18 +218,20 @@ export interface FileRouteTypes {
     | '/404'
     | '/about'
     | '/appointment'
+    | '/career'
     | '/contact'
-    | '/department-details'
-    | '/departments'
     | '/doctors'
     | '/faq'
     | '/gallery'
     | '/privacy'
     | '/search'
-    | '/service-details'
-    | '/services'
     | '/terms'
+    | '/test-booking'
     | '/testimonials'
+    | '/departments/$departmentId'
+    | '/services/$serviceId'
+    | '/departments'
+    | '/services'
   id:
     | '__root__'
     | '/'
@@ -217,18 +239,20 @@ export interface FileRouteTypes {
     | '/404'
     | '/about'
     | '/appointment'
+    | '/career'
     | '/contact'
-    | '/department-details'
-    | '/departments'
     | '/doctors'
     | '/faq'
     | '/gallery'
     | '/privacy'
     | '/search'
-    | '/service-details'
-    | '/services'
     | '/terms'
+    | '/test-booking'
     | '/testimonials'
+    | '/departments/$departmentId'
+    | '/services/$serviceId'
+    | '/departments/'
+    | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -237,18 +261,20 @@ export interface RootRouteChildren {
   R404Route: typeof R404Route
   AboutRoute: typeof AboutRoute
   AppointmentRoute: typeof AppointmentRoute
+  CareerRoute: typeof CareerRoute
   ContactRoute: typeof ContactRoute
-  DepartmentDetailsRoute: typeof DepartmentDetailsRoute
-  DepartmentsRoute: typeof DepartmentsRoute
   DoctorsRoute: typeof DoctorsRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
   PrivacyRoute: typeof PrivacyRoute
   SearchRoute: typeof SearchRoute
-  ServiceDetailsRoute: typeof ServiceDetailsRoute
-  ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
+  TestBookingRoute: typeof TestBookingRoute
   TestimonialsRoute: typeof TestimonialsRoute
+  DepartmentsDepartmentIdRoute: typeof DepartmentsDepartmentIdRoute
+  ServicesServiceIdRoute: typeof ServicesServiceIdRoute
+  DepartmentsIndexRoute: typeof DepartmentsIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -260,25 +286,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestimonialsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/test-booking': {
+      id: '/test-booking'
+      path: '/test-booking'
+      fullPath: '/test-booking'
+      preLoaderRoute: typeof TestBookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/service-details': {
-      id: '/service-details'
-      path: '/service-details'
-      fullPath: '/service-details'
-      preLoaderRoute: typeof ServiceDetailsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -316,25 +335,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DoctorsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/departments': {
-      id: '/departments'
-      path: '/departments'
-      fullPath: '/departments'
-      preLoaderRoute: typeof DepartmentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/department-details': {
-      id: '/department-details'
-      path: '/department-details'
-      fullPath: '/department-details'
-      preLoaderRoute: typeof DepartmentDetailsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/career': {
+      id: '/career'
+      path: '/career'
+      fullPath: '/career'
+      preLoaderRoute: typeof CareerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/appointment': {
@@ -372,6 +384,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/departments/': {
+      id: '/departments/'
+      path: '/departments'
+      fullPath: '/departments'
+      preLoaderRoute: typeof DepartmentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$serviceId': {
+      id: '/services/$serviceId'
+      path: '/services/$serviceId'
+      fullPath: '/services/$serviceId'
+      preLoaderRoute: typeof ServicesServiceIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/departments/$departmentId': {
+      id: '/departments/$departmentId'
+      path: '/departments/$departmentId'
+      fullPath: '/departments/$departmentId'
+      preLoaderRoute: typeof DepartmentsDepartmentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -381,18 +421,20 @@ const rootRouteChildren: RootRouteChildren = {
   R404Route: R404Route,
   AboutRoute: AboutRoute,
   AppointmentRoute: AppointmentRoute,
+  CareerRoute: CareerRoute,
   ContactRoute: ContactRoute,
-  DepartmentDetailsRoute: DepartmentDetailsRoute,
-  DepartmentsRoute: DepartmentsRoute,
   DoctorsRoute: DoctorsRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
   PrivacyRoute: PrivacyRoute,
   SearchRoute: SearchRoute,
-  ServiceDetailsRoute: ServiceDetailsRoute,
-  ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,
+  TestBookingRoute: TestBookingRoute,
   TestimonialsRoute: TestimonialsRoute,
+  DepartmentsDepartmentIdRoute: DepartmentsDepartmentIdRoute,
+  ServicesServiceIdRoute: ServicesServiceIdRoute,
+  DepartmentsIndexRoute: DepartmentsIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

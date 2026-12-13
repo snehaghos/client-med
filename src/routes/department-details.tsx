@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import DepartmentDetailsPage from '@/pages/DepartmentDetailsPage'
+import DepartmentDetailsPage from '@/features/department-details'
 
 type DepartmentSearch = {
   dept?: string

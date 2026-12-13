@@ -1,16 +1,13 @@
 /**
-* Template Name: Clinic
-* Template URL: https://bootstrapmade.com/clinic-bootstrap-template/
-* Updated: Jul 23 2025 with Bootstrap v5.3.7
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
+* Clinic stylesheet for Sonoscan Hospital.
+* Colors, spacing and component styles for the site.
 */
 
 @charset "UTF-8";
 
 /*--------------------------------------------------------------
 # Font & Color Variables
-# Help: https://bootstrapmade.com/color-system/
+# Shared design tokens
 --------------------------------------------------------------*/
 /* Fonts */
 :root {
@@ -5164,12 +5161,12 @@ section,
   transform: rotate(0deg);
 }
 
-.faq .faq-item.faq-active .faq-header .faq-toggle i.bi-plus {
+.faq .faq-item.faq-active .faq-header .faq-toggle i.faq-plus {
   opacity: 0;
   transform: rotate(90deg);
 }
 
-.faq .faq-item.faq-active .faq-header .faq-toggle i.bi-dash {
+.faq .faq-item.faq-active .faq-header .faq-toggle i.faq-minus {
   opacity: 1;
   transform: rotate(0deg);
 }
@@ -5180,12 +5177,12 @@ section,
   opacity: 1;
 }
 
-.faq .faq-item:not(.faq-active) .faq-header .faq-toggle i.bi-plus {
+.faq .faq-item:not(.faq-active) .faq-header .faq-toggle i.faq-plus {
   opacity: 1;
   transform: rotate(0deg);
 }
 
-.faq .faq-item:not(.faq-active) .faq-header .faq-toggle i.bi-dash {
+.faq .faq-item:not(.faq-active) .faq-header .faq-toggle i.faq-minus {
   opacity: 0;
   transform: rotate(-90deg);
 }

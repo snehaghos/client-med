@@ -32,9 +32,38 @@ All website content lives in `public/data/`. You can edit these files without to
 | `search.json` | Search categories and popular searches |
 
 `src/data/loader.ts` fetches each file from `/data/<name>.json` once at startup.
-`src/data/index.ts` loads every file before the app renders, so each page module
-(`src/data/hospital.ts`, `src/data/gallery.ts`, and so on) exports the same types
-and data for the whole website.
+`src/data/index.ts` loads every file before the app renders. Shared data such as the
+hospital profile lives in `src/data/hospital.ts`; page data lives in each feature
+folder (`src/features/gallery/data/gallery.ts`, and so on).
+
+## Project Structure
+
+```
+src/
+  components/          shared components (common/ and shadcn ui/)
+  config/              app configuration (fonts)
+  core/
+    contexts/          app-wide providers
+    hooks/             shared hooks
+  data/                shared data and JSON loader
+  features/            one folder per page or module
+    <feature>/
+      components/      components used only by that feature
+      contexts/        feature state (when needed)
+      data/            data, types and Zod schemas
+      index.tsx        page entry
+  integrations/
+    tanstack-query/    TanStack Query provider and devtools
+  layouts/             site layout and its components
+  lib/                 utility helpers
+  routes/              TanStack Router file routes
+  styles/              extra CSS for search and gallery
+  types/               global type declarations
+  utils/               form API and other helpers
+  AppRouter.tsx        router wrapper
+  router.tsx           router instance
+  styles.css           Tailwind theme and base styles
+```
 
 ## Testing
 

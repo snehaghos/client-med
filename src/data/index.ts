@@ -1,10 +1,10 @@
-import { initAboutData } from './about'
-import { initFaqData } from './faq'
-import { initGalleryData } from './gallery'
-import { initHomeData } from './home'
+import { initAboutData } from '@/features/about/data/about'
+import { initFaqData } from '@/features/faq/data/faq'
+import { initGalleryData } from '@/features/gallery/data/gallery'
+import { initHomeData } from '@/features/home/data/home'
+import { initSearchData } from '@/features/search/data/search'
+import { initTestimonialsData } from '@/features/testimonials/data/testimonials'
 import { initHospitalData } from './hospital'
-import { initSearchData } from './search'
-import { initTestimonialsData } from './testimonials'
 
 /**
  * Loads every JSON file from `public/data` before the app renders.

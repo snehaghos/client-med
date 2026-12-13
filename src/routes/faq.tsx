@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import FaqPage from '@/pages/FaqPage'
+import FaqPage from '@/features/faq'
 
 export const Route = createFileRoute('/faq')({
   component: FaqPage,

@@ -1,24 +1,11 @@
 import { StrictMode } from 'react'
 import ReactDOM from 'react-dom/client'
-import { RouterProvider, createRouter } from '@tanstack/react-router'
 
-import './styles.css'
+import { AppRouter } from './AppRouter'
+import { SearchProvider } from '@/core/contexts/search-context'
 import { loadSiteData } from './data'
-import { routeTree } from './routeTree.gen'
-
-const router = createRouter({
-  routeTree,
-  defaultPreload: 'intent',
-  scrollRestoration: true,
-  defaultStructuralSharing: true,
-  defaultPreloadStaleTime: 0,
-})
-
-declare module '@tanstack/react-router' {
-  interface Register {
-    router: typeof router
-  }
-}
+import * as TanstackQuery from './integrations/tanstack-query/root-provider'
+import './styles.css'
 
 function renderApp() {
   const rootElement = document.getElementById('app')
@@ -26,7 +13,11 @@ function renderApp() {
     const root = ReactDOM.createRoot(rootElement)
     root.render(
       <StrictMode>
-        <RouterProvider router={router} />
+        <TanstackQuery.Provider>
+          <SearchProvider>
+            <AppRouter />
+          </SearchProvider>
+        </TanstackQuery.Provider>
       </StrictMode>,
     )
   }

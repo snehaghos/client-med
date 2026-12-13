@@ -42,7 +42,7 @@
       "id": "general-medicine",
       "name": "General Medicine",
       "shortName": "General Medicine",
-      "icon": "bi bi-clipboard2-pulse",
+      "icon": "clipboard2-pulse",
       "image": "/assets/img/health/consultation-4.webp",
       "badge": "General Medicine",
       "title": "Department of General Medicine",
@@ -72,32 +72,32 @@
         {
           "title": "Doctor Consultation",
           "description": "Outpatient consultation with experienced physicians for day-to-day health concerns.",
-          "icon": "bi bi-person-badge"
+          "icon": "person-badge"
         },
         {
           "title": "Health Checkup",
           "description": "Preventive health checkups designed for early detection and follow-up care.",
-          "icon": "bi bi-clipboard2-heart"
+          "icon": "clipboard2-heart"
         },
         {
           "title": "Preventive Medicine",
           "description": "Preventive advice and screening to support long-term health and wellbeing.",
-          "icon": "bi bi-shield-check"
+          "icon": "shield-check"
         },
         {
           "title": "Diabetes Care",
           "description": "Regular assessment and ongoing support for patients living with diabetes.",
-          "icon": "bi bi-droplet-half"
+          "icon": "droplet-half"
         },
         {
           "title": "Hypertension Care",
           "description": "Blood pressure monitoring and continued care for hypertension.",
-          "icon": "bi bi-activity"
+          "icon": "activity"
         },
         {
           "title": "Preventive Screening",
           "description": "Screening and diagnostic support available at the hospital and diagnostic centre.",
-          "icon": "bi bi-search-heart"
+          "icon": "search-heart"
         }
       ]
     },
@@ -105,7 +105,7 @@
       "id": "icu",
       "name": "Critical Care & ICU",
       "shortName": "Critical Care",
-      "icon": "bi bi-heart-pulse",
+      "icon": "heart-pulse",
       "image": "/assets/img/health/emergency-1.webp",
       "badge": "Critical Care",
       "title": "Critical Care & Intensive Care Unit (ICU)",
@@ -135,32 +135,32 @@
         {
           "title": "Life Support",
           "description": "Ventilator and critical support equipment for patients who need intensive care.",
-          "icon": "bi bi-heart-pulse"
+          "icon": "heart-pulse"
         },
         {
           "title": "Trauma Support",
           "description": "Critical care support for accident and trauma patients, backed by 24x7 emergency services.",
-          "icon": "bi bi-bandaid"
+          "icon": "bandaid"
         },
         {
           "title": "24x7 Monitoring",
           "description": "Continuous observation of critical patients by trained nursing and medical staff.",
-          "icon": "bi bi-activity"
+          "icon": "activity"
         },
         {
           "title": "HDU Facilities",
           "description": "High Dependency Unit care for patients who need close monitoring outside the ICU.",
-          "icon": "bi bi-hospital"
+          "icon": "hospital"
         },
         {
           "title": "Central Oxygen & Suction",
           "description": "Central oxygen and suction systems support safe, uninterrupted critical care.",
-          "icon": "bi bi-wind"
+          "icon": "wind"
         },
         {
           "title": "Post-Operative Care",
           "description": "Critical care management for patients recovering after surgery.",
-          "icon": "bi bi-clipboard2-check"
+          "icon": "clipboard2-check"
         }
       ]
     },
@@ -198,22 +198,22 @@
         {
           "title": "Joint Replacement",
           "description": "Knee and hip joint replacement surgery for patients with advanced joint disease.",
-          "icon": "bi bi-person-walking"
+          "icon": "person-walking"
         },
         {
           "title": "Arthroscopy",
           "description": "Minimally invasive joint procedures performed by orthopaedic surgeons.",
-          "icon": "bi bi-camera-video"
+          "icon": "camera-video"
         },
         {
           "title": "Complex Trauma",
           "description": "Surgical management of complex fractures and accident-related injuries.",
-          "icon": "bi bi-bandaid"
+          "icon": "bandaid"
         },
         {
           "title": "Spine Care",
           "description": "Care for spondylitis, spinal deformities and disc-related conditions.",
-          "icon": "bi bi-align-center"
+          "icon": "align-center"
         },
         {
           "title": "Fracture Management",
@@ -223,7 +223,7 @@
         {
           "title": "Sports Injury Care",
           "description": "Orthopaedic care for sports-related joint and soft tissue injuries.",
-          "icon": "bi bi-trophy"
+          "icon": "trophy"
         }
       ]
     },
@@ -231,7 +231,7 @@
       "id": "ent",
       "name": "ENT Surgery",
       "shortName": "ENT",
-      "icon": "bi bi-ear",
+      "icon": "ear",
       "image": "/assets/img/health/surgery-2.webp",
       "badge": "ENT",
       "title": "E.N.T Surgery",
@@ -261,32 +261,32 @@
         {
           "title": "Ear Care",
           "description": "Assessment and treatment for ear infections, discharge and hearing concerns.",
-          "icon": "bi bi-ear"
+          "icon": "ear"
         },
         {
           "title": "Nose & Sinus Care",
           "description": "Care for nasal obstruction, sinus problems and related conditions.",
-          "icon": "bi bi-lungs"
+          "icon": "lungs"
         },
         {
           "title": "Throat & Voice Care",
           "description": "Consultation and treatment for throat, voice and swallowing concerns.",
-          "icon": "bi bi-mic"
+          "icon": "mic"
         },
         {
           "title": "ENT Surgery",
           "description": "Surgical treatment for ear, nose and throat disorders by ENT specialists.",
-          "icon": "bi bi-scissors"
+          "icon": "scissors"
         },
         {
           "title": "Hearing Assessment",
           "description": "Evaluation of hearing concerns with appropriate specialist guidance.",
-          "icon": "bi bi-soundwave"
+          "icon": "soundwave"
         },
         {
           "title": "Paediatric ENT",
           "description": "ENT consultation for children with ear, nose and throat problems.",
-          "icon": "bi bi-people"
+          "icon": "people"
         }
       ]
     },
@@ -329,27 +329,27 @@
         {
           "title": "Spine Surgery",
           "description": "Surgical care for spine and disc-related problems.",
-          "icon": "bi bi-align-center"
+          "icon": "align-center"
         },
         {
           "title": "Neurotrauma Care",
           "description": "Surgical and critical care support for head and spinal injuries.",
-          "icon": "bi bi-bandaid"
+          "icon": "bandaid"
         },
         {
           "title": "Neurocritical Care",
           "description": "Intensive monitoring and support for neurosurgical patients.",
-          "icon": "bi bi-activity"
+          "icon": "activity"
         },
         {
           "title": "Imaging Support",
           "description": "Diagnostic imaging support for accurate assessment and surgical planning.",
-          "icon": "bi bi-images"
+          "icon": "images"
         },
         {
           "title": "Post-Operative Care",
           "description": "Continued monitoring and recovery support after neurosurgery.",
-          "icon": "bi bi-clipboard2-check"
+          "icon": "clipboard2-check"
         }
       ]
     },
@@ -357,7 +357,7 @@
       "id": "dialysis",
       "name": "Dialysis Care",
       "shortName": "Dialysis",
-      "icon": "bi bi-droplet",
+      "icon": "droplet",
       "image": "/assets/img/health/laboratory-3.webp",
       "badge": "Dialysis",
       "title": "Dialysis Unit",
@@ -387,32 +387,32 @@
         {
           "title": "Haemodialysis",
           "description": "Routine dialysis sessions delivered with modern machines and trained staff.",
-          "icon": "bi bi-droplet"
+          "icon": "droplet"
         },
         {
           "title": "Seropositive Dialysis",
           "description": "A dedicated dialysis facility for seropositive patients.",
-          "icon": "bi bi-shield-check"
+          "icon": "shield-check"
         },
         {
           "title": "Nephrology Supervision",
           "description": "Dialysis care overseen by experienced nephrologists.",
-          "icon": "bi bi-person-badge"
+          "icon": "person-badge"
         },
         {
           "title": "Trained Technicians",
           "description": "Dialysis technicians trained to support safe, comfortable sessions.",
-          "icon": "bi bi-people"
+          "icon": "people"
         },
         {
           "title": "Infection Control",
           "description": "Strict hygiene and infection-control practices across the unit.",
-          "icon": "bi bi-bandaid"
+          "icon": "bandaid"
         },
         {
           "title": "High Patient Capacity",
           "description": "Capacity for around 50 dialysis sessions per day.",
-          "icon": "bi bi-clock-history"
+          "icon": "clock-history"
         }
       ]
     }
@@ -519,7 +519,7 @@
     {
       "id": "general-medicine",
       "name": "General Medicine",
-      "icon": "bi bi-clipboard2-pulse",
+      "icon": "clipboard2-pulse",
       "image": "/assets/img/health/consultation-4.webp",
       "description": "Multi-disciplinary outpatient consultation for fever, chronic disease, diabetes and hypertension care.",
       "features": [
@@ -531,7 +531,7 @@
     {
       "id": "critical-care",
       "name": "Critical Care & ICU",
-      "icon": "bi bi-heart-pulse",
+      "icon": "heart-pulse",
       "image": "/assets/img/health/emergency-1.webp",
       "description": "Round-the-clock life support, trauma support and continuous monitoring in a dedicated ICU and HDU.",
       "features": [
@@ -555,7 +555,7 @@
     {
       "id": "ent",
       "name": "ENT Surgery",
-      "icon": "bi bi-ear",
+      "icon": "ear",
       "image": "/assets/img/health/surgery-2.webp",
       "description": "Advanced diagnosis and minimally invasive treatment for ear, nose and throat disorders.",
       "features": [
@@ -579,7 +579,7 @@
     {
       "id": "dialysis",
       "name": "Dialysis Care",
-      "icon": "bi bi-droplet",
+      "icon": "droplet",
       "image": "/assets/img/health/laboratory-3.webp",
       "description": "A 20-machine dialysis unit with a dedicated seropositive facility and around 50 sessions per day.",
       "features": [
@@ -600,31 +600,31 @@
       "label": "Anaesthesia",
       "title": "Draeger Fabius Plus Workstation",
       "note": "Advanced Safety",
-      "icon": "bi bi-lungs"
+      "icon": "lungs"
     },
     {
       "label": "Surgical Imaging",
       "title": "Siemens C-ARM",
       "note": "Real-time X-ray",
-      "icon": "bi bi-radioactive"
+      "icon": "radioactive"
     },
     {
       "label": "Critical Support",
       "title": "Philips Bi-Pap, Skanray Ventilators, AM Equipment Defibrillators",
       "note": "Critical Support",
-      "icon": "bi bi-activity"
+      "icon": "activity"
     },
     {
       "label": "Precision Tools",
       "title": "Plexygon Nerve Stimulators, Manman Drills, Diatherm Bi-Polar",
       "note": "Precision Tools",
-      "icon": "bi bi-tools"
+      "icon": "tools"
     },
     {
       "label": "Sterilization",
       "title": "My HealthSkape Fully Automatic High-Speed Sterilizer",
       "note": "Sterilization",
-      "icon": "bi bi-shield-check"
+      "icon": "shield-check"
     }
   ]
 }

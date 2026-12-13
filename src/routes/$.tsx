@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useEffect } from 'react'
 
 import type { RoutePath } from '@/components/common/AppLink'
-import NotFoundPage from '@/pages/NotFoundPage'
+import NotFoundPage from '@/features/errors/not-found'
 
 const aliases: Record<string, RoutePath | undefined> = {
   'index.html': '/',

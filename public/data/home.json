@@ -1,9 +1,9 @@
 {
   "hero": {
     "badges": [
-      { "icon": "bi bi-shield-check", "label": "Since 1990" },
-      { "icon": "bi bi-clock", "label": "24/7 Emergency" },
-      { "icon": "bi bi-star-fill", "label": "Quality Care" }
+      { "icon": "shield-check", "label": "Since 1990" },
+      { "icon": "clock", "label": "24/7 Emergency" },
+      { "icon": "star-fill", "label": "Quality Care" }
     ],
     "heading": "Your Health, Our ",
     "headingHighlight": "Mission",
@@ -45,7 +45,7 @@
     "floatingCard": {
       "title": "24/7 Emergency Care",
       "text": "Accident, ambulance and emergency services",
-      "icon": "bi bi-heart-pulse"
+      "icon": "heart-pulse"
     },
     "experienceBadge": { "years": "36+", "text": "Years of Trusted Care" }
   },

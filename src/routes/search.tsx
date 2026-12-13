@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import type { SearchCategory } from '@/data/search'
-import SearchPage from '@/pages/SearchPage'
-import { searchCategories } from '@/data/search'
+import type { SearchCategory } from '@/features/search/data/search'
+import SearchPage from '@/features/search'
+import { searchCategories } from '@/features/search/data/search'
 
 type SearchParams = {
   q?: string

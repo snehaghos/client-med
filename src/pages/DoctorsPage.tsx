@@ -14,13 +14,13 @@ export default function DoctorsPage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row gy-4">
+        <div className="flex flex-wrap -mx-3 gap-y-6">
 
           {doctors.map((doctor, index) => (
-            <div className="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay={String(100 + (index % 4) * 100)} key={doctor.id}>
+            <div className="px-3 w-full lg:w-1/4 md:w-1/2" data-aos="fade-up" data-aos-delay={String(100 + (index % 4) * 100)} key={doctor.id}>
               <div className="doctor-card">
                 <div className="doctor-image">
-                  <img src="/assets/img/logo.webp" alt="Sonoscan Hospital" className="img-fluid" />
+                  <img src="/assets/img/logo.webp" alt="Sonoscan Hospital" className="max-w-full h-auto" />
                   <div className="doctor-overlay">
                     <div className="social-links">
                       <a href={hospitalInfo.phoneHref} aria-label="Call Sonoscan Hospital"><i className="bi bi-phone"></i></a>

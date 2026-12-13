@@ -52,13 +52,13 @@ const columns: Array<FooterColumn> = [
 
 export function Footer() {
   return (
-    <footer id="footer" className="footer-16 footer position-relative">
+    <footer id="footer" className="footer-16 footer relative">
       <div className="container">
         <div className="footer-main" data-aos="fade-up" data-aos-delay="100">
-          <div className="row align-items-start">
-            <div className="col-lg-5">
+          <div className="flex flex-wrap -mx-3 items-start">
+            <div className="px-3 w-full lg:w-5/12">
               <div className="brand-section">
-                <AppLink to="/" className="logo d-flex align-items-center mb-4">
+                <AppLink to="/" className="logo flex items-center mb-6">
                   <span className="sitename">{hospitalInfo.name}</span>
                 </AppLink>
                 <p className="brand-description">
@@ -67,7 +67,7 @@ export function Footer() {
                   healthcare at an affordable cost.
                 </p>
 
-                <div className="contact-info mt-5">
+                <div className="contact-info mt-12">
                   <div className="contact-item">
                     <i className="bi bi-geo-alt"></i>
                     <span>{hospitalInfo.address}</span>
@@ -89,11 +89,11 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="col-lg-7">
+            <div className="px-3 w-full lg:w-7/12">
               <div className="footer-nav-wrapper">
-                <div className="row">
+                <div className="flex flex-wrap -mx-3">
                   {columns.map((column) => (
-                    <div key={column.title} className="col-6 col-lg-3">
+                    <div key={column.title} className="px-3 w-1/2 lg:w-1/4">
                       <div className="nav-column">
                         <h6>{column.title}</h6>
                         <nav className="footer-nav">
@@ -116,8 +116,8 @@ export function Footer() {
       <div className="footer-bottom">
         <div className="container">
           <div className="bottom-content" data-aos="fade-up" data-aos-delay="300">
-            <div className="row align-items-center">
-              <div className="col-lg-6">
+            <div className="flex flex-wrap -mx-3 items-center">
+              <div className="px-3 w-full lg:w-1/2">
                 <div className="copyright">
                   <p>
                     © <span className="sitename">{hospitalInfo.name}</span> (SHPL), A Unit of
@@ -126,7 +126,7 @@ export function Footer() {
                 </div>
               </div>
 
-              <div className="col-lg-6">
+              <div className="px-3 w-full lg:w-1/2">
                 <div className="legal-links">
                   <AppLink to="/privacy">Privacy Policy</AppLink>
                   <AppLink to="/terms">Terms of Service</AppLink>

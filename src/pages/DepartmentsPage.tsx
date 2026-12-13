@@ -17,10 +17,10 @@ export default function DepartmentsPage() {
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
         <div className="medical-specialties">
-          <div className="row">
-            <div className="col-12">
+          <div className="flex flex-wrap -mx-3">
+            <div className="px-3 w-full">
               <div className="specialty-navigation">
-                <div className="nav nav-pills d-flex" id="specialty-tabs" role="tablist" data-aos="fade-up" data-aos-delay="400">
+                <div className="nav nav-pills flex" id="specialty-tabs" role="tablist" data-aos="fade-up" data-aos-delay="400">
                   {departments.map((department, index) => (
                     <a
                       key={department.id}
@@ -41,7 +41,7 @@ export default function DepartmentsPage() {
               </div>
             </div>
 
-            <div className="col-12">
+            <div className="px-3 w-full">
               <div className="tab-content department-content" id="specialty-content" data-aos="fade-up" data-aos-delay="500">
 
                 {departments.map((department, index) => (
@@ -52,20 +52,20 @@ export default function DepartmentsPage() {
                     role="tabpanel"
                     aria-labelledby={`${department.id}-tab`}
                   >
-                    <div className="row department-layout">
-                      <div className="col-lg-4 order-lg-2">
+                    <div className="flex flex-wrap -mx-3 department-layout">
+                      <div className="px-3 w-full lg:w-1/3 lg:order-2">
                         <div className="department-image">
-                          <img src={department.image} alt={`${department.name} Department`} className="img-fluid" />
+                          <img src={department.image} alt={`${department.name} Department`} className="max-w-full h-auto" />
                         </div>
                       </div>
-                      <div className="col-lg-8 order-lg-1">
+                      <div className="px-3 w-full lg:w-2/3 lg:order-1">
                         <div className="department-info">
                           <h2 className="department-title">{department.title}</h2>
                           <p className="department-description">{department.summary}</p>
 
-                          <div className="row mt-4">
+                          <div className="flex flex-wrap -mx-3 mt-6">
                             {department.services.map((service) => (
-                              <div className="col-md-6" key={service.title}>
+                              <div className="px-3 w-full md:w-1/2" key={service.title}>
                                 <div className="service-item">
                                   <div className="service-icon">
                                     <DataIcon name={service.icon} size={26} />
@@ -82,7 +82,7 @@ export default function DepartmentsPage() {
                           <Link
                             to="/department-details"
                             search={{ dept: department.id }}
-                            className="learn-more d-inline-flex mt-3"
+                            className="learn-more inline-flex mt-4"
                           >
                             <span>View Department Details</span>
                             <i className="fas fa-arrow-right"></i>
@@ -107,16 +107,16 @@ export default function DepartmentsPage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row g-5">
+        <div className="flex flex-wrap -mx-6">
 
           {departments.map((department, index) => (
-            <div className="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={String(100 + (index % 3) * 100)} key={department.id}>
+            <div className="px-6 w-full lg:w-1/3 md:w-1/2" data-aos="fade-up" data-aos-delay={String(100 + (index % 3) * 100)} key={department.id}>
               <div className="department-card">
                 <div className="department-icon">
                   <DataIcon name={department.icon} size={30} />
                 </div>
                 <div className="department-image">
-                  <img src={department.image} alt={`${department.name} Department`} className="img-fluid" />
+                  <img src={department.image} alt={`${department.name} Department`} className="max-w-full h-auto" />
                 </div>
                 <div className="department-content">
                   <h3>{department.name}</h3>

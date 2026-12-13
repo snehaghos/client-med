@@ -19,10 +19,10 @@ export default function HomePage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row align-items-center">
-          <div className="col-lg-6">
+        <div className="flex flex-wrap -mx-3 items-center">
+          <div className="px-3 w-full lg:w-1/2">
             <div className="hero-content">
-              <div className="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">
+              <div className="trust-badges mb-6" data-aos="fade-right" data-aos-delay="200">
                 {hero.badges.map((badge) => (
                   <div className="badge-item" key={badge.label}>
                     <i className={badge.icon}></i>
@@ -39,7 +39,7 @@ export default function HomePage() {
                 {hero.description}
               </p>
 
-              <div className="hero-stats mb-4" data-aos="fade-right" data-aos-delay="500">
+              <div className="hero-stats mb-6" data-aos="fade-right" data-aos-delay="500">
                 {hero.stats.map((stat) => (
                   <div className="stat-item" key={stat.label}>
                     <h3><AnimatedNumber value={stat.value} suffix={stat.suffix} /></h3>
@@ -51,7 +51,7 @@ export default function HomePage() {
               <div className="hero-actions" data-aos="fade-right" data-aos-delay="600">
                 <AppLink to={hero.primaryCta.to as never} className="btn btn-primary">{hero.primaryCta.label}</AppLink>
                 <AppLink to={hero.secondaryCta.to as never} className="btn btn-outline">
-                  <i className="bi bi-person-badge me-2"></i>
+                  <i className="bi bi-person-badge mr-2"></i>
                   {hero.secondaryCta.label}
                 </AppLink>
               </div>
@@ -68,10 +68,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="col-lg-6">
+          <div className="px-3 w-full lg:w-1/2">
             <div className="hero-visual" data-aos="fade-left" data-aos-delay="400">
               <div className="main-image">
-                <img src={hero.image} alt={hero.imageAlt} className="img-fluid" fetchPriority="high" />
+                <img src={hero.image} alt={hero.imageAlt} className="max-w-full h-auto" fetchPriority="high" />
                 <div className="floating-card appointment-card">
                   <div className="card-icon">
                     <i className="bi bi-calendar-check"></i>
@@ -108,8 +108,8 @@ export default function HomePage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row align-items-center">
-          <div className="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right" data-aos-delay="200">
+        <div className="flex flex-wrap -mx-3 items-center home-about-grid">
+          <div className="px-3 w-full lg:w-1/2 mb-12 lg:mb-0" data-aos="fade-right" data-aos-delay="200">
             <div className="about-content">
               <h2 className="section-heading">{about.heading}</h2>
               <p className="lead-text">{about.lead}</p>
@@ -135,10 +135,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+          <div className="px-3 w-full lg:w-1/2" data-aos="fade-left" data-aos-delay="300">
             <div className="about-visual">
               <div className="main-image">
-                <img src={about.image} alt={about.imageAlt} className="img-fluid" loading="lazy" />
+                <img src={about.image} alt={about.imageAlt} className="max-w-full h-auto" loading="lazy" />
               </div>
               <div className="floating-card">
                 <div className="card-content">
@@ -176,9 +176,9 @@ export default function HomePage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row g-5">
+        <div className="flex flex-wrap -mx-6">
 
-          <div className="col-lg-6" data-aos="zoom-in" data-aos-delay="100">
+          <div className="px-6 w-full lg:w-1/2" data-aos="zoom-in" data-aos-delay="100">
             <div className="specialty-card">
               <div className="specialty-content">
                 <div className="specialty-meta">
@@ -196,7 +196,7 @@ export default function HomePage() {
                 </AppLink>
               </div>
               <div className="specialty-visual">
-                <img src="/assets/img/health/consultation-4.webp" alt="General Medicine" className="img-fluid" />
+                <img src="/assets/img/health/consultation-4.webp" alt="General Medicine" className="max-w-full h-auto" />
                 <div className="visual-overlay">
                   <i className="bi bi-clipboard2-pulse"></i>
                 </div>
@@ -204,7 +204,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="col-lg-6" data-aos="zoom-in" data-aos-delay="200">
+          <div className="px-6 w-full lg:w-1/2" data-aos="zoom-in" data-aos-delay="200">
             <div className="specialty-card">
               <div className="specialty-content">
                 <div className="specialty-meta">
@@ -222,7 +222,7 @@ export default function HomePage() {
                 </AppLink>
               </div>
               <div className="specialty-visual">
-                <img src="/assets/img/health/emergency-1.webp" alt="Critical Care and ICU" className="img-fluid" />
+                <img src="/assets/img/health/emergency-1.webp" alt="Critical Care and ICU" className="max-w-full h-auto" />
                 <div className="visual-overlay">
                   <i className="bi bi-heart-pulse"></i>
                 </div>
@@ -230,7 +230,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div className="px-6 w-full lg:w-1/3" data-aos="fade-up" data-aos-delay="100">
             <div className="department-highlight">
               <div className="highlight-icon">
                 <Bone size={32} strokeWidth={1.8} aria-hidden="true" />
@@ -247,7 +247,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div className="px-6 w-full lg:w-1/3" data-aos="fade-up" data-aos-delay="200">
             <div className="department-highlight">
               <div className="highlight-icon">
                 <Brain size={32} strokeWidth={1.8} aria-hidden="true" />
@@ -264,7 +264,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div className="px-6 w-full lg:w-1/3" data-aos="fade-up" data-aos-delay="300">
             <div className="department-highlight">
               <div className="highlight-icon">
                 <Droplet size={32} strokeWidth={1.8} aria-hidden="true" />
@@ -284,15 +284,15 @@ export default function HomePage() {
         </div>
 
         <div className="emergency-banner" data-aos="fade-up" data-aos-delay="400">
-          <div className="row align-items-center">
-            <div className="col-lg-8">
+          <div className="flex flex-wrap -mx-3 items-center">
+            <div className="px-3 w-full lg:w-2/3">
               <div className="emergency-content">
                 <h3>24x7 Accident &amp; Emergency Services</h3>
                 <p>Our hospital is equipped with modern technology and staffed by senior consultants,
                   surgeons and trained paramedics ready to provide immediate care.</p>
               </div>
             </div>
-            <div className="col-lg-4 text-lg-end">
+            <div className="px-3 w-full lg:w-1/3 lg:text-right">
               <a href={hospitalInfo.phoneHref} className="emergency-btn">
                 <i className="bi bi-telephone-fill"></i>
                 Call Emergency: {hospitalInfo.phone}
@@ -316,12 +316,12 @@ export default function HomePage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row g-0">
+        <div className="flex flex-wrap">
 
-          <div className="col-lg-8" data-aos="fade-right" data-aos-delay="200">
+          <div className="w-full lg:w-2/3" data-aos="fade-right" data-aos-delay="200">
             <div className="featured-service-main">
               <div className="service-image-wrapper">
-                <img src="/assets/img/health/facilities-6.webp" alt="Sonoscan Hospital patient care" className="img-fluid" loading="lazy" />
+                <img src="/assets/img/health/facilities-6.webp" alt="Sonoscan Hospital patient care" className="max-w-full h-auto" loading="lazy" />
                 <div className="service-overlay">
                   <div className="service-badge">
                     <i className="bi bi-heart-pulse"></i>
@@ -339,7 +339,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="col-lg-4" data-aos="fade-left" data-aos-delay="300">
+          <div className="w-full lg:w-1/3" data-aos="fade-left" data-aos-delay="300">
             <div className="services-sidebar">
 
               <div className="service-item" data-aos="fade-up" data-aos-delay="400">
@@ -381,12 +381,12 @@ export default function HomePage() {
         </div>
 
         <div className="specialties-grid" data-aos="fade-up" data-aos-delay="300">
-          <div className="row align-items-center">
+          <div className="flex flex-wrap -mx-3 items-center">
 
-            <div className="col-lg-3 col-md-6">
+            <div className="px-3 w-full lg:w-1/4 md:w-1/2">
               <div className="specialty-card">
                 <div className="specialty-image">
-                  <img src="/assets/img/health/consultation-4.webp" alt="General Medicine" className="img-fluid" loading="lazy" />
+                  <img src="/assets/img/health/consultation-4.webp" alt="General Medicine" className="max-w-full h-auto" loading="lazy" />
                 </div>
                 <div className="specialty-content">
                   <h5>General Medicine</h5>
@@ -395,10 +395,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="col-lg-3 col-md-6">
+            <div className="px-3 w-full lg:w-1/4 md:w-1/2">
               <div className="specialty-card">
                 <div className="specialty-image">
-                  <img src="/assets/img/health/emergency-2.webp" alt="Emergency Care" className="img-fluid" loading="lazy" />
+                  <img src="/assets/img/health/emergency-2.webp" alt="Emergency Care" className="max-w-full h-auto" loading="lazy" />
                 </div>
                 <div className="specialty-content">
                   <h5>Emergency Care</h5>
@@ -407,10 +407,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="col-lg-3 col-md-6">
+            <div className="px-3 w-full lg:w-1/4 md:w-1/2">
               <div className="specialty-card">
                 <div className="specialty-image">
-                  <img src="/assets/img/health/neurology-3.webp" alt="Neurosurgery" className="img-fluid" loading="lazy" />
+                  <img src="/assets/img/health/neurology-3.webp" alt="Neurosurgery" className="max-w-full h-auto" loading="lazy" />
                 </div>
                 <div className="specialty-content">
                   <h5>Neurosurgery</h5>
@@ -419,10 +419,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="col-lg-3 col-md-6">
+            <div className="px-3 w-full lg:w-1/4 md:w-1/2">
               <div className="specialty-card">
                 <div className="specialty-image">
-                  <img src="/assets/img/health/facilities-9.webp" alt="Advanced Technology" className="img-fluid" loading="lazy" />
+                  <img src="/assets/img/health/facilities-9.webp" alt="Advanced Technology" className="max-w-full h-auto" loading="lazy" />
                 </div>
                 <div className="specialty-content">
                   <h5>Advanced Technology</h5>
@@ -449,8 +449,8 @@ export default function HomePage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row justify-content-center mb-5" data-aos="fade-up" data-aos-delay="200">
-          <div className="col-lg-8 text-center">
+        <div className="flex flex-wrap -mx-3 mb-12" data-aos="fade-up" data-aos-delay="200">
+          <div className="px-3 w-full lg:w-2/3 mx-auto text-center">
             <div className="search-section">
               <h3 className="search-title">Find Your Healthcare Provider</h3>
               <p className="search-subtitle">Search our panel of consultants and specialists by name or speciality
@@ -465,7 +465,7 @@ export default function HomePage() {
             <div className="doctor-profile" data-aos="zoom-in" data-aos-delay={String(100 + index * 100)} key={doctor.id}>
               <div className="profile-header">
                 <div className="doctor-avatar">
-                  <img src="/assets/img/logo.webp" alt="Sonoscan Hospital" className="img-fluid" />
+                  <img src="/assets/img/logo.webp" alt="Sonoscan Hospital" className="max-w-full h-auto" />
                   <div className="status-indicator available"></div>
                 </div>
                 <div className="doctor-details">
@@ -489,7 +489,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        <div className="text-center mt-5" data-aos="fade-up" data-aos-delay="700">
+        <div className="text-center mt-12" data-aos="fade-up" data-aos-delay="700">
           <AppLink to="/doctors" className="btn-view-all">
             View All Doctors
             <i className="bi bi-arrow-right"></i>
@@ -506,9 +506,9 @@ export default function HomePage() {
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
         <div className="hero-content">
-          <div className="row align-items-center">
+          <div className="flex flex-wrap -mx-3 items-center">
 
-            <div className="col-lg-6">
+            <div className="px-3 w-full lg:w-1/2">
               <div className="content-wrapper" data-aos="fade-up" data-aos-delay="200">
                 <h1>Quality Healthcare, Closer to You</h1>
                 <p>For more than 36 years Sonoscan has worked to bring state-of-the-art medical
@@ -528,9 +528,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="col-lg-6">
+            <div className="px-3 w-full lg:w-1/2">
               <div className="image-container" data-aos="fade-left" data-aos-delay="300">
-                <img src="/assets/img/health/facilities-9.webp" alt="Sonoscan Hospital" className="img-fluid" />
+                <img src="/assets/img/health/facilities-9.webp" alt="Sonoscan Hospital" className="max-w-full h-auto" />
               </div>
             </div>
 
@@ -539,9 +539,9 @@ export default function HomePage() {
 
         <div className="features-section">
 
-          <div className="row g-0">
+          <div className="flex flex-wrap">
 
-            <div className="col-lg-4">
+            <div className="w-full lg:w-1/3">
               <div className="feature-block" data-aos="fade-up" data-aos-delay="200">
                 <div className="feature-icon">
                   <i className="bi bi-shield-check"></i>
@@ -552,7 +552,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="col-lg-4">
+            <div className="w-full lg:w-1/3">
               <div className="feature-block" data-aos="fade-up" data-aos-delay="300">
                 <div className="feature-icon">
                   <i className="bi bi-clock"></i>
@@ -563,7 +563,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="col-lg-4">
+            <div className="w-full lg:w-1/3">
               <div className="feature-block" data-aos="fade-up" data-aos-delay="400">
                 <div className="feature-icon">
                   <i className="bi bi-people"></i>
@@ -579,9 +579,9 @@ export default function HomePage() {
         </div>
 
         <div className="contact-block">
-          <div className="row">
+          <div className="flex flex-wrap -mx-3">
 
-            <div className="col-lg-8">
+            <div className="px-3 w-full lg:w-2/3">
               <div className="contact-content" data-aos="fade-up" data-aos-delay="200">
                 <h2>Need Immediate Medical Assistance?</h2>
                 <p>Our accident and emergency services and ambulance service are available around the
@@ -589,7 +589,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="col-lg-4">
+            <div className="px-3 w-full lg:w-1/3">
               <div className="contact-actions" data-aos="fade-up" data-aos-delay="300">
                 <a href={hospitalInfo.phoneHref} className="emergency-call">
                   <i className="bi bi-telephone"></i>

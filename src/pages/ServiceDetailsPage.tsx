@@ -20,9 +20,9 @@ export default function ServiceDetailsPage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row">
+        <div className="flex flex-wrap -mx-3">
 
-          <div className="col-lg-8 mx-auto text-center mb-5" data-aos="fade-up" data-aos-delay="150">
+          <div className="px-3 w-full lg:w-2/3 lg:mx-auto text-center mb-12" data-aos="fade-up" data-aos-delay="150">
             <div className="service-header">
               <div className="service-category">
                 <span>{department.name}</span>
@@ -34,9 +34,9 @@ export default function ServiceDetailsPage() {
 
         </div>
 
-        <div className="row gy-4 align-items-center">
+        <div className="flex flex-wrap -mx-3 gap-y-6 items-center">
 
-          <div className="col-lg-5" data-aos="fade-right" data-aos-delay="200">
+          <div className="px-3 w-full lg:w-5/12" data-aos="fade-right" data-aos-delay="200">
             <div className="service-details">
 
               {department.services.slice(0, 3).map((item) => (
@@ -54,9 +54,9 @@ export default function ServiceDetailsPage() {
             </div>
           </div>
 
-          <div className="col-lg-7" data-aos="fade-left" data-aos-delay="300">
+          <div className="px-3 w-full lg:w-7/12" data-aos="fade-left" data-aos-delay="300">
             <div className="service-visual">
-              <img src={service.image} alt={`${service.name} Services`} className="img-fluid" />
+              <img src={service.image} alt={`${service.name} Services`} className="max-w-full h-auto" />
               <div className="visual-overlay">
                 <div className="stats-card">
                   <div className="stat">
@@ -74,13 +74,13 @@ export default function ServiceDetailsPage() {
 
         </div>
 
-        <div className="row gy-4 mt-5">
+        <div className="flex flex-wrap -mx-3 gap-y-6 mt-12">
 
-          <div className="col-12" data-aos="fade-up" data-aos-delay="100">
+          <div className="px-3 w-full" data-aos="fade-up" data-aos-delay="100">
             <div className="service-overview">
-              <div className="row align-items-center">
+              <div className="flex flex-wrap -mx-3 items-center">
 
-                <div className="col-lg-6">
+                <div className="px-3 w-full lg:w-1/2">
                   <h3>Why Choose Sonoscan Hospital</h3>
                   <p>{department.summary}</p>
 
@@ -104,7 +104,7 @@ export default function ServiceDetailsPage() {
                   </div>
                 </div>
 
-                <div className="col-lg-6">
+                <div className="px-3 w-full lg:w-1/2">
                   <div className="treatment-areas">
                     <h4>Services Under This Department</h4>
                     <div className="condition-tags">
@@ -121,9 +121,9 @@ export default function ServiceDetailsPage() {
 
         </div>
 
-        <div className="row gy-4 mt-5">
+        <div className="flex flex-wrap -mx-3 gap-y-6 mt-12">
 
-          <div className="col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+          <div className="px-3 w-full lg:w-1/3" data-aos="zoom-in" data-aos-delay="100">
             <div className="action-card primary">
               <div className="card-header">
                 <i className="bi bi-calendar-check"></i>
@@ -137,7 +137,7 @@ export default function ServiceDetailsPage() {
             </div>
           </div>
 
-          <div className="col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+          <div className="px-3 w-full lg:w-1/3" data-aos="zoom-in" data-aos-delay="200">
             <div className="action-card secondary">
               <div className="card-header">
                 <i className="bi bi-telephone"></i>
@@ -151,7 +151,7 @@ export default function ServiceDetailsPage() {
             </div>
           </div>
 
-          <div className="col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+          <div className="px-3 w-full lg:w-1/3" data-aos="zoom-in" data-aos-delay="300">
             <div className="action-card tertiary">
               <div className="card-header">
                 <i className="bi bi-file-text"></i>

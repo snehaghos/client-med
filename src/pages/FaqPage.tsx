@@ -17,8 +17,8 @@ export default function FaqPage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row justify-content-center">
-          <div className="col-lg-9">
+        <div className="flex flex-wrap -mx-3">
+          <div className="px-3 w-full lg:w-3/4 mx-auto">
 
             <div className="faq-wrapper">
 

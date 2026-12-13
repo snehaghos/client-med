@@ -13,8 +13,8 @@ export default function AppointmentPage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row">
-          <div className="col-lg-8 mx-auto">
+        <div className="flex flex-wrap -mx-3">
+          <div className="px-3 w-full lg:w-2/3 lg:mx-auto">
             <div className="booking-wrapper">
               <div className="booking-header text-center" data-aos="fade-up" data-aos-delay="200">
                 <h2>Schedule Your Appointment</h2>

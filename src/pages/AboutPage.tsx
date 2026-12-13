@@ -15,8 +15,8 @@ export default function AboutPage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row align-items-center">
-          <div className="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+        <div className="flex flex-wrap -mx-3 items-center">
+          <div className="px-3 w-full lg:w-1/2" data-aos="fade-right" data-aos-delay="100">
             <div className="about-content">
               <h2>Quality Healthcare at an Affordable Cost</h2>
               <p className="lead">Sonoscan, one of the best diagnostic chains in West Bengal, started its
@@ -40,28 +40,28 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+          <div className="px-3 w-full lg:w-1/2" data-aos="fade-left" data-aos-delay="200">
             <div className="image-wrapper">
-              <img src="/assets/img/health/facilities-6.webp" className="img-fluid main-image" alt="Sonoscan Hospital" />
+              <img src="/assets/img/health/facilities-6.webp" className="max-w-full h-auto main-image" alt="Sonoscan Hospital" />
               <div className="floating-image" data-aos="zoom-in" data-aos-delay="400">
-                <img src="/assets/img/health/staff-8.webp" className="img-fluid" alt="Sonoscan care team" />
+                <img src="/assets/img/health/staff-8.webp" className="max-w-full h-auto" alt="Sonoscan care team" />
               </div>
             </div>
           </div>
         </div>
 
         <div className="values-section" data-aos="fade-up" data-aos-delay="300">
-          <div className="row">
-            <div className="col-lg-12 text-center">
+          <div className="flex flex-wrap -mx-3">
+            <div className="px-3 w-full text-center">
               <h3>Our Mission &amp; Values</h3>
               <p className="section-description">These principles guide everything we do in our commitment to
                 accessible, affordable healthcare</p>
             </div>
           </div>
 
-          <div className="row">
+          <div className="flex flex-wrap -mx-3">
             {aboutValues.map((value, index) => (
-              <div className="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay={String(100 + index * 100)} key={value.title}>
+              <div className="px-3 w-full lg:w-1/4 md:w-1/2" data-aos="fade-up" data-aos-delay={String(100 + index * 100)} key={value.title}>
                 <div className="value-item">
                   <div className="value-icon">
                     <i className={value.icon}></i>
@@ -75,17 +75,17 @@ export default function AboutPage() {
         </div>
 
         <div className="certifications-section" data-aos="fade-up" data-aos-delay="400">
-          <div className="row">
-            <div className="col-lg-12 text-center">
+          <div className="flex flex-wrap -mx-3">
+            <div className="px-3 w-full text-center">
               <h3>Our Healthcare Network</h3>
               <p className="section-description">Hospital, multispecialty outdoor and diagnostic services across
                 the Sonoscan network</p>
             </div>
           </div>
 
-          <div className="row justify-content-center">
+          <div className="flex flex-wrap justify-center">
             {branches.map((branch, index) => (
-              <div className="col-lg-2 col-md-3 col-sm-4 col-6" data-aos="zoom-in" data-aos-delay={String(100 + index * 100)} key={branch.name}>
+              <div className="w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/6 px-3" data-aos="zoom-in" data-aos-delay={String(100 + index * 100)} key={branch.name}>
                 <div className="certification-item">
                   <span>{branch.name}</span>
                 </div>
@@ -95,17 +95,17 @@ export default function AboutPage() {
         </div>
 
         <div className="values-section" data-aos="fade-up" data-aos-delay="450">
-          <div className="row">
-            <div className="col-lg-12 text-center">
+          <div className="flex flex-wrap -mx-3">
+            <div className="px-3 w-full text-center">
               <h3>Technological Infrastructure</h3>
               <p className="section-description">Our operating theatres and wards are equipped with
                 industry-leading machinery</p>
             </div>
           </div>
 
-          <div className="row">
+          <div className="flex flex-wrap -mx-3">
             {technologyInfrastructure.slice(0, 4).map((item, index) => (
-              <div className="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay={String(100 + index * 100)} key={item.label}>
+              <div className="px-3 w-full lg:w-1/4 md:w-1/2" data-aos="fade-up" data-aos-delay={String(100 + index * 100)} key={item.label}>
                 <div className="value-item">
                   <div className="value-icon">
                     <i className={item.icon}></i>
@@ -117,8 +117,8 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <div className="row justify-content-center mt-3">
-            <div className="col-lg-8 text-center">
+          <div className="flex flex-wrap -mx-3 mt-6">
+            <div className="px-3 w-full lg:w-2/3 mx-auto text-center">
               <p className="section-description">
                 Sonoscan Hospital, {hospitalInfo.addressShort} — {hospitalInfo.tagline}.
               </p>

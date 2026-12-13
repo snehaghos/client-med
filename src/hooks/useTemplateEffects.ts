@@ -100,11 +100,7 @@ export function useTemplateBehavior() {
   useEffect(() => {
     const toggleScrolled = () => {
       const header = document.querySelector('#header')
-      if (
-        !header?.classList.contains('scroll-up-sticky') &&
-        !header?.classList.contains('sticky-top') &&
-        !header?.classList.contains('fixed-top')
-      ) {
+      if (!header?.hasAttribute('data-fixed-header')) {
         return
       }
       document.body.classList.toggle('scrolled', window.scrollY > 100)

@@ -20,8 +20,8 @@ export default function DepartmentDetailsPage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row">
-          <div className="col-xl-6 col-lg-7">
+        <div className="flex flex-wrap -mx-3">
+          <div className="px-3 w-full xl:w-1/2 lg:w-7/12">
             <div className="department-hero" data-aos="fade-right" data-aos-delay="200">
               <div className="badge-wrap">
                 <span className="specialty-badge">{department.badge}</span>
@@ -48,10 +48,10 @@ export default function DepartmentDetailsPage() {
             </div>
           </div>
 
-          <div className="col-xl-6 col-lg-5">
+          <div className="px-3 w-full xl:w-1/2 lg:w-5/12">
             <div className="department-visual" data-aos="fade-left" data-aos-delay="300">
               <div className="image-container">
-                <img src={department.image} alt={`${department.name} Department`} className="img-fluid primary-image" />
+                <img src={department.image} alt={`${department.name} Department`} className="max-w-full h-auto primary-image" />
                 <div className="floating-card" data-aos="zoom-in" data-aos-delay="500">
                   <div className="card-icon">
                     <DataIcon name={department.icon} size={30} />
@@ -67,8 +67,8 @@ export default function DepartmentDetailsPage() {
         </div>
 
         <div className="services-overview" data-aos="fade-up" data-aos-delay="400">
-          <div className="row justify-content-center">
-            <div className="col-lg-8">
+          <div className="flex flex-wrap -mx-3">
+            <div className="px-3 w-full lg:w-2/3 mx-auto">
               <div className="overview-header">
                 <h3>Our {department.name} Services</h3>
                 <p>{department.summary}</p>
@@ -76,9 +76,9 @@ export default function DepartmentDetailsPage() {
             </div>
           </div>
 
-          <div className="row gy-4 services-grid">
+          <div className="flex flex-wrap -mx-3 gap-y-6 services-grid">
             {department.services.map((service, index) => (
-              <div className="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={String(500 + index * 50)} key={service.title}>
+              <div className="px-3 w-full lg:w-1/3 md:w-1/2" data-aos="fade-up" data-aos-delay={String(500 + index * 50)} key={service.title}>
                 <div className="service-item">
                   <div className="service-icon">
                     <DataIcon name={service.icon} size={26} />
@@ -92,14 +92,14 @@ export default function DepartmentDetailsPage() {
         </div>
 
         <div className="expert-care-section" data-aos="fade-up" data-aos-delay="800">
-          <div className="row align-items-center">
-            <div className="col-lg-5" data-aos="fade-right" data-aos-delay="900">
+          <div className="flex flex-wrap -mx-3 items-center">
+            <div className="px-3 w-full lg:w-5/12" data-aos="fade-right" data-aos-delay="900">
               <div className="expert-image">
-                <img src="/assets/img/health/neurology-4.webp" alt="Sonoscan Hospital specialists" className="img-fluid" />
+                <img src="/assets/img/health/neurology-4.webp" alt="Sonoscan Hospital specialists" className="max-w-full h-auto" />
               </div>
             </div>
 
-            <div className="col-lg-7" data-aos="fade-left" data-aos-delay="900">
+            <div className="px-3 w-full lg:w-7/12" data-aos="fade-left" data-aos-delay="900">
               <div className="expert-content">
                 <h3>Specialist Care at Sonoscan Hospital</h3>
                 <p className="lead">{department.intro}</p>

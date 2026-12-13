@@ -15,13 +15,13 @@ export default function ServicesPage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row gy-4">
+        <div className="flex flex-wrap -mx-3 gap-y-6">
 
           {services.map((service, index) => (
-            <div className="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={String(200 + index * 50)} key={service.id}>
+            <div className="px-3 w-full lg:w-1/3 md:w-1/2" data-aos="fade-up" data-aos-delay={String(200 + index * 50)} key={service.id}>
               <div className="service-item">
                 <div className="service-image">
-                  <img src={service.image} alt={`${service.name} Services`} className="img-fluid" />
+                  <img src={service.image} alt={`${service.name} Services`} className="max-w-full h-auto" />
                   <div className="service-overlay">
                     <i className={service.icon}></i>
                   </div>

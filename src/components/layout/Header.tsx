@@ -51,20 +51,20 @@ export function Header() {
   const isActive = (to: string) => pathname === to
 
   return (
-    <header id="header" className="header fixed-top">
-      <div className="topbar d-flex align-items-center dark-background">
-        <div className="container d-flex justify-content-center justify-content-md-between">
-          <div className="contact-info d-flex align-items-center">
-            <i className="bi bi-envelope d-flex align-items-center">
+    <header id="header" className="header fixed inset-x-0 top-0" data-fixed-header>
+      <div className="topbar flex items-center dark-background">
+        <div className="container flex justify-center md:justify-between">
+          <div className="contact-info flex items-center">
+            <i className="bi bi-envelope flex items-center">
               <a href={`mailto:${hospitalInfo.email}`}>{hospitalInfo.email}</a>
             </i>
-            <i className="bi bi-phone d-flex align-items-center ms-4">
+            <i className="bi bi-phone flex items-center ml-6">
               <span>
                 {hospitalInfo.phone} / {hospitalInfo.phoneAlt}
               </span>
             </i>
           </div>
-          <div className="social-links d-none d-md-flex align-items-center">
+          <div className="social-links hidden md:flex items-center">
             <a
               href="https://facebook.com"
               className="facebook"
@@ -114,9 +114,9 @@ export function Header() {
         </div>
       </div>
 
-      <div className="branding d-flex align-items-cente">
-        <div className="container position-relative d-flex align-items-center justify-content-between">
-          <Link to="/" className="logo d-flex align-items-center" onClick={closeMobile}>
+      <div className="branding flex items-center">
+        <div className="container relative flex items-center justify-between">
+          <Link to="/" className="logo flex items-center" onClick={closeMobile}>
             <h1 className="sitename">{hospitalInfo.name}</h1>
           </Link>
 
@@ -242,7 +242,7 @@ export function Header() {
               </li>
             </ul>
             <i
-              className={`mobile-nav-toggle d-xl-none bi ${mobileOpen ? 'bi-x' : 'bi-list'}`}
+              className={`mobile-nav-toggle xl:hidden bi ${mobileOpen ? 'bi-x' : 'bi-list'}`}
               role="button"
               tabIndex={0}
               aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}

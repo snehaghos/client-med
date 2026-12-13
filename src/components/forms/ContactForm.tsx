@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { cn } from '@/lib/utils'
 import type { ContactPayload } from '@/lib/form-api'
 import {
   FormBackendUnavailableError,
@@ -53,8 +57,7 @@ export function ContactForm() {
       setMessage('')
     }
 
-  const controlClass = (field: keyof ContactPayload) =>
-    errors[field] ? 'form-control is-invalid' : 'form-control'
+  const controlClass = (field: keyof ContactPayload) => (errors[field] ? 'is-invalid' : undefined)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -88,9 +91,9 @@ export function ContactForm() {
 
   return (
     <form className="php-email-form" noValidate onSubmit={handleSubmit}>
-      <div className="row g-4">
-        <div className="col-md-6">
-          <input
+      <div className="flex flex-wrap -mx-3">
+        <div className="px-3 w-full md:w-1/2">
+          <Input
             type="text"
             className={controlClass('name')}
             name="name"
@@ -103,8 +106,8 @@ export function ContactForm() {
           />
         </div>
 
-        <div className="col-md-6">
-          <input
+        <div className="px-3 w-full md:w-1/2">
+          <Input
             type="email"
             className={controlClass('email')}
             name="email"
@@ -117,8 +120,8 @@ export function ContactForm() {
           />
         </div>
 
-        <div className="col-12">
-          <input
+        <div className="px-3 w-full">
+          <Input
             type="text"
             className={controlClass('subject')}
             name="subject"
@@ -131,8 +134,8 @@ export function ContactForm() {
           />
         </div>
 
-        <div className="col-12">
-          <textarea
+        <div className="px-3 w-full">
+          <Textarea
             className={controlClass('message')}
             name="message"
             id="message"
@@ -142,27 +145,27 @@ export function ContactForm() {
             onChange={update('message')}
             aria-invalid={Boolean(errors.message)}
             required
-          ></textarea>
+          />
         </div>
 
-        <div className="col-12">
-          <div className={pending ? 'loading d-block' : 'loading'}>Loading</div>
+        <div className="px-3 w-full">
+          <div className={cn('loading', pending && 'block!')}>Loading</div>
           {message ? (
-            <div className="error-message d-block" role="alert">
+            <div className="error-message block!" role="alert">
               {message}
             </div>
           ) : (
             <div className="error-message"></div>
           )}
-          <div className={success ? 'sent-message d-block' : 'sent-message'} role="status">
+          <div className={cn('sent-message', success && 'block!')} role="status">
             Your message has been sent. Thank you!
           </div>
         </div>
 
-        <div className="col-12">
-          <button type="submit" className="btn btn-submit" disabled={pending}>
+        <div className="px-3 w-full">
+          <Button type="submit" variant="ghost" className="btn-submit" disabled={pending}>
             Send Message
-          </button>
+          </Button>
         </div>
       </div>
     </form>

@@ -14,8 +14,8 @@ export function PageTitle({ heading, current, description = DEFAULT_DESCRIPTION 
     <div className="page-title">
       <div className="heading">
         <div className="container">
-          <div className="row d-flex justify-content-center text-center">
-            <div className="col-lg-8">
+          <div className="flex flex-wrap -mx-3 text-center">
+            <div className="px-3 w-full lg:w-2/3 lg:mx-auto">
               <h1 className="heading-title">{heading}</h1>
               <p className="mb-0">{description}</p>
             </div>

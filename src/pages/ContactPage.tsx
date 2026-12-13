@@ -13,8 +13,8 @@ export default function ContactPage() {
     <section id="contact" className="contact section">
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
-        <div className="row g-5">
-          <div className="col-lg-5">
+        <div className="flex flex-wrap -mx-6">
+          <div className="px-6 w-full lg:w-5/12">
             <div className="contact-info-wrapper">
               <div className="contact-info-item" data-aos="fade-up" data-aos-delay="100">
                 <div className="info-icon">
@@ -62,10 +62,10 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="col-lg-7">
+          <div className="px-6 w-full lg:w-7/12">
             <div className="contact-form-card" data-aos="fade-up" data-aos-delay="200">
               <h2>Send us a Message</h2>
-              <p className="mb-4">Have questions about our departments, doctors or services? Reach out to us and our
+              <p className="mb-6">Have questions about our departments, doctors or services? Reach out to us and our
                 team will get back to you shortly.</p>
 
               <ContactForm />

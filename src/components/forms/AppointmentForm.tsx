@@ -1,6 +1,11 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Select } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
+import { cn } from '@/lib/utils'
 import { doctors, departments } from '@/data/hospital'
 import type { AppointmentPayload } from '@/lib/form-api'
 import {
@@ -69,8 +74,8 @@ export function AppointmentForm() {
       setMessage('')
     }
 
-  const controlClass = (field: keyof AppointmentPayload, base: string) =>
-    errors[field] ? `${base} is-invalid` : base
+  const controlClass = (field: keyof AppointmentPayload) =>
+    errors[field] ? 'is-invalid' : undefined
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -104,12 +109,12 @@ export function AppointmentForm() {
 
   return (
     <form className="php-email-form" noValidate onSubmit={handleSubmit}>
-      <div className="row gy-4">
-        <div className="col-md-6">
-          <input
+      <div className="flex flex-wrap -mx-3 gap-y-6">
+        <div className="px-3 w-full md:w-1/2">
+          <Input
             type="text"
             name="name"
-            className={controlClass('name', 'form-control')}
+            className={controlClass('name')}
             placeholder="Full Name"
             value={values.name}
             onChange={update('name')}
@@ -117,11 +122,11 @@ export function AppointmentForm() {
             required
           />
         </div>
-        <div className="col-md-6">
-          <input
+        <div className="px-3 w-full md:w-1/2">
+          <Input
             type="email"
             name="email"
-            className={controlClass('email', 'form-control')}
+            className={controlClass('email')}
             placeholder="Email Address"
             value={values.email}
             onChange={update('email')}
@@ -129,11 +134,11 @@ export function AppointmentForm() {
             required
           />
         </div>
-        <div className="col-md-6">
-          <input
+        <div className="px-3 w-full md:w-1/2">
+          <Input
             type="tel"
             name="phone"
-            className={controlClass('phone', 'form-control')}
+            className={controlClass('phone')}
             placeholder="Phone Number"
             value={values.phone}
             onChange={update('phone')}
@@ -141,10 +146,10 @@ export function AppointmentForm() {
             required
           />
         </div>
-        <div className="col-md-6">
-          <select
+        <div className="px-3 w-full md:w-1/2">
+          <Select
             name="department"
-            className={controlClass('department', 'form-select')}
+            className={controlClass('department')}
             value={values.department}
             onChange={update('department')}
             aria-invalid={Boolean(errors.department)}
@@ -156,23 +161,23 @@ export function AppointmentForm() {
                 {department.name}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
-        <div className="col-md-6">
-          <input
+        <div className="px-3 w-full md:w-1/2">
+          <Input
             type="date"
             name="date"
-            className={controlClass('date', 'form-control')}
+            className={controlClass('date')}
             value={values.date}
             onChange={update('date')}
             aria-invalid={Boolean(errors.date)}
             required
           />
         </div>
-        <div className="col-md-6">
-          <select
+        <div className="px-3 w-full md:w-1/2">
+          <Select
             name="doctor"
-            className={controlClass('doctor', 'form-select')}
+            className={controlClass('doctor')}
             value={values.doctor}
             onChange={update('doctor')}
             aria-invalid={Boolean(errors.doctor)}
@@ -184,33 +189,32 @@ export function AppointmentForm() {
                 {doctor.name}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
-        <div className="col-12">
-          <textarea
+        <div className="px-3 w-full">
+          <Textarea
             name="message"
-            className="form-control"
             rows={4}
             placeholder="Additional notes or symptoms (optional)"
             value={values.message}
             onChange={update('message')}
-          ></textarea>
+          ></Textarea>
         </div>
-        <div className="col-12">
-          <div className={pending ? 'loading d-block' : 'loading'}>Loading</div>
+        <div className="px-3 w-full">
+          <div className={cn('loading', pending && 'block!')}>Loading</div>
           {message ? (
-            <div className="error-message d-block" role="alert">
+            <div className="error-message block!" role="alert">
               {message}
             </div>
           ) : (
             <div className="error-message"></div>
           )}
-          <div className={success ? 'sent-message d-block' : 'sent-message'} role="status">
+          <div className={cn('sent-message', success && 'block!')} role="status">
             Your appointment has been scheduled. Thank you!
           </div>
-          <button type="submit" className="btn-book" disabled={pending}>
+          <Button type="submit" variant="ghost" className="btn-book" disabled={pending}>
             Book Appointment Now
-          </button>
+          </Button>
         </div>
       </div>
     </form>

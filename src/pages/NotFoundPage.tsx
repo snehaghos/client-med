@@ -13,8 +13,8 @@ export default function NotFoundPage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row justify-content-center">
-          <div className="col-lg-8 text-center">
+        <div className="flex flex-wrap -mx-3">
+          <div className="px-3 w-full lg:w-2/3 mx-auto text-center">
 
             <div className="error-number" data-aos="zoom-in" data-aos-delay="200">
               404
@@ -43,8 +43,8 @@ export default function NotFoundPage() {
           </div>
         </div>
 
-        <div className="row justify-content-center mt-5">
-          <div className="col-lg-10">
+        <div className="flex flex-wrap -mx-3 mt-12">
+          <div className="px-3 w-full lg:w-5/6 mx-auto">
 
             <div className="helpful-links" data-aos="fade-up" data-aos-delay="600">
               <h3>You might be looking for:</h3>

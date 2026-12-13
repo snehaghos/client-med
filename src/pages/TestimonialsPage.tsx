@@ -55,10 +55,10 @@ export default function TestimonialsPage() {
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div className="row g-4">
+        <div className="flex flex-wrap -mx-3">
           
           {commitments.map((commitment, index) => (
-            <div className="col-lg-6" data-aos="fade-up" data-aos-delay={String(100 + index * 100)} key={commitment.title}>
+            <div className="px-3 w-full lg:w-1/2" data-aos="fade-up" data-aos-delay={String(100 + index * 100)} key={commitment.title}>
               <div className="testimonial-item">
                 <div className="stars">
                   <i className="bi bi-patch-check-fill"></i>
@@ -67,7 +67,7 @@ export default function TestimonialsPage() {
                 <p>{commitment.text}</p>
                 <div className="testimonial-footer">
                   <div className="testimonial-author">
-                    <img src="/assets/img/logo.webp" alt="Sonoscan Hospital" className="img-fluid rounded-circle" loading="lazy" />
+                    <img src="/assets/img/logo.webp" alt="Sonoscan Hospital" className="max-w-full h-auto rounded-full" loading="lazy" />
                     <div>
                       <h5>Sonoscan Hospital</h5>
                       <span>Your Health, Our Mission</span>

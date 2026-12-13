@@ -3,7 +3,7 @@ export function ScrollTop() {
     <a
       href="#top"
       id="scroll-top"
-      className="scroll-top d-flex align-items-center justify-content-center"
+      className="scroll-top flex items-center justify-center"
       aria-label="Scroll to top"
     >
       <i className="bi bi-arrow-up-short"></i>

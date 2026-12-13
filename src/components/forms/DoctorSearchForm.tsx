@@ -1,6 +1,8 @@
 import { useNavigate } from '@tanstack/react-router'
 import type { FormEvent } from 'react'
 
+import { Input } from '@/components/ui/input'
+import { Select } from '@/components/ui/select'
 import { departments } from '@/data/hospital'
 
 export function DoctorSearchForm() {
@@ -16,9 +18,8 @@ export function DoctorSearchForm() {
       <div className="search-input-group">
         <div className="input-wrapper">
           <i className="bi bi-person"></i>
-          <input
+          <Input
             type="text"
-            className="form-control"
             name="doctor_name"
             placeholder="Enter doctor name"
             aria-label="Doctor name"
@@ -26,14 +27,14 @@ export function DoctorSearchForm() {
         </div>
         <div className="select-wrapper">
           <i className="bi bi-heart-pulse"></i>
-          <select className="form-select" name="specialty" aria-label="Specialty">
+          <Select name="specialty" aria-label="Specialty">
             <option value="">All Specialties</option>
             {departments.map((department) => (
               <option key={department.id} value={department.id}>
                 {department.name}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
         <button type="submit" className="search-btn">
           <i className="bi bi-search"></i>

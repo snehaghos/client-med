@@ -10,5 +10,5 @@ count.txt
 .wrangler
 .screenshots
 .shots
-
+*.zip
 .freebuff
